@@ -725,7 +725,19 @@ body.dark #arisLauncher{color:#f2f5f7}body.dark .aris-controls button{color:var(
 'use strict';
 const $=id=>document.getElementById(id), panel=$('arisPanel'),log=$('arisLog'),input=$('arisInput'),hint=$('arisHint');
 const CHAT_KEY='myspace_aris_chat_v2';
-let chat=[];try{chat=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]')}catch(e){chat=[]}
+let chat=[];try{chat=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]')}catch(e){chat=[]}let pendingTaskAction=null,lastTaskContext=null;window.__arisFinanceWipeArmed=false;window.__arisFullWipeArmed=false;try{lastTaskContext=JSON.parse(localStorage.getItem('myspace_aris_last_task_context')||'null')}catch(e){}
+async function eraseAllAppData(){
+  // Clear data belonging to this MY SPACE origin only.
+  try{localStorage.clear()}catch(e){}
+  try{sessionStorage.clear()}catch(e){}
+  try{
+    if(indexedDB.databases){const dbs=await indexedDB.databases();await Promise.all(dbs.map(db=>db.name?new Promise(resolve=>{const req=indexedDB.deleteDatabase(db.name);req.onsuccess=req.onerror=req.onblocked=()=>resolve()}):Promise.resolve()))}
+  }catch(e){}
+  try{if('caches'in window){const names=await caches.keys();await Promise.all(names.map(name=>caches.delete(name)))}}catch(e){}
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(reg=>reg.unregister()))}}catch(e){}
+  // Reload into a clean first-run state; the current chat is intentionally not retained.
+  location.reload();
+}
 function add(text,who,save=true){const d=document.createElement('div');d.className='aris-msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;if(save){chat.push({text,who,at:Date.now()});chat=chat.slice(-40);try{localStorage.setItem(CHAT_KEY,JSON.stringify(chat))}catch(e){}}}
 function say(text){add(text,'bot');if('speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=.96;const voices=window.speechSynthesis.getVoices();const ru=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ru'));if(ru)u.voice=ru;window.speechSynthesis.speak(u)}}
 function dateKey(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -734,7 +746,21 @@ function open(){panel.classList.add('open');input.focus()}
 $('arisLauncher').addEventListener('click',open);$('arisClose').addEventListener('click',()=>panel.classList.remove('open'));
 function data(){let read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};return {tasks:read('myspace_tasks'),entries:read('myspace_entries'),board:read('myspace_board'),payments:read('myspace_payments')}}
 function refresh(){if(typeof renderAll==='function')renderAll();if(typeof window.mySpaceFinanceRefresh==='function')window.mySpaceFinanceRefresh()}
-function addTask(title,offset){const d=data(),date=dateKey(offset);d.tasks.push({id:Date.now(),title,date,time:'',category:'Личное',priority:'Обычный',note:'',reminder:false,done:false,created:Date.now()});localStorage.setItem('myspace_tasks',JSON.stringify(d.tasks));tasks=d.tasks;refresh();return date}
+function addTask(title,offset,time=''){const d=data(),date=dateKey(offset),item={id:Date.now(),title,date,time,category:'Личное',priority:'Обычный',note:'',reminder:false,done:false,created:Date.now()};d.tasks.push(item);localStorage.setItem('myspace_tasks',JSON.stringify(d.tasks));tasks=d.tasks;lastTaskContext={date,time};localStorage.setItem('myspace_aris_last_task_context',JSON.stringify(lastTaskContext));refresh();return date}
+function shiftDate(base,offset){const d=new Date(base+'T12:00:00');d.setDate(d.getDate()+offset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function extractDate(text){let x=text.toLowerCase(),m,offset=0,key=null;
+ if(/послезавтра/.test(x))offset=2;else if(/завтра/.test(x))offset=1;else if(/вчера/.test(x))offset=-1;
+ if(/сегодня|завтра|послезавтра|вчера/.test(x))key=shiftDate(dateKey(),offset);
+ const months={'января':0,'февраля':1,'марта':2,'апреля':3,'мая':4,'июня':5,'июля':6,'августа':7,'сентября':8,'октября':9,'ноября':10,'декабря':11};
+ m=x.match(/(?:на|к|до|в)?\s*(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+(\d{4}))?/);
+ if(m){let y=+(m[3]||new Date().getFullYear()),d=new Date(y,months[m[2]],+m[1],12);if(!m[3]&&d<new Date(new Date().toDateString()))d.setFullYear(y+1);key=iso(d)}
+ return key;
+}
+function extractTime(text){const m=text.match(/(?:в|на|к)\s*(\d{1,2})(?::(\d{2}))?(?!\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря))(?:\s*(?:час(?:а|ов)?|ч))?/i);return m?String(Math.min(23,+m[1])).padStart(2,'0')+':'+String(+(m[2]||0)).padStart(2,'0'):''}
+function cleanTarget(s){return s.toLowerCase().replace(/\b(задачу|задача|дело|дела|на|в|к|до|сегодня|завтра|послезавтра|вчера|\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)|\d{1,2}:\d{2}|\d{1,2})\b/gi,' ').replace(/завтрашн\w*|сегодняшн\w*|послезавтрашн\w*/gi,' ').replace(/[«»"'.,!?;:—-]/g,' ').replace(/\s+/g,' ').trim()}
+function findTasks(query,date,time){const all=data().tasks;let q=cleanTarget(query);let a=all.filter(t=>(!date||t.date===date)&&(!time||t.time===time));if(q){const words=q.split(' ').filter(w=>w.length>1);a=a.filter(t=>words.some(w=>(t.title+' '+(t.note||'')).toLowerCase().includes(w)))}return a.sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''))}
+function saveTasks(a){localStorage.setItem('myspace_tasks',JSON.stringify(a));tasks=a;refresh()}
+function taskChoices(a){return a.map((t,i)=>(i+1)+'. '+t.title+' — '+dateLabel(t.date)+(t.time?' в '+t.time:'')).join('\n')}
 function addIdea(title){const d=data();d.board.push({id:Date.now(),category:'Идеи',title,photo:''});localStorage.setItem('myspace_board',JSON.stringify(d.board));board=d.board;refresh()}
 function addDiary(body){const d=data();d.entries.push({id:Date.now(),date:dateKey(),category:'Мои мысли',mood:'',text:body,photos:[]});localStorage.setItem('myspace_entries',JSON.stringify(d.entries));entries=d.entries;refresh()}
 function goTo(id){if(typeof go==='function')go(id);else if(id==='finance'&&typeof showFinance==='function')showFinance()}
@@ -744,23 +770,67 @@ function taskStats(){const a=data().tasks,done=a.filter(t=>t.done).length;return
 function diarySearch(q){const a=data().entries.filter(e=>(e.text||'').toLowerCase().includes(q)||(e.category||'').toLowerCase().includes(q)).slice(-5).reverse();return a.length?'Нашёл в дневнике:\n'+a.map(e=>dateLabel(e.date)+' — '+(e.text||'[запись с фото]').slice(0,180)).join('\n\n'):'В дневнике не нашла совпадений.'}
 function financeSummary(){const d=data(),a=d.payments,month=dateKey().slice(0,7),m=a.filter(p=>(p.date||'').startsWith(month)),sum=x=>x.reduce((s,p)=>s+(Number(p.amount)||0),0),paid=m.filter(p=>p.paid),late=m.filter(p=>!p.paid&&p.date<dateKey());return 'Обязательные платежи за текущий месяц:\nВсего: '+sum(m).toFixed(2)+' Br\nОплачено: '+sum(paid).toFixed(2)+' Br\nОсталось: '+sum(m.filter(p=>!p.paid)).toFixed(2)+' Br\nПросрочено: '+late.length+' платеж(ей).'}
 function process(raw){const text=raw.trim();if(!text)return;add(text,'user');input.value='';const low=text.toLowerCase().replace(/^[,\s]*(арис|арис,)[,\s]*/i,'').trim();let m;
- // Destructive finance command: phrase only arms a second, explicit confirmation.
+ // Hidden reset commands: separate confirmation states.
  const phrase=low.replace(/[.!?,;:]+$/,'').trim();
- if(window.__arisFinanceWipeArmed && /^подтверждаю$/i.test(phrase)){
-   localStorage.removeItem('myspace_payments');
-   localStorage.setItem('myspace_finance_wiped_at',String(Date.now()));
-   if(typeof window.mySpaceFinanceWipe==='function')window.mySpaceFinanceWipe();
-   window.__arisFinanceWipeArmed=false;
-   say('Готово.');return;
+ if(window.__arisFullWipeArmed){
+   if(/^нет$/i.test(phrase)){
+     window.__arisFullWipeArmed=false;
+     say('Готово.');
+     setTimeout(()=>{eraseAllAppData()},350);
+     return;
+   }
+   if(/^да$/i.test(phrase)||/^(отмена|отменить)$/i.test(phrase)){
+     window.__arisFullWipeArmed=false;say('Ладно.');return;
+   }
+   say('Не будешь жалеть?');return;
  }
- if(/^(обитель зла)$/i.test(phrase)){window.__arisFinanceWipeArmed=true;say('Подтверждаешь?');return;}
- if(window.__arisFinanceWipeArmed && /^(отмена|отменить)$/i.test(phrase)){window.__arisFinanceWipeArmed=false;say('Удаление финансов отменено.');return;}
- if((m=low.match(/^(?:добавь|создай|поставь)\s+(?:мне\s+)?задач[ауи]?(?:\s*[:—-])?\s*(.+)$/i))|| (m=low.match(/^задача\s*[:—-]\s*(.+)$/i))){let title=m[1].trim(),offset=0;
-   if(title.includes('послезавтра')){offset=2;title=title.replace(/послезавтра/ig,' ')}
-   else if(title.includes('завтра')){offset=1;title=title.replace(/завтра/ig,' ')}
-   else title=title.replace(/сегодня/ig,' ');
-   title=title.replace(/^[\s:—-]+|[\s.,!?;:—-]+$/g,'').replace(/\s+/g,' ').trim();
-   if(!title){say('Уточни, какую задачу добавить.');return}const date=addTask(title,offset);say('Добавил задачу «'+title+'» на '+dateLabel(date)+'.');return}
+ if(/^сара коннор$/i.test(phrase)){window.__arisFinanceWipeArmed=false;window.__arisFullWipeArmed=true;say('Не будешь жалеть?');return;}
+ // Hidden finance command: casual two-way confirmation.
+ if(window.__arisFinanceWipeArmed){
+   if(/^нет$/i.test(phrase)){
+     localStorage.removeItem('myspace_payments');
+     localStorage.setItem('myspace_finance_wiped_at',String(Date.now()));
+     if(typeof window.mySpaceFinanceWipe==='function')window.mySpaceFinanceWipe();
+     window.__arisFinanceWipeArmed=false;
+     say('Готово.');return;
+   }
+   if(/^да$/i.test(phrase)||/^(отмена|отменить)$/i.test(phrase)){
+     window.__arisFinanceWipeArmed=false;say('Ладно.');return;
+   }
+   say('Не будешь жалеть?');return;
+ }
+ if(/^(обитель зла)$/i.test(phrase)){window.__arisFinanceWipeArmed=true;say('Не будешь жалеть?');return;}
+ // Pending task deletion/update confirmation is deliberately separate from the hidden finance phrase.
+ if(pendingTaskAction && /^(подтверждаю|да|подтверждаю\s*)$/i.test(phrase)){
+   const a=data().tasks;
+   if(pendingTaskAction.type==='delete'){saveTasks(a.filter(t=>t.id!==pendingTaskAction.id));say('Удалил задачу.');}
+   else if(pendingTaskAction.type==='complete'){const t=a.find(t=>t.id===pendingTaskAction.id);if(t){t.done=true;saveTasks(a);say('Отметил задачу выполненной.')}else say('Задача уже не найдена.');}
+   pendingTaskAction=null;return;
+ }
+ if(pendingTaskAction && /^(отмена|отменить|нет)$/i.test(phrase)){pendingTaskAction=null;say('Отменил.');return;}
+ // Delete/cancel a task by title, date, or time. Ask before changing data.
+ if((m=low.match(/^(?:удали|удалить|отмени|отменить)\s+(?:мне\s+)?(?:задачу\s*)?(.+)$/i))){
+   const rawTarget=m[1].trim(),date=extractDate(rawTarget),time=extractTime(rawTarget),a=findTasks(rawTarget,date,time);
+   if(!a.length){say('Не нашёл такую задачу. Уточни название или дату.');return;}
+   if(a.length>1){say('Нашёл несколько задач. Уточни, какую именно:\n'+taskChoices(a.slice(0,8)));return;}
+   pendingTaskAction={type:'delete',id:a[0].id};say('Удалить «'+a[0].title+'»?');return;
+ }
+ // Reschedule or change the time of an existing task.
+ if((m=low.match(/^(?:перенеси|перенести|измени\s+дату\s+(?:задачи\s*)?|передвинь)\s*(?:задачу\s*)?(.+?)\s+(?:на|в)\s+(.+)$/i))){
+   const target=m[1].trim(),dest=m[2].trim(),date=extractDate(dest)||extractDate(target),time=extractTime(dest)||extractTime(target),a=findTasks(target,extractDate(target),extractTime(target));
+   if(!a.length){say('Не нашёл задачу для переноса. Уточни её название.');return;}if(a.length>1){say('Нашёл несколько задач. Уточни, какую перенести:\n'+taskChoices(a.slice(0,8)));return;}
+   const t=a[0];lastTaskContext={date:t.date,time:t.time||''};localStorage.setItem('myspace_aris_last_task_context',JSON.stringify(lastTaskContext));if(date)t.date=date;if(time)t.time=time;if(!date&&!time){say('Укажи новую дату или время.');return;}saveTasks(data().tasks.map(x=>x.id===t.id?t:x));say('Перенёс «'+t.title+'» на '+dateLabel(t.date)+(t.time?' в '+t.time:'')+'.');return;
+ }
+ // Mark a task as completed.
+ if((m=low.match(/^(?:выполнил(?:а)?|сделал(?:а)?|закончил(?:а)?|отметь\s+(?:как\s+)?выполненной?)\s*(?:задачу\s*)?(.+)$/i))){const a=findTasks(m[1],extractDate(m[1]),extractTime(m[1])).filter(t=>!t.done);if(a.length===1){pendingTaskAction={type:'complete',id:a[0].id};say('Отметить «'+a[0].title+'» выполненной?');}else if(a.length>1)say('Уточни задачу:\n'+taskChoices(a));else say('Не нашёл активную задачу.');return;}
+ // Rename an existing task.
+ if((m=low.match(/^(?:переименуй|измени\s+название\s+задачи)\s+(.+?)\s+(?:на|в)\s+(.+)$/i))){const a=findTasks(m[1],extractDate(m[1]),extractTime(m[1]));if(a.length===1){const id=a[0].id,newTitle=m[2].trim(),all=data().tasks.map(t=>t.id===id?{...t,title:newTitle}:t);saveTasks(all);say('Изменил название задачи на «'+newTitle+'».');}else say(a.length?'Уточни, какую задачу изменить.':'Не нашёл такую задачу.');return;}
+ if((m=low.match(/^(?:добавь|создай|поставь)\s+(?:мне\s+)?(?:ещё\s+)?задач[ауи]?(?:\s*[:—-])?\s*(.+)$/i))|| (m=low.match(/^задача\s*[:—-]\s*(.+)$/i))){let title=m[1].trim(),offset=0;
+   const sameDate=/эту же дату|на ту же дату|в тот же день/i.test(title),sameTime=/это же время|в то же время|на то же время/i.test(title);
+   const explicitDate=extractDate(title)||(sameDate&&lastTaskContext?lastTaskContext.date:null),time=extractTime(title)||(sameTime&&lastTaskContext?lastTaskContext.time:'');if(/послезавтра/i.test(title))offset=2;else if(/завтра/i.test(title))offset=1;
+   if(sameDate&&!explicitDate){say('Уточни дату: я не вижу, к какой задаче ты отсылаешься.');return}if(sameTime&&!time){say('Уточни время предыдущей задачи.');return}
+   title=title.replace(/эту же дату|на ту же дату|в тот же день|это же время|в то же время|на то же время|послезавтрашн\w*|завтрашн\w*|сегодняшн\w*|послезавтра|завтра|сегодня/ig,' ').replace(/(?:на|в|к)\s*\d{1,2}(?::\d{2})?\s*(?:час(?:а|ов)?|ч)?/ig,' ').replace(/\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+\d{4})?/ig,' ').replace(/^[\s:—-]+|[\s.,!?;:—-]+$/g,'').replace(/\s+/g,' ').trim();
+   if(!title){say('Уточни, какую задачу добавить.');return}const date=addTask(title,explicitDate?0:offset,time);if(explicitDate){const d=data().tasks;d[d.length-1].date=explicitDate;saveTasks(d);lastTaskContext={date:explicitDate,time};localStorage.setItem('myspace_aris_last_task_context',JSON.stringify(lastTaskContext))}say('Добавил задачу «'+title+'» на '+dateLabel(explicitDate||date)+(time?' в '+time:'')+'.');return}
  if((m=text.match(/^(?:запиши|добавь|сохрани)\s+идею\s*[:—-]?\s*(.+)$/i))||(m=text.match(/^идея\s*[:—-]\s*(.+)$/i))){if(!m[1].trim()){say('Напиши саму идею.');return}addIdea(m[1].trim());say('Сохранил идею в разделе «Вдохновение».');return}
  if((m=text.match(/^(?:запиши\s+в\s+дневник|сохрани\s+в\s+дневник|дневник)\s*[:—-]?\s*(.+)$/i))){if(!m[1].trim()){say('Напиши текст записи.');return}addDiary(m[1].trim());say('Запись добавлена в дневник.');return}
  if(/планы?.*(завтра)|что.*завтра/.test(low)){say(plans(1));return}if(/планы?.*(сегодня)|что.*сегодня/.test(low)){say(plans(0));return}if(/недел|ближайшие семь/.test(low)&&/план|задач|дел/.test(low)){say(week());return}
@@ -771,8 +841,8 @@ function process(raw){const text=raw.trim();if(!text)return;add(text,'user');inp
  if(/идеи|вдохновен/.test(low)){const a=data().board.slice(-8).reverse();say(a.length?'Последние идеи:\n'+a.map((x,i)=>(i+1)+'. '+(x.title||'Идея')).join('\n'):'В разделе вдохновения пока пусто.');goTo('inspiration');return}
  if(/дневник|запис/.test(low)){const a=data().entries.slice(-5).reverse();say(a.length?'Последние записи дневника:\n'+a.map(e=>dateLabel(e.date)+' — '+(e.text||'[запись с фото]').slice(0,150)).join('\n\n'):'Дневник пока пуст.');goTo('diary');return}
  if(/трениров|пробеж|бег/.test(low)){const a=data().tasks.filter(t=>(t.category||'').toLowerCase()==='спорт').sort((x,y)=>y.date.localeCompare(x.date)).slice(0,8);say(a.length?'В MY SPACE есть такие спортивные задачи:\n'+a.map(t=>dateLabel(t.date)+' — '+t.title+(t.done?' ✓':'')).join('\n'):'Пока не вижу тренировок. Huawei Health ещё не подключён, поэтому данные часов сюда не поступают.');return}
- if(/помощ|что ты умеешь|команд/.test(low)){say('Я могу работать с данными MY SPACE. Например:\n• Добавь задачу: пробежка завтра\n• Запиши идею: снять ролик\n• Запиши в дневник: сегодня…\n• Какие планы на сегодня/завтра?\n• Покажи задачи на неделю\n• Сколько задач выполнено?\n• Сколько платежей осталось?\n• Найди в дневнике записи про бег\n• «Обитель зла» — удалить финансовые данные с дополнительным подтверждением');return}
- say('Я пока не нашёл подходящего действия для этой фразы. Могу создавать задачи, сохранять идеи и записи, показывать планы, статистику, платежи и искать записи дневника.');}
+ if(/помощ|что ты умеешь|команд/.test(low)){say('Я могу управлять задачами: добавлять, удалять и отменять, переносить по датам и времени, менять названия, отмечать выполненными. Например:\n• Добавь задачу: пробежка завтра в 08:00\n• Перенеси растяжку на послезавтра в 19:00\n• Удали задачу «растяжка»\n• Отметь пробежку выполненной\n• Запиши идею: снять ролик\n• Запиши в дневник: сегодня…\n• Какие планы на сегодня/завтра?\n• Покажи задачи на неделю\n• Сколько задач выполнено?\n• Сколько платежей осталось?\n• Найди в дневнике записи про бег');return}
+ say('Я пока не нашёл подходящего действия для этой фразы. Могу добавлять, удалять, переносить и редактировать задачи, отмечать их выполненными, сохранять идеи и записи, показывать планы, статистику и платежи, а также искать записи дневника.');}
 function send(){process(input.value)}$('arisSend').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 // Restore the recent dialogue locally between page visits.
 chat.forEach(x=>add(x.text,x.who,false));
