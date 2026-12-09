@@ -54,7 +54,7 @@ textarea{min-height:90px;resize:vertical}label{display:block;font-size:11px;colo
 .aris-about-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .aris-about-title{font-size:23px;letter-spacing:2px;margin:6px 0 0;font-weight:600}
 .aris-about-title span{font-size:11px;letter-spacing:3px;color:var(--muted);margin-left:5px}
-.aris-about-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#111;color:var(--blue);font-size:22px}
+.aris-about-mark{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:#111}.aris-about-icon{width:42px;height:42px;display:block}
 .aris-expansion{font-size:13px;font-weight:600;margin:18px 0 4px;line-height:1.5}
 .aris-translation{font-size:12px;color:var(--muted);margin:0}
 .aris-about-divider{height:1px;background:#d9e8e5;margin:16px 0}
@@ -123,7 +123,13 @@ textarea{min-height:90px;resize:vertical}label{display:block;font-size:11px;colo
 <section id="settings" class="tab">
  <h2>Ещё</h2>
  <div class="card aris-about-card">
-  <div class="aris-about-top"><div><div class="eyebrow">ТВОЙ ПОМОЩНИК MY SPACE</div><h3 class="aris-about-title">АРИС <span>ARIS</span></h3></div><div class="aris-about-mark">✦</div></div>
+  <div class="aris-about-top"><div><div class="eyebrow">ТВОЙ ПОМОЩНИК MY SPACE</div><h3 class="aris-about-title">АРИС <span>ARIS</span></h3></div><div class="aris-about-mark" aria-label="Эмблема Ариса"><svg class="aris-about-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <circle cx="32" cy="32" r="24.5" fill="none" stroke="#89ced3" stroke-width="2.5"/>
+  <path d="M32 1.8 37.2 19.8 32 25 26.8 19.8Z M62.2 32 44.2 37.2 39 32 44.2 26.8Z M32 62.2 26.8 44.2 32 39 37.2 44.2Z M1.8 32 19.8 26.8 25 32 19.8 37.2Z" fill="#89ced3"/>
+  <path d="M32 13.5 39.2 24.8 50.5 32 39.2 39.2 32 50.5 24.8 39.2 13.5 32 24.8 24.8Z" fill="#89ced3"/>
+  <path d="M31.8 22.1c-3.1-2.6-7.9-1.2-8.5 2.8-3.8.5-5.4 4.8-3.3 7.8-2.1 3.1-.6 7.2 3 8.1-.1 3.7 4 5.8 7 3.7 1.2.8 2.4 1.1 3.8.5 2.9 2 7.1.1 7-3.5 3.6-1.1 4.8-5.1 2.7-8.1 1.8-3.2-.1-7.1-3.5-7.7-.8-3.8-5.2-5.4-8.2-2.9Z" fill="#111"/>
+  <path d="M32 23.2v20.4M24.1 27.1c2.4.2 3.2 2.1 2.8 4.1m-4.2 4.1c2.7-.4 4.2 1.3 4 3.5m11.2-11.7c-2.2.2-3.1 2.1-2.7 4.1m4.2 4.1c-2.7-.4-4.2 1.3-4 3.5" fill="none" stroke="#89ced3" stroke-width="1.7" stroke-linecap="round"/>
+ </svg></div></div>
   <p class="aris-expansion">Adaptive Reasoning &amp; Intelligence System</p>
   <p class="aris-translation">Адаптивная система мышления и интеллекта</p>
   <div class="aris-about-divider"></div>
@@ -150,10 +156,10 @@ textarea{min-height:90px;resize:vertical}label{display:block;font-size:11px;colo
 <nav>
  <button class="active" onclick="go('home',this)"><span>⌂</span>Главная</button>
  <button onclick="go('calendar',this)"><span>▦</span>Календарь</button>
- <button onclick="go('tasks',this)"><span>✓</span>Задачи</button>
- <button onclick="go('diary',this)"><span>▤</span>Дневник</button>
+ <button onclick="go('tasks',this)" aria-label="Задачи"><span aria-hidden="true">☷</span>Задачи</button>
+ <button onclick="go('diary',this)" aria-label="Дневник"><span aria-hidden="true">▣</span>Дневник</button>
  <button onclick="go('inspiration',this)"><span>✓</span>Идеи</button>
- <button onclick="go('analytics',this)"><span>▦</span>Итоги</button>
+ <button onclick="go('analytics',this)" aria-label="Итоги"><span aria-hidden="true">◎</span>Итоги</button>
  <button onclick="go('settings',this)"><span>⚙</span>Ещё</button>
 </nav>
 <div class="modal" id="taskModal"><div class="modalbox"><button class="close" onclick="closeTaskForm()">Закрыть</button><h2 id="taskFormTitle">Новая задача</h2>
@@ -684,7 +690,7 @@ function build(){
  <label>Категория</label><select id="finCategory"><option>Жильё</option><option>Коммунальные услуги</option><option>Связь и интернет</option><option>Кредиты и долги</option><option>Подписки</option><option>Здоровье</option><option>Транспорт</option><option>Другое</option></select>
  <label>Комментарий</label><textarea id="finNote" placeholder="Дополнительная информация"></textarea>
  <div class="btnrow"><button class="btn primary" id="finSave">Сохранить</button><button class="btn" id="finCancel">Отмена</button></div></div>`;byId('main').appendChild(section);}
- let nav=byId('finNav');if(!nav){nav=document.createElement('button');nav.id='finNav';nav.type='button';nav.setAttribute('aria-label','Финансы');nav.innerHTML='<span>$</span>';const n=document.querySelector('nav');n.insertBefore(nav,n.children[2]||null);}nav.onclick=showFinance;
+ let nav=byId('finNav');if(!nav){nav=document.createElement('button');nav.id='finNav';nav.type='button';nav.setAttribute('aria-label','Финансы');nav.innerHTML='<span aria-hidden="true">$</span>Финансы';const n=document.querySelector('nav');n.insertBefore(nav,n.children[2]||null);}nav.onclick=showFinance;
  if(!byId('financeHome')){const card=document.createElement('div');card.className='card finance-home-bottom';card.id='financeHome';card.innerHTML='<div class="row"><h3>Обязательные платежи</h3><button class="btn" id="finHomeOpen">Открыть</button></div><div id="finHomeContent" class="finance-widget"></div>';const home=byId('home');home.appendChild(card);byId('finHomeOpen').onclick=showFinance;}
  byId('finPrev').onclick=()=>{viewedMonth=new Date(viewedMonth.getFullYear(),viewedMonth.getMonth()-1,1);draw();};
  byId('finNext').onclick=()=>{viewedMonth=new Date(viewedMonth.getFullYear(),viewedMonth.getMonth()+1,1);draw();};
@@ -734,16 +740,7 @@ body.dark #arisLauncher{color:#f2f5f7}body.dark .aris-controls button{color:var(
 </button>
 <div id="arisPanel" role="dialog" aria-label="Помощник Арис">
  <div class="aris-head"><div><strong>АРИС</strong><div class="small">Помощник MY SPACE</div></div><button id="arisClose" type="button" aria-label="Закрыть">×</button></div>
- <div id="arisLog" class="aris-log"><div class="aris-msg bot">Я на связи. Теперь я могу работать с задачами, дневником, идеями и обязательными платежами.
-
-Попробуй спросить:
-• Какие планы на завтра?
-• Покажи задачи на неделю
-• Сколько задач выполнено?
-• Сколько платежей осталось?
-• Найди в дневнике записи про бег
-
-Или скажи: «Добавь задачу: пробежка завтра».</div></div>
+ <div id="arisLog" class="aris-log"></div>
  <div class="aris-controls"><input id="arisInput" type="text" placeholder="Напиши команду…" autocomplete="off"><button id="arisMic" type="button" title="Голосовой ввод">🎙</button><button id="arisSend" type="button">➤</button></div>
  <div class="aris-hint" id="arisHint" aria-live="polite"></div>
 </div>
@@ -752,14 +749,15 @@ body.dark #arisLauncher{color:#f2f5f7}body.dark .aris-controls button{color:var(
 'use strict';
 const $=id=>document.getElementById(id),panel=$('arisPanel'),log=$('arisLog'),input=$('arisInput'),hint=$('arisHint');
 const CHAT_KEY='myspace_aris_chat_v2',CTX_KEY='myspace_aris_last_task_context';
-let chat=[];try{chat=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]')}catch(e){chat=[]}
+let chat=[];try{localStorage.removeItem(CHAT_KEY)}catch(e){}
 let pendingTaskAction=null,lastTaskContext=null;window.__arisFinanceWipeArmed=false;window.__arisFullWipeArmed=false;try{lastTaskContext=JSON.parse(localStorage.getItem(CTX_KEY)||'null')}catch(e){}
 async function eraseAllAppData(){try{localStorage.clear()}catch(e){}try{sessionStorage.clear()}catch(e){}try{if(indexedDB.databases){const dbs=await indexedDB.databases();await Promise.all(dbs.map(db=>db.name?new Promise(resolve=>{const req=indexedDB.deleteDatabase(db.name);req.onsuccess=req.onerror=req.onblocked=()=>resolve()}):Promise.resolve()))}}catch(e){}try{if('caches'in window){const names=await caches.keys();await Promise.all(names.map(name=>caches.delete(name)))}}catch(e){}try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(reg=>reg.unregister()))}}catch(e){}location.reload()}
-function add(text,who,save=true){const d=document.createElement('div');d.className='aris-msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;if(save){chat.push({text,who,at:Date.now()});chat=chat.slice(-40);try{localStorage.setItem(CHAT_KEY,JSON.stringify(chat))}catch(e){}}}
+function add(text,who){const d=document.createElement('div');d.className='aris-msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
 function say(text){add(text,'bot');if('speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=.96;const voices=window.speechSynthesis.getVoices();const ru=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ru'));if(ru)u.voice=ru;window.speechSynthesis.speak(u)}}
 function dateKey(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dateLabel(key){return new Date(key+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}
-function open(){panel.classList.add('open');input.focus()}$('arisLauncher').addEventListener('click',open);$('arisClose').addEventListener('click',()=>panel.classList.remove('open'));
+function overdueSummary(){const today=dateKey();const list=data().tasks.filter(t=>t.date&&t.date<today&&!t.done&&!t.cancelled).sort((a,b)=>sortTaskForAris(a,b));if(!list.length)return 'Просроченных задач нет. Всё актуально.';return 'Просроченные задачи ('+list.length+'):\n'+list.map((t,i)=>(i+1)+'. '+dateLabel(t.date)+' — '+t.title+(t.time?' в '+t.time:'')+(t.category?' · '+t.category:'')).join('\n')+'\n\nМогу перенести конкретную задачу на новую дату или отметить её выполненной.'}
+function open(){log.replaceChildren();input.value='';hint.textContent='';panel.classList.add('open');input.focus()}$('arisLauncher').addEventListener('click',open);$('arisClose').addEventListener('click',()=>panel.classList.remove('open'));
 function data(){let read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};return {tasks:read('myspace_tasks'),entries:read('myspace_entries'),board:read('myspace_board'),payments:read('myspace_payments')}}
 function refresh(){if(typeof renderAll==='function')renderAll();if(typeof window.mySpaceFinanceRefresh==='function')window.mySpaceFinanceRefresh()}
 function saveTasks(a){localStorage.setItem('myspace_tasks',JSON.stringify(a));tasks=a;refresh()}
@@ -828,6 +826,7 @@ function process(raw){const text=String(raw||'').trim();if(!text)return;add(text
  // Create tasks, including repeated schedules and same-date/same-time follow-ups.
  if((m=low.match(/^(?:добавь|создай|поставь|запланируй)\s+(?:мне\s+)?(?:ещё\s+)?(?:задачу\s*[:—-]?\s*)?(.+)$/i))||(m=low.match(/^задача\s*[:—-]\s*(.+)$/i))){let spec=m[1].trim(),repeatRule='',ruleMatch=spec.match(/(каждый день|ежедневно|(?:каждую неделю|еженедельно)(?:\s+по\s+(?:понедельникам|вторникам|средам|четвергам|пятницам|субботам|воскресеньям)(?:\s*,?\s*и?\s*(?:понедельникам|вторникам|средам|четвергам|пятницам|субботам|воскресеньям))*)?|по\s+(?:понедельникам|вторникам|средам|четвергам|пятницам|субботам|воскресеньям)(?:\s*,?\s*и?\s*(?:понедельникам|вторникам|средам|четвергам|пятницам|субботам|воскресеньям))*)/i);if(ruleMatch){repeatRule=ruleMatch[1].toLowerCase();spec=spec.replace(ruleMatch[0],' ')}const sameDate=/эту же дату|на ту же дату|в тот же день/i.test(spec),sameTime=/это же время|в то же время|на то же время/i.test(spec),explicitDate=extractDate(spec)||(sameDate&&lastTaskContext?lastTaskContext.date:null),time=extractTime(spec)||(sameTime&&lastTaskContext?lastTaskContext.time:'');let start=explicitDate||(/послезавтра/.test(spec)?dateKey(2):/завтра|завтрашн/.test(spec)?dateKey(1):dateKey());let category=parseCategory(spec)||'Личное',priority=/срочн/.test(spec)?'Срочный':/важн/.test(spec)?'Важный':'Обычный',reminder=/напомни|напоминание/.test(spec);let title=spec.replace(/эту же дату|на ту же дату|в тот же день|это же время|в то же время|на то же время|послезавтра|завтра|сегодня|завтрашн\p{L}*|сегодняшн\p{L}*/giu,' ').replace(/\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+\d{4})?/giu,' ').replace(/(?:в|на|к)\s*\d{1,2}(?::\d{2})?\s*(?:час(?:а|ов)?|ч)?/giu,' ').replace(/\b(?:работа|спорт|личное|отдых|здоровье|другое|срочно|срочная|важно|важная|напомни|напоминание)\b/giu,' ').replace(/\s+/g,' ').replace(/^[\s:—-]+|[\s.,!?;:—-]+$/g,'').trim();if(!title){say('Уточни название задачи.');return}if(sameDate&&!explicitDate){say('Уточни дату предыдущей задачи.');return}if(sameTime&&!time){say('Уточни время предыдущей задачи.');return}let dates=repeatRule?recurrenceDates(start,repeatRule,90):[start];if(repeatRule&&!dates.length){say('Не смог определить дни повторения.');return}const group=repeatRule?'rep_'+Date.now():null,opts={category,priority,reminder,repeatGroup:group,repeatRule};const conflict=timeConflict(start,time);if(conflict){pendingTaskAction={type:'create',title,date:start,time,opts};say('На '+dateLabel(start)+' в '+time+' уже стоит «'+conflict.title+'». Всё равно добавить ещё одну задачу?');return}let made=dates.map((dt,i)=>addTask(title,dt,time,opts));rememberTask(made[0]);say(repeatRule?'Создал «'+title+'» на '+dates.length+' дат вперед ('+repeatRule+'), начиная с '+dateLabel(start)+(time?' в '+time:'')+'.':'Добавил задачу «'+title+'» на '+dateLabel(start)+(time?' в '+time:'')+'.');return}
  if(/(?:спланируй|обзор|распиши|что у меня).*день|мой день|план на день/.test(low)){const key=extractDate(low)||dateKey(),a=data().tasks.filter(t=>t.date===key&&!t.cancelled).sort((x,y)=>(x.time||'').localeCompare(y.time||''));const title=key===dateKey()?'сегодня':key===dateKey(1)?'завтра':dateLabel(key);say(a.length?'План на '+title+':\n'+a.map((t,i)=>(i+1)+'. '+(t.time?t.time+' — ':'')+t.title+(t.done?' ✓':'')+(t.category?' · '+t.category:'')).join('\n'):'На '+title+' задач пока нет.');goTo('tasks');return}
+ if(/просроч|пропущенн|должн.*сделать раньше/.test(low)){say(overdueSummary());goTo('tasks');return}
  if(/планы?.*(завтра)|что.*завтра/.test(low)){say(plans(1));return}if(/планы?.*(сегодня)|что.*сегодня/.test(low)){say(plans(0));return}if(/недел|ближайшие семь/.test(low)&&/план|задач|дел/.test(low)){say(week());return}if(/сколько.*задач|статистик.*задач|как.*с задачами|выполнени.*задач/.test(low)){say(taskStats());return}
  if(/покажи.*задач|список.*задач|мои дела/.test(low)){const a=data().tasks.filter(t=>!t.done&&!t.cancelled).sort((x,y)=>x.date.localeCompare(y.date)).slice(0,12);say(a.length?'Ближайшие активные задачи:\n'+a.map((t,i)=>(i+1)+'. '+dateLabel(t.date)+' — '+t.title+(t.time?' в '+t.time:'')).join('\n'):'Активных задач нет.');goTo('tasks');return}
  if((m=text.match(/(?:найди|поищи|что я писала|что записано).*дневник.*(?:про|о|об)?\s*(.+)$/i))||(m=text.match(/^дневник\s+поиск\s*[:—-]?\s*(.+)$/i))){say(diarySearch(m[1].trim().toLowerCase()));goTo('diary');return}
@@ -835,9 +834,9 @@ function process(raw){const text=String(raw||'').trim();if(!text)return;add(text
  if(/идеи|вдохновен/.test(low)){const a=data().board.slice(-8).reverse();say(a.length?'Последние идеи:\n'+a.map((x,i)=>(i+1)+'. '+(x.title||'Идея')).join('\n'):'В разделе вдохновения пока пусто.');goTo('inspiration');return}
  if(/дневник|запис/.test(low)){const a=data().entries.slice(-5).reverse();say(a.length?'Последние записи дневника:\n'+a.map(e=>dateLabel(e.date)+' — '+(e.text||'[запись с фото]').slice(0,150)).join('\n\n'):'Дневник пока пуст.');goTo('diary');return}
  if(/трениров|пробеж|бег/.test(low)){const a=data().tasks.filter(t=>(t.category||'').toLowerCase()==='спорт'&&!t.cancelled).sort((x,y)=>y.date.localeCompare(x.date)).slice(0,8);say(a.length?'В MY SPACE есть такие спортивные задачи:\n'+a.map(t=>dateLabel(t.date)+' — '+t.title+(t.done?' ✓':'')).join('\n'):'Пока не вижу тренировок. Huawei Health ещё не подключён, поэтому данные часов сюда не поступают.');return}
- if(/помощ|что ты умеешь|команд/.test(low)){say('Я могу управлять задачами обычными фразами: создавать разовые и повторяющиеся, находить конкретные задачи, удалять и отменять, переносить по датам и времени, менять название, категорию и приоритет, включать напоминания, отмечать выполненными и возвращать в активные. Понимаю короткие продолжения вроде «перенеси её на пятницу» и «на час позже», помню последнюю обсуждавшуюся задачу и проверяю совпадения по времени. Также могу показывать планы и статистику, сохранять идеи и записи дневника, искать записи и показывать платежи.');return}
+ if(/помощ|что ты умеешь|команд/.test(low)){say('Я могу управлять задачами обычными фразами: создавать разовые и повторяющиеся, находить конкретные задачи, удалять и отменять, переносить по датам и времени, менять название, категорию и приоритет, включать напоминания, отмечать выполненными и возвращать в активные. Понимаю короткие продолжения вроде «перенеси её на пятницу» и «на час позже», помню последнюю обсуждавшуюся задачу и проверяю совпадения по времени. Также могу показывать планы, находить просроченные задачи и статистику, сохранять идеи и записи дневника, искать записи и показывать платежи.');return}
  say('Я не понял команду. Могу создавать и редактировать задачи, переносить их, удалять, отменять, отмечать выполненными, настраивать категории, приоритеты, напоминания и повторения. Скажи действие обычными словами — например: «Перенеси растяжку на пятницу в 19:00».')}
-function send(){process(input.value)}$('arisSend').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});chat.forEach(x=>add(x.text,x.who,false));
+function send(){process(input.value)}$('arisSend').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('arisMic').disabled=true;hint.textContent='Голосовой ввод не поддерживается этим браузером. Можно общаться текстом.'}else{$('arisMic').addEventListener('click',()=>{try{const rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=1;hint.textContent='Слушаю…';rec.onresult=e=>{input.value=e.results[0][0].transcript;process(input.value);hint.textContent='Готово.'};rec.onerror=e=>{hint.textContent=e.error==='not-allowed'?'Разреши доступ к микрофону в настройках браузера.':(e.error==='network'?'Браузер не смог подключиться к сервису распознавания речи. Используй микрофон клавиатуры для диктовки в поле ввода.':'Распознавание речи недоступно в этом браузере. Используй микрофон клавиатуры для диктовки в поле ввода.')};rec.onend=()=>{if(hint.textContent==='Слушаю…')hint.textContent='Голосовой ввод завершён.'};rec.start()}catch(e){hint.textContent='Не удалось запустить микрофон.'}})}
 
 })();
