@@ -1,1 +1,42 @@
+name: Build OLI SPACE APK
 
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'OLI_SPACE_ANDROID_PROJECT_READY.zip'
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Extract Android project
+        run: unzip -o OLI_SPACE_ANDROID_PROJECT_READY.zip
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build OLI SPACE debug APK
+        working-directory: MY_SPACE_Android_Project
+        run: gradle --no-daemon clean assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OLI-SPACE-APK-v1.4
+          path: MY_SPACE_Android_Project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
