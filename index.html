@@ -143,7 +143,7 @@ textarea{min-height:90px;resize:vertical}label{display:block;font-size:11px;colo
  <div class="card"><h3>Настройки и данные</h3>
  <div class="card"><h3>Резервная копия</h3><p class="small">Сохрани файл с задачами, дневником и доской вдохновения. Это особенно важно, пока данные хранятся в браузере телефона.</p><div class="btnrow"><button class="btn primary" onclick="backup()">Скачать резервную копию</button><button class="btn" onclick="document.getElementById('restoreFile').click()">Восстановить из файла</button><input id="restoreFile" type="file" accept="application/json" class="hidden"></div></div>
  <div class="card"><h3>Напоминания</h3><p class="small">Можно разрешить уведомления браузера. Их работа зависит от браузера, разрешений и того, открыто ли приложение.</p><button class="btn" onclick="enableNotifications()">Разрешить уведомления</button><div class="small" id="notifyStatus" style="margin-top:8px"></div></div>
- <div class="card"><h3>О приложении</h3><p class="small">MY SPACE сейчас сохраняет данные локально в браузере этого устройства. Для облачной синхронизации, защищённого входа и интеграций с DIKIDI / Google Calendar понадобится отдельно подключить серверную базу и API. Эти интеграции пока не активны.</p><p class="small">Не очищай данные сайта и кэш браузера без резервной копии.</p></div>
+ <div class="card"><h3>О приложении</h3><p class="small">MY SPACE использует личное облачное хранилище с защищённым входом и синхронизацией между твоими устройствами. Для работы с данными требуется подключение к интернету; офлайн-синхронизация будет добавлена отдельно.</p><p class="small">Не очищай данные сайта и кэш браузера без резервной копии.</p></div>
 </section>
 </main>
 
@@ -703,6 +703,7 @@ function draw(){const list=forMonth(viewedMonth).slice().sort((a,b)=>a.date.loca
 function renderHome(){const list=forMonth(new Date()),t=totals(list),next=list.filter(p=>!p.paid&&p.date>=isoDate(new Date())).sort((a,b)=>a.date.localeCompare(b.date))[0];const target=byId('finHomeContent');if(!target)return;target.innerHTML=`<div class="finance-summary"><div><strong>${money(t.all)}</strong><div class="small">Всего</div></div><div><strong>${money(t.paid)}</strong><div class="small">Оплачено</div></div><div><strong>${money(t.all-t.paid)}</strong><div class="small">Осталось</div></div></div><div class="small">${next?'Ближайший платёж: '+escapeHtml(next.name)+' ‹ '+money(next.amount)+' · '+escapeHtml(next.date):'Нет предстоящих платежей'}</div>`;}
 function copyPrevious(){const prev=new Date(viewedMonth.getFullYear(),viewedMonth.getMonth()-1,1),source=forMonth(prev);if(!source.length){tell('В прошлом месяце нет платежей для копирования.');return;}const targetMonth=monthId(viewedMonth),existing=new Set(forMonth(viewedMonth).map(p=>p.name.toLowerCase()+'_'+p.date.slice(8)));const fresh=source.filter(p=>{const day=Math.min(Number(p.date.slice(8)),new Date(viewedMonth.getFullYear(),viewedMonth.getMonth()+1,0).getDate());return !existing.has(p.name.toLowerCase()+'_'+String(day).padStart(2,'0'));});if(!fresh.length){tell('Такие платежи уже есть в выбранном месяце.');return;}if(!confirm('Скопировать '+fresh.length+' платеж(ей) в '+monthLabel(viewedMonth)+'?'))return;fresh.forEach(p=>{const day=Math.min(Number(p.date.slice(8)),new Date(viewedMonth.getFullYear(),viewedMonth.getMonth()+1,0).getDate());payments.push({...p,id:'pay_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),date:targetMonth+'-'+String(day).padStart(2,'0'),paid:false,created:Date.now()});});persistPayments();draw();tell('Платежи скопированы.');}
 window.mySpaceFinancePaid=togglePaid;window.mySpaceFinanceEdit=edit;window.mySpaceFinanceDelete=remove;window.mySpaceFinanceWipe=function(){payments=[];persistPayments();draw();};
+window.mySpaceApplyPayments=function(value){payments=Array.isArray(value)?value:[];draw();};
 // Include payments in the existing JSON backup without changing other app data.
 const previousBackup=window.backup;
 window.backup=function(){const data={app:'MY SPACE',version:3,exportedAt:new Date().toISOString(),entries:typeof entries!=='undefined'?entries:[],board:typeof board!=='undefined'?board:[],tasks:typeof tasks!=='undefined'?tasks:[],payments};const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-space-backup-'+isoDate(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);tell('Резервная копия подготовлена.');};
@@ -842,5 +843,83 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('ari
 })();
 </script>
 <!-- END ARIS ASSISTANT -->
+
+
+<!-- MY SPACE CLOUD AUTH + REALTIME SYNC -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+#msCloudGate{position:fixed;inset:0;z-index:999999;background:rgba(247,246,242,.98);display:flex;align-items:center;justify-content:center;padding:22px;font-family:inherit;color:#111}
+#msCloudGate .ms-auth-card{width:min(100%,420px);background:#fff;border:1px solid #e8e5df;border-radius:22px;padding:25px;box-shadow:0 12px 40px #00000012}
+#msCloudGate h2{margin:0 0 8px;font-size:27px}#msCloudGate p{color:#666;line-height:1.45;font-size:14px}
+#msCloudGate label{display:block;margin:14px 0 6px;font-size:14px}#msCloudGate input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font:inherit;box-sizing:border-box;background:#fff;color:#111}
+#msCloudGate button{width:100%;padding:13px;border:0;border-radius:12px;margin-top:12px;font:inherit;font-weight:600;cursor:pointer;background:#c9e2f1;color:#111}
+#msCloudGate button.secondary{background:#f1f0ec}#msCloudGate button:disabled{opacity:.5}
+#msCloudMsg{font-size:13px;min-height:20px;margin-top:12px;color:#555;white-space:pre-wrap}
+#msCloudBadge{position:fixed;z-index:99990;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));background:#111;color:#c9e2f1;border-radius:20px;padding:7px 11px;font:12px inherit;box-shadow:0 3px 14px #0002;display:none}
+body.dark #msCloudGate{background:rgba(20,20,20,.98);color:#fff}body.dark #msCloudGate .ms-auth-card{background:#292929;border-color:#444}body.dark #msCloudGate input{background:#1d1d1d;color:#fff;border-color:#555}body.dark #msCloudGate button.secondary{background:#444;color:#fff}
+</style>
+<div id="msCloudGate" aria-modal="true" role="dialog">
+ <div class="ms-auth-card">
+  <h2>MY SPACE</h2>
+  <p>Войди в своё пространство. Данные будут храниться в личном облаке и синхронизироваться между устройствами.</p>
+  <label for="msCloudEmail">Электронная почта</label><input id="msCloudEmail" type="email" autocomplete="username" placeholder="name@example.com">
+  <label for="msCloudPassword">Пароль</label><input id="msCloudPassword" type="password" autocomplete="current-password" placeholder="Не менее 8 символов">
+  <button id="msCloudLogin">Войти</button>
+  <button id="msCloudSignup" class="secondary">Создать аккаунт</button>
+  <div id="msCloudMsg">Подключаем облако…</div>
+ </div>
+</div>
+<div id="msCloudBadge">☁ Синхронизация</div>
+<script>
+(()=>{
+ 'use strict';
+ const PROJECT_URL='https://lotiruwpdjutthfsfcht.supabase.co';
+ const PUBLISHABLE_KEY='sb_publishable_nU5sIc4RX7DSsg2qQB78kg_D27QqV_7';
+ const TABLE='myspace_data';
+ const gate=document.getElementById('msCloudGate'),msg=document.getElementById('msCloudMsg'),badge=document.getElementById('msCloudBadge');
+ const loginBtn=document.getElementById('msCloudLogin'),signupBtn=document.getElementById('msCloudSignup');
+ const email=document.getElementById('msCloudEmail'),password=document.getElementById('msCloudPassword');
+ const nativeSet=Storage.prototype.setItem,nativeRemove=Storage.prototype.removeItem,nativeClear=Storage.prototype.clear;
+ let client=null,userId=null,ready=false,applyingRemote=false,timer=null,channel=null,lastPayload='',startingUser=null;
+ const isAppKey=k=>typeof k==='string'&&k.startsWith('myspace_');
+ function collect(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(isAppKey(k)){try{data[k]=JSON.parse(localStorage.getItem(k))}catch(e){data[k]=localStorage.getItem(k)}}}return data;}
+ function setStatus(t){badge.textContent=t;badge.style.display='block';}
+ function snapshotString(d){return JSON.stringify(d,Object.keys(d||{}).sort());}
+ function schedule(){if(!ready||applyingRemote)return;clearTimeout(timer);setStatus('☁ Сохранение…');timer=setTimeout(saveCloud,650);}
+ async function saveCloud(){if(!ready||!userId)return;const data=collect(),sig=JSON.stringify(data);if(sig===lastPayload){setStatus('☁ Синхронизировано');return;}const {error}=await client.from(TABLE).upsert({user_id:userId,data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){setStatus('⚠ Нет синхронизации');console.error('MY SPACE cloud save:',error);return;}lastPayload=sig;setStatus('☁ Синхронизировано');}
+ function applyData(data){applyingRemote=true;try{
+  const keep=new Set(Object.keys(data||{}));
+  for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(isAppKey(k)&&!keep.has(k))nativeRemove.call(localStorage,k);}
+  for(const [k,v] of Object.entries(data||{})){if(isAppKey(k))nativeSet.call(localStorage,k,typeof v==='string'?v:JSON.stringify(v));}
+  if(typeof entries!=='undefined')entries=read('myspace_entries',[]);
+  if(typeof board!=='undefined')board=read('myspace_board',[]);
+  if(typeof tasks!=='undefined')tasks=read('myspace_tasks',[]);
+  if(typeof window.mySpaceApplyPayments==='function')window.mySpaceApplyPayments(read('myspace_payments',[]));
+  if(typeof renderAll==='function')renderAll();
+  if(typeof applyTheme==='function')applyTheme(localStorage.getItem('myspace_theme')||'light');
+ }finally{applyingRemote=false;}}
+ async function startSession(session){if(ready&&userId===session.user.id)return;if(startingUser===session.user.id)return;startingUser=session.user.id;userId=session.user.id;msg.textContent='Загружаю твои данные…';const {data:row,error}=await client.from(TABLE).select('data').eq('user_id',userId).maybeSingle();if(error){msg.textContent='Не удалось загрузить данные: '+error.message;startingUser=null;return;}
+  if(row&&row.data&&typeof row.data==='object'){applyData(row.data);lastPayload=JSON.stringify(collect());}
+  else{const initial=collect();const {error:insertError}=await client.from(TABLE).upsert({user_id:userId,data:initial,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(insertError){msg.textContent='Не удалось создать облачную запись: '+insertError.message;startingUser=null;return;}lastPayload=JSON.stringify(initial);}
+  ready=true;startingUser=null;gate.style.display='none';setStatus('☁ Синхронизировано');
+  if(channel)await client.removeChannel(channel);
+  channel=client.channel('myspace-live-'+userId).on('postgres_changes',{event:'UPDATE',schema:'public',table:TABLE,filter:'user_id=eq.'+userId},payload=>{const incoming=payload.new?.data;if(!incoming||typeof incoming!=='object')return;const sig=JSON.stringify(incoming);if(sig===lastPayload)return;applyData(incoming);lastPayload=JSON.stringify(collect());setStatus('☁ Обновлено с другого устройства');}).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setStatus('⚠ Обновления временно недоступны');});
+ }
+ function showGate(text){ready=false;gate.style.display='flex';msg.textContent=text||'Войди или создай аккаунт MY SPACE.';}
+ async function auth(action){if(!client){msg.textContent='Не удалось загрузить модуль облака. Обнови страницу.';return;}const e=email.value.trim(),p=password.value;if(!e||!p){msg.textContent='Введи электронную почту и пароль.';return;}if(p.length<8){msg.textContent='Пароль должен содержать не менее 8 символов.';return;}loginBtn.disabled=signupBtn.disabled=true;msg.textContent=action==='signup'?'Создаю аккаунт…':'Выполняю вход…';try{let result=action==='signup'?await client.auth.signUp({email:e,password:p}):await client.auth.signInWithPassword({email:e,password:p});if(result.error)throw result.error;if(action==='signup'&&!result.data.session){msg.textContent='Аккаунт создан. Проверь почту и подтверди адрес, затем войди.';return;}if(result.data.session)await startSession(result.data.session);else msg.textContent='Аккаунт создан. Теперь войди.';}catch(err){msg.textContent=err.message||'Ошибка авторизации.';}finally{loginBtn.disabled=signupBtn.disabled=false;}}
+ loginBtn.addEventListener('click',()=>auth('login'));signupBtn.addEventListener('click',()=>auth('signup'));
+ password.addEventListener('keydown',e=>{if(e.key==='Enter')auth('login')});
+ Storage.prototype.setItem=function(k,v){nativeSet.call(this,k,v);if(this===localStorage&&isAppKey(k))schedule();};
+ Storage.prototype.removeItem=function(k){nativeRemove.call(this,k);if(this===localStorage&&isAppKey(k))schedule();};
+ Storage.prototype.clear=function(){nativeClear.call(this);if(this===localStorage)schedule();};
+ window.addEventListener('online',()=>{if(ready)schedule()});
+ window.addEventListener('storage',e=>{if(e.storageArea===localStorage&&isAppKey(e.key)&&ready){setTimeout(()=>{if(!applyingRemote)saveCloud()},100)}});
+ if(!window.supabase?.createClient){showGate('Не удалось загрузить Supabase. Проверь интернет и обнови страницу.');loginBtn.disabled=signupBtn.disabled=true;return;}
+ client=window.supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){userId=null;ready=false;showGate('Ты вышла из MY SPACE. Для продолжения войди снова.');}else if(session&&!ready){setTimeout(()=>startSession(session),0);}});
+ client.auth.getSession().then(({data,error})=>{if(error){showGate('Ошибка проверки входа: '+error.message);return;}if(data.session)startSession(data.session);else showGate('Войди или создай личный аккаунт MY SPACE.');});
+})();
+</script>
+<!-- END MY SPACE CLOUD AUTH + REALTIME SYNC -->
 
 </body></html>
