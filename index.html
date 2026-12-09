@@ -62,7 +62,7 @@ textarea{min-height:90px;resize:vertical}label{display:block;font-size:11px;colo
 
 <section id="calendar" class="tab">
  <h2>Календарь</h2>
- <div class="calendar"><div class="calhead"><button onclick="moveMonth(-1)">‹</button><strong id="monthName"></strong><button onclick="moveMonth(1)">›</button></div><div class="week"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="days" id="calendarGrid"></div></div>
+ <div class="calendar"><div class="calhead"><button onclick="moveMonth(-1)">‹</button><strong id="monthName"></strong><button onclick="moveMonth(1)">‹</button></div><div class="week"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="days" id="calendarGrid"></div></div>
  <div class="row"><h3 id="calendarSelectedLabel">Выбранный день</h3><button class="btn primary" onclick="openTaskForm(selectedDay)">＋ Добавить</button></div>
  <div class="card"><div id="calendarItems"></div></div>
 </section>
@@ -388,7 +388,7 @@ lightbox.innerHTML=`
   <div style="width:100%;max-width:700px;text-align:center">
     <img id="msBigPhoto">
     <div class="ms-gallery-controls">
-      <button id="msPrev">‹</button>
+      <button id="msPrev">›</button>
       <button id="msClose">Закрыть</button>
       <button id="msNext">›</button>
     </div>
@@ -656,7 +656,7 @@ function build(){
  let section=byId('finance');
  if(!section){section=document.createElement('section');section.id='finance';section.className='tab';section.innerHTML=`
  <h2>Финансы</h2>
- <div class="finance-month"><button type="button" id="finPrev">‹</button><strong id="finMonthTitle"></strong><button type="button" id="finNext">›</button></div>
+ <div class="finance-month"><button type="button" id="finPrev">‹</button><strong id="finMonthTitle"></strong><button type="button" id="finNext">‹</button></div>
  <div class="finance-summary" id="finSummary"></div>
  <div class="card"><div class="row"><h3>Обязательные платежи</h3><button class="btn primary" id="finAdd">＋ Добавить</button></div><div id="finList"></div></div>
  <div class="card"><h3>История и повторение</h3><p class="small">Скопируй платежи прошлого месяца. Отметки об оплате при копировании сбрасываются.</p><button class="btn" id="finCopy">Скопировать прошлый месяц</button></div>
@@ -695,5 +695,55 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- END MY SPACE FINANCE MODULE -->
+
+
+<!-- ARIS ASSISTANT: LOCAL COMMANDS -->
+<style>
+#arisLauncher{position:fixed;right:16px;bottom:88px;z-index:40;border:1px solid #b9d6e6;background:var(--blue);color:#20252b;border-radius:28px;padding:12px 17px;box-shadow:0 5px 20px #17202a24;font-weight:600}
+#arisPanel{display:none;position:fixed;z-index:50;right:12px;bottom:145px;width:min(390px,calc(100vw - 24px));height:min(570px,calc(100dvh - 175px));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #0003;overflow:hidden;flex-direction:column;color:var(--text)}
+#arisPanel.open{display:flex}.aris-head{padding:14px 16px;background:var(--blue2);display:flex;justify-content:space-between;align-items:center}.aris-head strong{font-size:15px}.aris-head button{border:0;background:transparent;font-size:20px}.aris-log{padding:12px;overflow:auto;flex:1}.aris-msg{max-width:88%;padding:10px 12px;border-radius:14px;margin:7px 0;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.aris-msg.bot{background:var(--blue2);margin-right:auto}.aris-msg.user{background:var(--blue);margin-left:auto}.aris-controls{padding:10px;border-top:1px solid var(--line);display:flex;gap:7px;align-items:center}.aris-controls input{min-width:0;flex:1;padding:11px}.aris-controls button{border:1px solid var(--line);background:var(--blue2);border-radius:12px;padding:10px 12px}.aris-hint{padding:0 12px 10px;font-size:10px;color:var(--muted)}
+body.dark #arisLauncher{color:#f2f5f7}body.dark .aris-controls button{color:var(--text)}
+</style>
+<button id="arisLauncher" type="button" aria-label="Открыть Ариса">✦ Арис</button>
+<div id="arisPanel" role="dialog" aria-label="Помощник Арис">
+ <div class="aris-head"><div><strong>АРИС</strong><div class="small">Помощник MY SPACE</div></div><button id="arisClose" type="button" aria-label="Закрыть">×</button></div>
+ <div id="arisLog" class="aris-log"><div class="aris-msg bot">Я на связи. Пока я умею выполнять основные команды внутри MY SPACE.
+
+Например:
+• Добавь задачу: купить продукты завтра
+• Запиши идею: снять ролик о книгах
+• Запиши в дневник: сегодня был хороший день
+• Какие планы на завтра?</div></div>
+ <div class="aris-controls"><input id="arisInput" type="text" placeholder="Напиши команду…" autocomplete="off"><button id="arisMic" type="button" title="Голосовой ввод">🎙</button><button id="arisSend" type="button">➤</button></div>
+ <div class="aris-hint" id="arisHint">Голосовой ввод зависит от поддержки браузера и разрешения на микрофон.</div>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const panel=$('arisPanel'),log=$('arisLog'),input=$('arisInput'),hint=$('arisHint');
+function add(text,who){const d=document.createElement('div');d.className='aris-msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function dateKey(offset){const d=new Date();d.setDate(d.getDate()+offset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function say(text){add(text,'bot');if('speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=1;const voices=window.speechSynthesis.getVoices();const ru=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ru'));if(ru)u.voice=ru;window.speechSynthesis.speak(u);}}
+function open(){panel.classList.add('open');input.focus();}
+$('arisLauncher').addEventListener('click',open);$('arisClose').addEventListener('click',()=>panel.classList.remove('open'));
+function process(raw){const text=raw.trim();if(!text)return;add(text,'user');input.value='';const low=text.toLowerCase();
+ const taskMatch=text.match(/^(?:добавь\s+задачу|создай\s+задачу|задача)\s*[:—-]?\s*(.+)$/i);
+ if(taskMatch){let title=taskMatch[1].trim(),date=dateKey(0);if(/\bзавтра\b/i.test(title)){date=dateKey(1);title=title.replace(/\bзавтра\b/ig,'').trim()}else if(/\bпослезавтра\b/i.test(title)){date=dateKey(2);title=title.replace(/\bпослезавтра\b/ig,'').trim()}else if(/\bсегодня\b/i.test(title)){title=title.replace(/\bсегодня\b/ig,'').trim()}if(!title){say('Назови задачу после слов «добавь задачу».');return;}if(!Array.isArray(tasks)){say('Не удалось получить список задач.');return;}tasks.push({id:Date.now(),title,date,time:'',category:'Личное',priority:'Обычный',note:'',reminder:false,done:false,created:Date.now()});localStorage.setItem('myspace_tasks',JSON.stringify(window.tasks));renderAll();say('Добавила задачу «'+title+'» на '+(date===dateKey(1)?'завтра':date===dateKey(2)?'послезавтра':'сегодня')+'.');return;}
+ const ideaMatch=text.match(/^(?:запиши\s+идею|добавь\s+идею|идея)\s*[:—-]?\s*(.+)$/i);
+ if(ideaMatch){const title=ideaMatch[1].trim();if(!title){say('Продиктуй или напиши саму идею.');return;}board.push({id:Date.now(),category:'Идеи',title,photo:''});localStorage.setItem('myspace_board',JSON.stringify(window.board));renderBoard();say('Сохранила идею в разделе «Вдохновение».');return;}
+ const diaryMatch=text.match(/^(?:запиши\s+в\s+дневник|дневник|сохрани\s+в\s+дневник)\s*[:—-]?\s*(.+)$/i);
+ if(diaryMatch){const body=diaryMatch[1].trim();if(!body){say('Напиши текст записи после команды.');return;}entries.push({id:Date.now(),date:dateKey(0),category:'Мои мысли',mood:'',text:body,photos:[]});localStorage.setItem('myspace_entries',JSON.stringify(window.entries));renderAll();say('Запись сохранена в дневнике.');return;}
+ if(/какие\s+(у\s+меня\s+)?планы\s+на\s+завтра|что\s+у\s+меня\s+завтра/.test(low)||/какие\s+(у\s+меня\s+)?планы\s+на\s+сегодня/.test(low)){const offset=/завтра/.test(low)?1:0,k=dateKey(offset),list=tasks.filter(t=>t.date===k);say(list.length?'Планы на '+(offset?'завтра':'сегодня')+':\n'+list.map((t,i)=>(i+1)+'. '+t.title+(t.time?' — '+t.time:'')+(t.done?' (выполнено)':'')).join('\n'):'На '+(offset?'завтра':'сегодня')+' задач пока нет.');return;}
+ if(/сколько\s+я\s+заработала|финанс/.test(low)){say('Я пока не подключена к учёту доходов. Сейчас финансовый раздел MY SPACE хранит обязательные платежи, а не полный учёт заработка.');return;}
+ if(/покажи\s+(мои\s+)?тренировк/.test(low)){say('Отдельного журнала тренировок пока нет. Могу показать задачи категории «Спорт» в разделе «Задачи».');go('tasks');return;}
+ say('Пока не распознала эту команду. Попробуй: «Добавь задачу…», «Запиши идею…», «Запиши в дневник…» или «Какие планы на завтра?»');
+}
+function send(){process(input.value);} $('arisSend').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){$('arisMic').disabled=true;hint.textContent='В этом браузере голосовой ввод не поддерживается. Используй текстовые команды.';}else{$('arisMic').addEventListener('click',()=>{try{const rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=1;hint.textContent='Слушаю…';rec.onresult=e=>{input.value=e.results[0][0].transcript;hint.textContent='Распознано. Нажми отправить.';};rec.onerror=e=>{hint.textContent=e.error==='not-allowed'?'Разреши доступ к микрофону в настройках браузера.':'Не удалось распознать речь. Попробуй ещё раз.';};rec.onend=()=>{if(hint.textContent==='Слушаю…')hint.textContent='Голосовой ввод завершён.';};rec.start();}catch(e){hint.textContent='Не удалось запустить микрофон. Проверь разрешения браузера.';}});}
+})();
+</script>
+<!-- END ARIS ASSISTANT -->
 
 </body></html>
