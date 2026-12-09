@@ -707,42 +707,63 @@ body.dark #arisLauncher{color:#f2f5f7}body.dark .aris-controls button{color:var(
 <button id="arisLauncher" type="button" aria-label="Открыть Ариса">✦ Арис</button>
 <div id="arisPanel" role="dialog" aria-label="Помощник Арис">
  <div class="aris-head"><div><strong>АРИС</strong><div class="small">Помощник MY SPACE</div></div><button id="arisClose" type="button" aria-label="Закрыть">×</button></div>
- <div id="arisLog" class="aris-log"><div class="aris-msg bot">Я на связи. Пока я умею выполнять основные команды внутри MY SPACE.
+ <div id="arisLog" class="aris-log"><div class="aris-msg bot">Я на связи. Теперь я могу работать с задачами, дневником, идеями и обязательными платежами.
 
-Например:
-• Добавь задачу: купить продукты завтра
-• Запиши идею: снять ролик о книгах
-• Запиши в дневник: сегодня был хороший день
-• Какие планы на завтра?</div></div>
+Попробуй спросить:
+• Какие планы на завтра?
+• Покажи задачи на неделю
+• Сколько задач выполнено?
+• Сколько платежей осталось?
+• Найди в дневнике записи про бег
+
+Или скажи: «Добавь задачу: пробежка завтра».</div></div>
  <div class="aris-controls"><input id="arisInput" type="text" placeholder="Напиши команду…" autocomplete="off"><button id="arisMic" type="button" title="Голосовой ввод">🎙</button><button id="arisSend" type="button">➤</button></div>
  <div class="aris-hint" id="arisHint">Голосовой ввод зависит от поддержки браузера и разрешения на микрофон.</div>
 </div>
 <script>
 (function(){
 'use strict';
-const $=id=>document.getElementById(id);
-const panel=$('arisPanel'),log=$('arisLog'),input=$('arisInput'),hint=$('arisHint');
-function add(text,who){const d=document.createElement('div');d.className='aris-msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
-function dateKey(offset){const d=new Date();d.setDate(d.getDate()+offset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function say(text){add(text,'bot');if('speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=1;const voices=window.speechSynthesis.getVoices();const ru=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ru'));if(ru)u.voice=ru;window.speechSynthesis.speak(u);}}
-function open(){panel.classList.add('open');input.focus();}
+const $=id=>document.getElementById(id), panel=$('arisPanel'),log=$('arisLog'),input=$('arisInput'),hint=$('arisHint');
+const CHAT_KEY='myspace_aris_chat_v2';
+let chat=[];try{chat=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]')}catch(e){chat=[]}
+function add(text,who,save=true){const d=document.createElement('div');d.className='aris-msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;if(save){chat.push({text,who,at:Date.now()});chat=chat.slice(-40);try{localStorage.setItem(CHAT_KEY,JSON.stringify(chat))}catch(e){}}}
+function say(text){add(text,'bot');if('speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=.96;const voices=window.speechSynthesis.getVoices();const ru=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ru'));if(ru)u.voice=ru;window.speechSynthesis.speak(u)}}
+function dateKey(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dateLabel(key){return new Date(key+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}
+function open(){panel.classList.add('open');input.focus()}
 $('arisLauncher').addEventListener('click',open);$('arisClose').addEventListener('click',()=>panel.classList.remove('open'));
-function process(raw){const text=raw.trim();if(!text)return;add(text,'user');input.value='';const low=text.toLowerCase();
- const taskMatch=text.match(/^(?:добавь\s+задачу|создай\s+задачу|задача)\s*[:—-]?\s*(.+)$/i);
- if(taskMatch){let title=taskMatch[1].trim(),date=dateKey(0);if(/\bзавтра\b/i.test(title)){date=dateKey(1);title=title.replace(/\bзавтра\b/ig,'').trim()}else if(/\bпослезавтра\b/i.test(title)){date=dateKey(2);title=title.replace(/\bпослезавтра\b/ig,'').trim()}else if(/\bсегодня\b/i.test(title)){title=title.replace(/\bсегодня\b/ig,'').trim()}if(!title){say('Назови задачу после слов «добавь задачу».');return;}if(!Array.isArray(tasks)){say('Не удалось получить список задач.');return;}tasks.push({id:Date.now(),title,date,time:'',category:'Личное',priority:'Обычный',note:'',reminder:false,done:false,created:Date.now()});localStorage.setItem('myspace_tasks',JSON.stringify(window.tasks));renderAll();say('Добавила задачу «'+title+'» на '+(date===dateKey(1)?'завтра':date===dateKey(2)?'послезавтра':'сегодня')+'.');return;}
- const ideaMatch=text.match(/^(?:запиши\s+идею|добавь\s+идею|идея)\s*[:—-]?\s*(.+)$/i);
- if(ideaMatch){const title=ideaMatch[1].trim();if(!title){say('Продиктуй или напиши саму идею.');return;}board.push({id:Date.now(),category:'Идеи',title,photo:''});localStorage.setItem('myspace_board',JSON.stringify(window.board));renderBoard();say('Сохранила идею в разделе «Вдохновение».');return;}
- const diaryMatch=text.match(/^(?:запиши\s+в\s+дневник|дневник|сохрани\s+в\s+дневник)\s*[:—-]?\s*(.+)$/i);
- if(diaryMatch){const body=diaryMatch[1].trim();if(!body){say('Напиши текст записи после команды.');return;}entries.push({id:Date.now(),date:dateKey(0),category:'Мои мысли',mood:'',text:body,photos:[]});localStorage.setItem('myspace_entries',JSON.stringify(window.entries));renderAll();say('Запись сохранена в дневнике.');return;}
- if(/какие\s+(у\s+меня\s+)?планы\s+на\s+завтра|что\s+у\s+меня\s+завтра/.test(low)||/какие\s+(у\s+меня\s+)?планы\s+на\s+сегодня/.test(low)){const offset=/завтра/.test(low)?1:0,k=dateKey(offset),list=tasks.filter(t=>t.date===k);say(list.length?'Планы на '+(offset?'завтра':'сегодня')+':\n'+list.map((t,i)=>(i+1)+'. '+t.title+(t.time?' — '+t.time:'')+(t.done?' (выполнено)':'')).join('\n'):'На '+(offset?'завтра':'сегодня')+' задач пока нет.');return;}
- if(/сколько\s+я\s+заработала|финанс/.test(low)){say('Я пока не подключена к учёту доходов. Сейчас финансовый раздел MY SPACE хранит обязательные платежи, а не полный учёт заработка.');return;}
- if(/покажи\s+(мои\s+)?тренировк/.test(low)){say('Отдельного журнала тренировок пока нет. Могу показать задачи категории «Спорт» в разделе «Задачи».');go('tasks');return;}
- say('Пока не распознала эту команду. Попробуй: «Добавь задачу…», «Запиши идею…», «Запиши в дневник…» или «Какие планы на завтра?»');
-}
-function send(){process(input.value);} $('arisSend').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+function data(){let read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};return {tasks:read('myspace_tasks'),entries:read('myspace_entries'),board:read('myspace_board'),payments:read('myspace_payments')}}
+function refresh(){if(typeof renderAll==='function')renderAll();if(typeof window.mySpaceFinanceRefresh==='function')window.mySpaceFinanceRefresh()}
+function addTask(title,offset){const d=data(),date=dateKey(offset);d.tasks.push({id:Date.now(),title,date,time:'',category:'Личное',priority:'Обычный',note:'',reminder:false,done:false,created:Date.now()});localStorage.setItem('myspace_tasks',JSON.stringify(d.tasks));tasks=d.tasks;refresh();return date}
+function addIdea(title){const d=data();d.board.push({id:Date.now(),category:'Идеи',title,photo:''});localStorage.setItem('myspace_board',JSON.stringify(d.board));board=d.board;refresh()}
+function addDiary(body){const d=data();d.entries.push({id:Date.now(),date:dateKey(),category:'Мои мысли',mood:'',text:body,photos:[]});localStorage.setItem('myspace_entries',JSON.stringify(d.entries));entries=d.entries;refresh()}
+function goTo(id){if(typeof go==='function')go(id);else if(id==='finance'&&typeof showFinance==='function')showFinance()}
+function plans(offset){const d=data(),key=dateKey(offset),list=d.tasks.filter(t=>t.date===key).sort((a,b)=>(a.time||'').localeCompare(b.time||''));return list.length?'Планы на '+(offset===0?'сегодня':offset===1?'завтра':dateLabel(key))+':\n'+list.map((t,i)=>(i+1)+'. '+t.title+(t.time?' — '+t.time:'')+(t.done?' ✓':'')).join('\n'):'На '+(offset===0?'сегодня':offset===1?'завтра':dateLabel(key))+' задач нет.'}
+function week(){const d=data(),out=[];for(let i=0;i<7;i++){const k=dateKey(i),a=d.tasks.filter(t=>t.date===k);if(a.length)out.push(dateLabel(k)+': '+a.length+' задач ('+a.filter(t=>t.done).length+' выполнено)');}return out.length?'Ближайшие 7 дней:\n'+out.join('\n'):'На ближайшие 7 дней задач пока нет.'}
+function taskStats(){const a=data().tasks,done=a.filter(t=>t.done).length;return 'Задачи: всего '+a.length+'. Выполнено '+done+'. Активных '+(a.length-done)+'.'+(a.length?' Доля выполнения — '+Math.round(done/a.length*100)+'%.':'')}
+function diarySearch(q){const a=data().entries.filter(e=>(e.text||'').toLowerCase().includes(q)||(e.category||'').toLowerCase().includes(q)).slice(-5).reverse();return a.length?'Нашла в дневнике:\n'+a.map(e=>dateLabel(e.date)+' — '+(e.text||'[запись с фото]').slice(0,180)).join('\n\n'):'В дневнике не нашла совпадений.'}
+function financeSummary(){const d=data(),a=d.payments,month=dateKey().slice(0,7),m=a.filter(p=>(p.date||'').startsWith(month)),sum=x=>x.reduce((s,p)=>s+(Number(p.amount)||0),0),paid=m.filter(p=>p.paid),late=m.filter(p=>!p.paid&&p.date<dateKey());return 'Обязательные платежи за текущий месяц:\nВсего: '+sum(m).toFixed(2)+' Br\nОплачено: '+sum(paid).toFixed(2)+' Br\nОсталось: '+sum(m.filter(p=>!p.paid)).toFixed(2)+' Br\nПросрочено: '+late.length+' платеж(ей).'}
+function process(raw){const text=raw.trim();if(!text)return;add(text,'user');input.value='';const low=text.toLowerCase();let m;
+ if((m=text.match(/^(?:добавь|создай|поставь)\s+(?:мне\s+)?задач[уи]?(?:\s*[:—-])?\s*(.+)$/i))|| (m=text.match(/^задача\s*[:—-]\s*(.+)$/i))){let title=m[1].trim(),offset=0;if(/\bпослезавтра\b/i.test(title)){offset=2;title=title.replace(/\bпослезавтра\b/ig,'')}else if(/\bзавтра\b/i.test(title)){offset=1;title=title.replace(/\bзавтра\b/ig,'')}else title=title.replace(/\bсегодня\b/ig,'');title=title.replace(/\s+/g,' ').trim();if(!title){say('Уточни, какую задачу добавить.');return}const date=addTask(title,offset);say('Добавила задачу «'+title+'» на '+dateLabel(date)+'.');return}
+ if((m=text.match(/^(?:запиши|добавь|сохрани)\s+идею\s*[:—-]?\s*(.+)$/i))||(m=text.match(/^идея\s*[:—-]\s*(.+)$/i))){if(!m[1].trim()){say('Напиши саму идею.');return}addIdea(m[1].trim());say('Сохранила идею в разделе «Вдохновение».');return}
+ if((m=text.match(/^(?:запиши\s+в\s+дневник|сохрани\s+в\s+дневник|дневник)\s*[:—-]?\s*(.+)$/i))){if(!m[1].trim()){say('Напиши текст записи.');return}addDiary(m[1].trim());say('Запись добавлена в дневник.');return}
+ if(/планы?.*(завтра)|что.*завтра/.test(low)){say(plans(1));return}if(/планы?.*(сегодня)|что.*сегодня/.test(low)){say(plans(0));return}if(/недел|ближайшие семь/.test(low)&&/план|задач|дел/.test(low)){say(week());return}
+ if(/сколько.*задач|статистик.*задач|как.*с задачами|выполнени.*задач/.test(low)){say(taskStats());return}
+ if(/покажи.*задач|список.*задач|мои дела/.test(low)){const d=data(),a=d.tasks.filter(t=>!t.done).sort((x,y)=>x.date.localeCompare(y.date)).slice(0,12);say(a.length?'Ближайшие активные задачи:\n'+a.map((t,i)=>(i+1)+'. '+dateLabel(t.date)+' — '+t.title).join('\n'):'Активных задач нет.');goTo('tasks');return}
+ if((m=text.match(/(?:найди|поищи|что я писала|что записано).*дневник.*(?:про|о|об)?\s*(.+)$/i))||(m=text.match(/^дневник\s+поиск\s*[:—-]?\s*(.+)$/i))){say(diarySearch(m[1].trim().toLowerCase()));goTo('diary');return}
+ if(/финанс|платеж|платёж|сколько.*оплат/.test(low)){say(financeSummary());if(typeof showFinance==='function')showFinance();return}
+ if(/идеи|вдохновен/.test(low)){const a=data().board.slice(-8).reverse();say(a.length?'Последние идеи:\n'+a.map((x,i)=>(i+1)+'. '+(x.title||'Идея')).join('\n'):'В разделе вдохновения пока пусто.');goTo('inspiration');return}
+ if(/дневник|запис/.test(low)){const a=data().entries.slice(-5).reverse();say(a.length?'Последние записи дневника:\n'+a.map(e=>dateLabel(e.date)+' — '+(e.text||'[запись с фото]').slice(0,150)).join('\n\n'):'Дневник пока пуст.');goTo('diary');return}
+ if(/трениров|пробеж|бег/.test(low)){const a=data().tasks.filter(t=>(t.category||'').toLowerCase()==='спорт').sort((x,y)=>y.date.localeCompare(x.date)).slice(0,8);say(a.length?'В MY SPACE есть такие спортивные задачи:\n'+a.map(t=>dateLabel(t.date)+' — '+t.title+(t.done?' ✓':'')).join('\n'):'Пока не вижу тренировок. Huawei Health ещё не подключён, поэтому данные часов сюда не поступают.');return}
+ if(/помощ|что ты умеешь|команд/.test(low)){say('Я могу работать с данными MY SPACE. Например:\n• Добавь задачу: пробежка завтра\n• Запиши идею: снять ролик\n• Запиши в дневник: сегодня…\n• Какие планы на сегодня/завтра?\n• Покажи задачи на неделю\n• Сколько задач выполнено?\n• Сколько платежей осталось?\n• Найди в дневнике записи про бег');return}
+ say('Я пока не нашёл подходящего действия для этой фразы. Могу создавать задачи, сохранять идеи и записи, показывать планы, статистику, платежи и искать записи дневника.');}
+function send(){process(input.value)}$('arisSend').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+// Restore the recent dialogue locally between page visits.
+chat.forEach(x=>add(x.text,x.who,false));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){$('arisMic').disabled=true;hint.textContent='В этом браузере голосовой ввод не поддерживается. Используй текстовые команды.';}else{$('arisMic').addEventListener('click',()=>{try{const rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=1;hint.textContent='Слушаю…';rec.onresult=e=>{input.value=e.results[0][0].transcript;hint.textContent='Распознано. Нажми отправить.';};rec.onerror=e=>{hint.textContent=e.error==='not-allowed'?'Разреши доступ к микрофону в настройках браузера.':'Не удалось распознать речь. Попробуй ещё раз.';};rec.onend=()=>{if(hint.textContent==='Слушаю…')hint.textContent='Голосовой ввод завершён.';};rec.start();}catch(e){hint.textContent='Не удалось запустить микрофон. Проверь разрешения браузера.';}});}
+if(!SR){$('arisMic').disabled=true;hint.textContent='Голосовой ввод не поддерживается этим браузером. Можно общаться текстом.'}else{$('arisMic').addEventListener('click',()=>{try{const rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=1;hint.textContent='Слушаю…';rec.onresult=e=>{input.value=e.results[0][0].transcript;process(input.value);hint.textContent='Готово.'};rec.onerror=e=>{hint.textContent=e.error==='not-allowed'?'Разреши доступ к микрофону в настройках браузера.':'Не удалось распознать речь. Попробуй ещё раз.'};rec.onend=()=>{if(hint.textContent==='Слушаю…')hint.textContent='Голосовой ввод завершён.'};rec.start()}catch(e){hint.textContent='Не удалось запустить микрофон.'}})}
 })();
+
 </script>
 <!-- END ARIS ASSISTANT -->
 
