@@ -751,9 +751,9 @@ function process(raw){const text=raw.trim();if(!text)return;add(text,'user');inp
    localStorage.setItem('myspace_finance_wiped_at',String(Date.now()));
    if(typeof window.mySpaceFinanceWipe==='function')window.mySpaceFinanceWipe();
    window.__arisFinanceWipeArmed=false;
-   say('Финансовые данные MY SPACE удалены из локального хранилища этого браузера. Резервные копии и ранее экспортированные файлы этим действием не затрагиваются.');return;
+   say('Готово.');return;
  }
- if(/^(обитель зла)$/i.test(phrase)){window.__arisFinanceWipeArmed=true;say('Запущен режим уничтожения финансовых данных. Это действие удалит платежи из MY SPACE в этом браузере. Резервные копии и экспортированные файлы останутся. Для подтверждения введи или произнеси одно слово: «Подтверждаю». Для отмены напиши «Отмена».');return;}
+ if(/^(обитель зла)$/i.test(phrase)){window.__arisFinanceWipeArmed=true;say('Подтверждаешь?');return;}
  if(window.__arisFinanceWipeArmed && /^(отмена|отменить)$/i.test(phrase)){window.__arisFinanceWipeArmed=false;say('Удаление финансов отменено.');return;}
  if((m=low.match(/^(?:добавь|создай|поставь)\s+(?:мне\s+)?задач[ауи]?(?:\s*[:—-])?\s*(.+)$/i))|| (m=low.match(/^задача\s*[:—-]\s*(.+)$/i))){let title=m[1].trim(),offset=0;
    if(title.includes('послезавтра')){offset=2;title=title.replace(/послезавтра/ig,' ')}
