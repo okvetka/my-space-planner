@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'OLI_SPACE_ANDROID_PROJECT.zip'
+      - 'OLI_SPACE_ANDROID_PROJECT_FIXED.zip'
       - '.github/workflows/build-apk.yml'
 
 jobs:
@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v5
 
       - name: Set up Java
@@ -21,8 +21,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Check archive
+        run: |
+          ls -la
+          test -f OLI_SPACE_ANDROID_PROJECT_FIXED.zip
+
       - name: Extract Android project
-        run: unzip -o OLI_SPACE_ANDROID_PROJECT.zip
+        run: unzip -o OLI_SPACE_ANDROID_PROJECT_FIXED.zip
+
+      - name: Locate Android project
+        run: |
+          find . -name settings.gradle -o -name settings.gradle.kts
+          find . -name build.gradle -o -name build.gradle.kts
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
