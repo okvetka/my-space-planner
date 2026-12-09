@@ -1,6 +1,6 @@
 name: Build MY SPACE APK
 
-on:
+'on':
   workflow_dispatch:
 
 permissions:
@@ -29,8 +29,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: |
-          unzip -o MY_SPACE_ANDROID_PROJECT.zip 'MY_SPACE_Android_Project/*' -d .
+        run: unzip -o MY_SPACE_ANDROID_PROJECT.zip -d .
 
       - name: Build APK
         working-directory: MY_SPACE_Android_Project
