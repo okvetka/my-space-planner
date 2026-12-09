@@ -1,20 +1,38 @@
 {
   "id": "./",
-  "name": "MY SPACE — личное пространство",
-  "short_name": "MY SPACE",
-  "description": "Личный планировщик и помощник MY SPACE",
+  "name": "OLI SPACE",
+  "short_name": "OLI SPACE",
+  "description": "All your life. One space. — Всё твоё. В одном пространстве.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#f7f6f2",
-  "theme_color": "#f7f6f2",
+  "theme_color": "#6f7d35",
   "prefer_related_applications": false,
   "icons": [
-    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

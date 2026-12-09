@@ -7,23 +7,23 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="MY SPACE">
+<meta name="apple-mobile-web-app-title" content="OLI SPACE">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-180.png">
-<title>MY SPACE</title>
+<title>OLI SPACE</title>
 <style>
-:root{--bg:#f7f6f2;--card:#fffefa;--text:#25272b;--muted:#858990;--blue:#89ced3;--blue2:#e8f5f4;--line:#e9e8e3;--gold:#b69a62;--shadow:0 7px 24px #30343a0a}
+:root{--bg:#f7f6f2;--card:#fffefa;--text:#25272b;--muted:#858990;--blue:#8b9851;--blue2:#eef0e4;--line:#e9e8e3;--gold:#b69a62;--olive:#6f7d35;--shadow:0 7px 24px #30343a0a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;font-size:14px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
-header{padding:12px 18px 14px;text-align:center}h1{font-size:23px;letter-spacing:5px;font-weight:500;margin:0}.subtitle{font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:7px}
+header{padding:12px 18px 14px;text-align:center}header h1{color:var(--olive);letter-spacing:4px;font-weight:600}.subtitle{color:var(--olive);font-size:10px;letter-spacing:1.6px;font-style:italic}h1{font-size:23px;letter-spacing:5px;font-weight:500;margin:0}.subtitle{font-size:9px;letter-spacing:3px;color:var(--olive);margin-top:7px}
 main{max-width:760px;margin:auto;padding:0 14px 28px}.tab{display:none}.tab.active{display:block}
 nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}
 nav button{border:0;background:transparent;color:var(--muted);font-size:8px;letter-spacing:-.2px;white-space:nowrap;padding:5px 1px;min-width:0;flex:1}
-nav button span{display:block;font-size:19px;margin-bottom:3px}nav button.active{color:#438b90}
+nav button span{display:block;font-size:19px;margin-bottom:3px}nav button.active{color:var(--olive)}
 h2{font-size:20px;font-weight:500;margin:12px 0 15px}h3{font-size:15px;font-weight:500;margin:0 0 12px}
 .card,.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:13px;box-shadow:var(--shadow)}
-.muted,.small{color:var(--muted)}.small{font-size:11px}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#438b90}
+.muted,.small{color:var(--muted)}.small{font-size:11px}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--olive)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:var(--blue2);border-radius:15px;padding:13px}.stat strong{font-size:23px;font-weight:500;display:block;margin-bottom:4px}
 .btn{border:1px solid var(--line);background:#fffefa;border-radius:22px;padding:10px 14px;font-size:12px}
@@ -37,15 +37,15 @@ textarea{min-height:90px;resize:vertical}label{display:block;font-size:11px;colo
 .calendar{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
 .calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calhead button{border:0;background:var(--blue2);border-radius:50%;width:34px;height:34px;font-size:18px}
 .week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.week span{font-size:10px;color:var(--muted);padding:6px 0}
-.day{border:0;background:transparent;border-radius:11px;min-height:39px;position:relative;font-size:12px}.day.selected{background:var(--blue)}.day.today{outline:1px solid var(--gold)}.day.marked:after{content:"";position:absolute;bottom:3px;left:calc(50% - 3px);width:6px;height:6px;background:#89ced3;border-radius:50%}
-.item{border-bottom:1px solid var(--line);padding:11px 0}.item:last-child{border:0}.itemtitle{font-size:14px;margin-bottom:5px}.check{width:19px;height:19px;accent-color:#89ced3;flex:none}
+.day{border:0;background:transparent;border-radius:11px;min-height:39px;position:relative;font-size:12px}.day.selected{background:var(--blue)}.day.today{outline:1px solid var(--gold)}.day.marked:after{content:"";position:absolute;bottom:3px;left:calc(50% - 3px);width:6px;height:6px;background:#8b9851;border-radius:50%}
+.item{border-bottom:1px solid var(--line);padding:11px 0}.item:last-child{border:0}.itemtitle{font-size:14px;margin-bottom:5px}.check{width:19px;height:19px;accent-color:#a7b36a;flex:none}
 .taskdone .itemtitle{text-decoration:line-through;color:var(--muted)}.taskcancelled{opacity:.55;border-style:dashed}
 .photo{width:100%;max-height:300px;object-fit:cover;border-radius:13px;margin:10px 0}
 .thumbrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.thumbrow img{width:66px;height:66px;object-fit:cover;border-radius:9px}
 .empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:12px}
 .home-date-actions{display:flex;align-items:center;gap:5px}.home-date-actions .btn{padding:8px 11px}.day-planner{padding:12px}.day-planner h3{margin-bottom:3px}.planner-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.planner-head-main{min-width:0}.planner-head-actions{display:flex;align-items:center;gap:7px}.planner-toggle{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--blue2);color:var(--text);font-size:20px;line-height:1}.planner-content{display:block}.day-planner.is-collapsed .planner-content{display:none}.day-planner.is-collapsed{padding-top:10px;padding-bottom:10px}.day-planner.is-collapsed .planner-toggle{transform:rotate(0deg)}.day-planner:not(.is-collapsed) .planner-toggle{transform:rotate(180deg)}.planner-list{margin-top:13px}.planner-row{display:grid;grid-template-columns:48px 1fr;gap:10px;min-height:38px;border-top:1px solid var(--line);padding:5px 0;align-items:stretch}.planner-hour{font-size:11px;color:var(--muted);padding-top:7px;font-variant-numeric:tabular-nums}.planner-slot{min-width:0;border-left:2px solid var(--blue);padding:3px 0 3px 9px}.planner-empty{display:block;width:100%;height:25px;border:0;background:transparent;text-align:left;color:#b4b7bb;font-size:11px;padding:4px 0}.planner-task{display:block;width:100%;border:0;border-radius:9px;background:var(--blue2);text-align:left;padding:7px 9px;margin:2px 0;font-size:12px;line-height:1.35}.planner-task.done{opacity:.55;text-decoration:line-through}.planner-task small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.untimed-wrap{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.untimed-wrap h4{font-size:11px;font-weight:600;color:var(--muted);margin:0 0 6px}.home-stats{margin-bottom:13px}.home-stats .stat{padding:10px}.home-stats .stat strong{font-size:19px}
 
-.entrycat{font-size:10px;letter-spacing:1px;color:#438b90;text-transform:uppercase}
+.entrycat{font-size:10px;letter-spacing:1px;color:var(--olive);text-transform:uppercase}
 .modal{display:none;position:fixed;z-index:20;inset:0;background:#0008;padding:18px;overflow:auto}.modalbox{max-width:620px;margin:30px auto;background:var(--card);border-radius:18px;padding:17px}
 .close{float:right;border:0;background:var(--blue2);border-radius:18px;padding:8px 12px}
 .toast{position:fixed;z-index:30;bottom:85px;left:50%;transform:translateX(-50%);background:#25272b;color:white;padding:11px 16px;border-radius:20px;font-size:12px;display:none;max-width:90%;text-align:center}
@@ -63,7 +63,7 @@ textarea{min-height:90px;resize:vertical}label{display:block;font-size:11px;colo
 .aris-about-card p{font-size:12px;line-height:1.6;margin-top:5px;margin-bottom:8px}
 .aris-letters{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:9px}
 .aris-letters li{display:grid;gap:2px;font-size:12px}
-.aris-letters b{color:#438b90;letter-spacing:.3px}
+.aris-letters b{color:var(--olive);letter-spacing:.3px}
 .aris-letters span{color:var(--muted);line-height:1.45}
 .aris-about-card .aris-about-note{font-size:10px;color:var(--muted);border-top:1px solid #d9e8e5;padding-top:10px;margin-top:14px}
 
@@ -74,7 +74,7 @@ body.dark .aris-about-card{
   color:var(--text);
 }
 body.dark .aris-about-card .eyebrow,
-body.dark .aris-about-card .aris-letters b{color:#89ced3}
+body.dark .aris-about-card .aris-letters b{color:#a7b36a}
 body.dark .aris-about-card .aris-about-title span,
 body.dark .aris-about-card .aris-translation,
 body.dark .aris-about-card .aris-letters span,
@@ -85,9 +85,10 @@ body.dark .aris-about-card .aris-about-note{border-top-color:#46565a}
 </style>
 </head>
 <body>
-<header><div id="msCloudBadge" aria-live="polite">Синхронизировано</div><h1>MY SPACE</h1><div class="subtitle">MY PERSONAL SPACE</div></header>
+<header><div id="msCloudBadge" aria-live="polite">Синхронизировано</div><h1>OLI SPACE</h1><div class="subtitle">All your life. One space.<br>Всё твоё. В одном пространстве.</div></header>
 <main id="main">
 <section id="home" class="tab active">
+ <div class="card"><label for="globalSearch">Поиск по OLI SPACE</label><input id="globalSearch" placeholder="Найти задачу, идею, заметку или операцию…" oninput="runGlobalSearch(this.value)"><div id="globalSearchResults"></div></div>
  <div class="home-top row"><div><div class="eyebrow">МОЙ ДЕНЬ</div><h2 id="homeDate">Сегодня</h2></div><div class="home-date-actions"><button class="btn" onclick="shiftHomeDay(-1)" aria-label="Предыдущий день">‹</button><button class="btn" onclick="goHomeToday()">Сегодня</button><button class="btn" onclick="shiftHomeDay(1)" aria-label="Следующий день">›</button></div></div>
  <div class="card day-planner is-collapsed" id="dayPlanner"><div class="planner-head"><div class="planner-head-main"><h3>План по часам</h3><span class="small" id="todayCount"></span></div><div class="planner-head-actions"><button class="btn primary planner-add" onclick="openTaskForm(homePlannerDate)">＋ Задача</button><button class="planner-toggle" type="button" onclick="toggleDayPlanner()" aria-label="Развернуть планировщик" aria-expanded="false" id="plannerToggle">⌄</button></div></div><div class="planner-content" id="plannerContent"><div id="todayTasks"></div><div id="untimedTasks"></div></div></div>
  <div class="grid2 home-stats" id="stats"></div>
@@ -97,6 +98,7 @@ body.dark .aris-about-card .aris-about-note{border-top-color:#46565a}
 <section id="calendar" class="tab">
  <h2>Календарь</h2>
  <div class="calendar"><div class="calhead"><button onclick="moveMonth(-1)">‹</button><strong id="monthName"></strong><button onclick="moveMonth(1)">‹</button></div><div class="week"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="days" id="calendarGrid"></div></div>
+ <div class="card"><h3>Женский календарь</h3><p class="small">Вноси только фактические даты. Прогноз рассчитывается ориентировочно по истории циклов.</p><div class="grid2"><div><label>Начало месячных</label><input type="date" id="cycleStart"></div><div><label>Окончание месячных</label><input type="date" id="cycleEnd"></div></div><div class="btnrow"><button class="btn primary" onclick="saveCycle()">Сохранить цикл</button></div><label>Овуляция (если хочешь указать или исправить вручную)</label><input type="date" id="ovulationDate"><button class="btn" onclick="saveOvulation()">Сохранить дату овуляции</button><div class="small" id="cycleForecast" style="margin-top:10px"></div><div id="cycleHistory" class="small" style="margin-top:8px"></div><div class="small" style="margin-top:8px">🔴 Прогноз месячных · 💧 Фактические месячные · 🩵 Овуляция · Фазы цикла — ориентировочные.</div></div>
  <div class="row"><h3 id="calendarSelectedLabel">Выбранный день</h3><button class="btn primary" onclick="openTaskForm(selectedDay)">＋ Добавить</button></div>
  <div class="card"><div id="calendarItems"></div></div>
 </section>
@@ -104,8 +106,8 @@ body.dark .aris-about-card .aris-about-note{border-top-color:#46565a}
 <section id="tasks" class="tab">
  <div class="row"><h2>Мои дела</h2><button class="btn primary" onclick="openTaskForm()">＋ Задача</button></div>
  <input id="taskSearch" placeholder="Поиск по задачам..." oninput="renderTasks()">
- <div class="pills" style="margin:12px 0"><button class="pill on" data-filter="all" onclick="setFilter('all',this)">Все</button><button class="pill" data-filter="active" onclick="setFilter('active',this)">Активные</button><button class="pill" data-filter="done" onclick="setFilter('done',this)">Выполненные</button><button class="pill" data-filter="cancelled" onclick="setFilter('cancelled',this)">Отменённые</button></div>
- <div class="pills" id="categoryFilters" style="margin-bottom:12px"><button class="pill on" onclick="setCategory('Все',this)">Все категории</button><button class="pill" onclick="setCategory('Работа',this)">Работа</button><button class="pill" onclick="setCategory('Спорт',this)">Спорт</button><button class="pill" onclick="setCategory('Личное',this)">Личное</button><button class="pill" onclick="setCategory('Отдых',this)">Отдых</button></div>
+ <div class="pills" style="margin:12px 0"><button class="pill on" data-filter="all" onclick="setFilter('all',this)">Все</button><button class="pill" data-filter="active" onclick="setFilter('active',this)">Активные</button><button class="pill" data-filter="progress" onclick="setFilter('progress',this)">В процессе</button><button class="pill" data-filter="done" onclick="setFilter('done',this)">Выполненные</button><button class="pill" data-filter="cancelled" onclick="setFilter('cancelled',this)">Отменённые</button></div>
+ <div class="pills" id="categoryFilters" style="margin-bottom:12px"><button class="pill on" onclick="setCategory('Все',this)">Все категории</button><button class="pill" onclick="setCategory('Работа',this)">Работа</button><button class="pill" onclick="setCategory('Спорт',this)">Спорт</button><button class="pill" onclick="setCategory('Личное',this)">Личное</button><button class="pill" onclick="setCategory('Отдых',this)">Отдых</button><button class="pill" onclick="setCategory('Здоровье',this)">Здоровье</button></div>
  <div id="taskList"></div>
 </section>
 
@@ -125,21 +127,14 @@ body.dark .aris-about-card .aris-about-note{border-top-color:#46565a}
 
 <section id="inspiration" class="tab">
  <div class="row"><h2>Вдохновение</h2><button class="btn primary" onclick="toggle('boardForm')">＋ Добавить</button></div>
- <div class="form hidden" id="boardForm"><label>Коллекция</label><select id="bCategory"><option>Интерьеры</option><option>Образы</option><option>Съёмки</option><option>Макияж</option><option>Места</option><option>Идеи</option></select><label>Название / заметка</label><input id="bTitle" placeholder="Идея, которую хочется сохранить"><label>Фото</label><input type="file" id="bPhoto" accept="image/*"><button class="btn primary" onclick="addBoard()">Сохранить на доску</button></div>
+ <div class="form hidden" id="boardForm"><label>Коллекция</label><select id="bCategory"><option>Интерьеры</option><option>Образы</option><option>Съёмки</option><option>Макияж</option><option>Места</option><option>Идеи</option></select><div class="btnrow"><input id="newBoardCategory" placeholder="Название своей категории"><button class="btn" type="button" onclick="addBoardCategory()">＋ Добавить категорию</button></div><div id="customCategoryManage"></div><label>Название / заметка</label><input id="bTitle" placeholder="Идея, которую хочется сохранить"><label>Ссылка на вдохновение</label><input id="bUrl" type="url" inputmode="url" placeholder="https://…"><label>Статус идеи</label><select id="bStatus"><option>Просто идея</option><option>В планах</option><option>В работе</option><option>Реализовано</option></select><label><input id="bFavorite" type="checkbox" style="width:auto"> Добавить в избранное</label><label>Фото</label><input type="file" id="bPhoto" accept="image/*"><button class="btn primary" onclick="addBoard()">Сохранить на доску</button></div>
  <div class="pills" id="boardFilters" style="margin-bottom:12px"><button class="pill on" onclick="filterBoard('Все',this)">Все</button><button class="pill" onclick="filterBoard('Интерьеры',this)">Интерьеры</button><button class="pill" onclick="filterBoard('Образы',this)">Образы</button><button class="pill" onclick="filterBoard('Съёмки',this)">Съёмки</button><button class="pill" onclick="filterBoard('Макияж',this)">Макияж</button><button class="pill" onclick="filterBoard('Места',this)">Места</button><button class="pill" onclick="filterBoard('Идеи',this)">Идеи</button></div><div id="boardList"></div>
-</section>
-
-<section id="analytics" class="tab">
- <h2>Моя статистика</h2><div class="grid2" id="analyticsStats"></div>
- <div class="card"><h3>Задачи за последние 7 дней</h3><div id="weekStats"></div></div>
- <div class="card"><h3>Распределение по сферам</h3><div id="categoryStats"></div></div>
- <div class="small">Статистика считается по задачам, которые ты добавляешь в MY SPACE.</div>
 </section>
 
 <section id="settings" class="tab">
  <h2>Ещё</h2>
  <div class="card aris-about-card">
-  <div class="aris-about-top"><div><div class="eyebrow">ТВОЙ ПОМОЩНИК MY SPACE</div><h3 class="aris-about-title">АРИС <span>ARIS</span></h3></div><div class="aris-about-mark" aria-label="Эмблема Ариса"><svg class="aris-about-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <div class="aris-about-top"><div><div class="eyebrow">ТВОЙ ПОМОЩНИК OLI SPACE</div><h3 class="aris-about-title">АРИС <span>ARIS</span></h3></div><div class="aris-about-mark" aria-label="Эмблема Ариса"><svg class="aris-about-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <circle cx="32" cy="32" r="24.5" fill="none" stroke="#89ced3" stroke-width="2.5"/>
   <path d="M32 1.8 37.2 19.8 32 25 26.8 19.8Z M62.2 32 44.2 37.2 39 32 44.2 26.8Z M32 62.2 26.8 44.2 32 39 37.2 44.2Z M1.8 32 19.8 26.8 25 32 19.8 37.2Z" fill="#89ced3"/>
   <path d="M32 13.5 39.2 24.8 50.5 32 39.2 39.2 32 50.5 24.8 39.2 13.5 32 24.8 24.8Z" fill="#89ced3"/>
@@ -150,22 +145,24 @@ body.dark .aris-about-card .aris-about-note{border-top-color:#46565a}
   <p class="aris-translation">Адаптивная система мышления и интеллекта</p>
   <div class="aris-about-divider"></div>
   <h4>Кто такой Арис?</h4>
-  <p>Арис — цифровой помощник и управляющий MY SPACE. Он помогает организовывать дела, работать с информацией и видеть общую картину повседневной жизни.</p>
+  <p>Арис — цифровой помощник и управляющий OLI SPACE. Он помогает организовывать дела, работать с информацией и видеть общую картину повседневной жизни.</p>
   <h4>Что означает его имя?</h4>
   <ul class="aris-letters">
    <li><b>A — Adaptive</b><span>Адаптивный: подстраивается под задачи и контекст.</span></li>
    <li><b>R — Reasoning</b><span>Мышление: связывает факты и помогает находить решения.</span></li>
    <li><b>I — Intelligence</b><span>Интеллект: работает с данными и информацией приложения.</span></li>
-   <li><b>S — System</b><span>Система: объединяет инструменты MY SPACE в одном помощнике.</span></li>
+   <li><b>S — System</b><span>Система: объединяет инструменты OLI SPACE в одном помощнике.</span></li>
   </ul>
   <h4>Что он умеет?</h4>
   <p>Создавать и редактировать задачи, переносить их по датам и времени, помогать с дневником и идеями, показывать планы и статистику, работать с финансовыми записями. Арис принимает текстовые и голосовые команды.</p>
-  <p class="aris-about-note">Арис развивается вместе с MY SPACE. Его возможности зависят от подключённых функций приложения.</p>
+  <p class="aris-about-note">Арис развивается вместе с OLI SPACE. Его возможности зависят от подключённых функций приложения.</p>
  </div>
  <div class="card"><h3>Настройки и данные</h3>
  <div class="card"><h3>Резервная копия</h3><p class="small">Сохрани файл с задачами, дневником и доской вдохновения. Это особенно важно, пока данные хранятся в браузере телефона.</p><div class="btnrow"><button class="btn primary" onclick="backup()">Скачать резервную копию</button><button class="btn" onclick="document.getElementById('restoreFile').click()">Восстановить из файла</button><input id="restoreFile" type="file" accept="application/json" class="hidden"></div></div>
+ <div class="card"><h3>Защита приложения</h3><label style="display:flex;align-items:center;gap:9px"><input id="biometricLockToggle" type="checkbox" style="width:auto"> Блокировать OLI SPACE при открытии</label><p class="small" id="biometricLockStatus">На Android используется системная биометрия (распознавание лица или отпечаток) с PIN-кодом устройства в качестве альтернативы. После 5 минут вне приложения потребуется повторное подтверждение.</p></div>
  <div class="card"><h3>Напоминания</h3><p class="small">Можно разрешить уведомления браузера. Их работа зависит от браузера, разрешений и того, открыто ли приложение.</p><button class="btn" onclick="enableNotifications()">Разрешить уведомления</button><div class="small" id="notifyStatus" style="margin-top:8px"></div></div>
- <div class="card"><h3>О приложении</h3><p class="small">MY SPACE использует личное облачное хранилище с защищённым входом и синхронизацией между твоими устройствами. Для работы с данными требуется подключение к интернету; офлайн-синхронизация будет добавлена отдельно.</p><p class="small">Не очищай данные сайта и кэш браузера без резервной копии.</p></div>
+ <div class="card"><h3>Аккаунт</h3><div class="btnrow"><button class="btn" onclick="window.oliSpaceSignOut&&window.oliSpaceSignOut()">Выйти из аккаунта</button><button class="btn danger" onclick="window.oliSpaceDeleteAccount&&window.oliSpaceDeleteAccount()">Удалить аккаунт и данные</button></div><p class="small">Удаление аккаунта необратимо. Перед удалением можно скачать резервную копию.</p></div>
+ <div class="card"><h3>О приложении</h3><p class="small">OLI SPACE использует личное облачное хранилище с защищённым входом и синхронизацией между твоими устройствами. Для работы с данными требуется подключение к интернету; офлайн-синхронизация будет добавлена отдельно.</p><p class="small">Не очищай данные сайта и кэш браузера без резервной копии.</p></div>
 </section>
 </main>
 
@@ -175,7 +172,6 @@ body.dark .aris-about-card .aris-about-note{border-top-color:#46565a}
  <button onclick="go('tasks',this)" aria-label="Задачи"><span aria-hidden="true">☷</span>Задачи</button>
  <button onclick="go('diary',this)" aria-label="Дневник"><span aria-hidden="true">▣</span>Дневник</button>
  <button onclick="go('inspiration',this)"><span>✓</span>Идеи</button>
- <button onclick="go('analytics',this)" aria-label="Итоги"><span aria-hidden="true">◎</span>Итоги</button>
  <button onclick="go('settings',this)"><span>⚙</span>Ещё</button>
 </nav>
 <div class="modal" id="taskModal"><div class="modalbox"><button class="close" onclick="closeTaskForm()">Закрыть</button><h2 id="taskFormTitle">Новая задача</h2>
@@ -183,6 +179,7 @@ body.dark .aris-about-card .aris-about-note{border-top-color:#46565a}
  <label>Дата</label><input type="date" id="tDate">
  <label>Время</label><input type="time" id="tTime">
  <label>Категория</label><select id="tCategory"><option>Личное</option><option>Работа</option><option>Спорт</option><option>Отдых</option><option>Здоровье</option><option>Другое</option></select>
+ <label>Статус</label><select id="tStatus"><option>Запланировано</option><option>В процессе</option><option>Выполнено</option></select>
  <label>Приоритет</label><select id="tPriority"><option>Обычный</option><option>Важный</option><option>Срочный</option></select>
  <label>Заметка</label><textarea id="tNote" placeholder="Подробности, адрес, что взять с собой..."></textarea>
  <label><input type="checkbox" id="tReminder" style="width:auto"> Напомнить в выбранное время (если поддерживается браузером)</label>
@@ -194,6 +191,7 @@ body.dark .aris-about-card .aris-about-note{border-top-color:#46565a}
 const KEYS={entries:'myspace_entries',mood:'myspace_mood',board:'myspace_board',tasks:'myspace_tasks'};
 let entries=read(KEYS.entries,[]),board=read(KEYS.board,[]),tasks=read(KEYS.tasks,[]);
 let selectedDay=iso(new Date()),monthCursor=new Date(),taskEdit=null,diaryEdit=null,diaryMood='',diaryPhotos=[],taskFilter='all',taskCategory='Все',boardCategory='Все';
+let customBoardCategories=read('myspace_board_categories',[]),boardEdit=null;let cycles=read('myspace_cycles',[]),manualOvulations=read('myspace_ovulations',[]);
 function read(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}}
 function persist(){localStorage.setItem(KEYS.entries,JSON.stringify(entries));localStorage.setItem(KEYS.board,JSON.stringify(board));localStorage.setItem(KEYS.tasks,JSON.stringify(tasks))}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -203,14 +201,17 @@ function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 function toast(s){let x=document.getElementById('toast');x.textContent=s;x.style.display='block';setTimeout(()=>x.style.display='none',2400)}
 function go(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{let b=[...document.querySelectorAll('nav button')].find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));if(b)b.classList.add('active')}renderAll()}
 function toggle(id){document.getElementById(id).classList.toggle('hidden')}
-function renderAll(){renderHome();renderCalendar();renderTasks();renderDiary();renderBoard();renderAnalytics()}
+function renderAll(){renderHome();renderCalendar();renderTasks();renderDiary();renderBoard()}
+window.mySpaceApplyExtendedData=function(){cycles=read('myspace_cycles',[]);manualOvulations=read('myspace_ovulations',[]);customBoardCategories=read('myspace_board_categories',[]);renderAll()};window.mySpaceSyncNativeReminders=function(){if(!window.AndroidReminders)return;tasks.filter(t=>t.reminder&&!t.done&&!t.cancelled&&t.date&&t.time).forEach(t=>scheduleTaskReminder(t));};
+function runGlobalSearch(value){const q=(value||'').trim().toLowerCase(),out=document.getElementById('globalSearchResults');if(!out)return;if(q.length<2){out.innerHTML='';return}const results=[];tasks.filter(x=>(x.title+' '+(x.note||'')+' '+(x.category||'')).toLowerCase().includes(q)).forEach(x=>results.push({label:'Задача: '+x.title,detail:fmt(x.date),tab:'tasks'}));board.filter(x=>(x.title+' '+(x.category||'')+' '+(x.url||'')).toLowerCase().includes(q)).forEach(x=>results.push({label:'Идея: '+(x.title||x.category),detail:x.category,tab:'inspiration'}));let tx=read('myspace_transactions',[]);tx.filter(x=>(x.category||'').toLowerCase().includes(q)||String(x.amount).includes(q)).forEach(x=>results.push({label:(x.type==='income'?'Доход: ':'Расход: ')+x.amount+' BYN',detail:(x.category||'')+' · '+x.date,tab:'finance'}));entries.filter(x=>(x.text+' '+(x.category||'')).toLowerCase().includes(q)).forEach(x=>results.push({label:'Дневник: '+(x.text||'Фото'),detail:fmt(x.date),tab:'diary'}));out.innerHTML=results.length?results.slice(0,12).map(x=>`<button class="planner-task" onclick="go('${x.tab}')">${safe(x.label)}<small>${safe(x.detail)}</small></button>`).join(''):'<div class="small">Ничего не найдено.</div>'}
 function openTaskForm(date){taskEdit=null;document.getElementById('taskFormTitle').textContent='Новая задача';['tTitle','tTime','tNote'].forEach(id=>document.getElementById(id).value='');document.getElementById('tDate').value=date||selectedDay||iso(new Date());document.getElementById('tCategory').value='Личное';document.getElementById('tPriority').value='Обычный';document.getElementById('tReminder').checked=false;document.getElementById('taskModal').style.display='block'}
 function closeTaskForm(){document.getElementById('taskModal').style.display='none'}
-function saveTask(){let title=document.getElementById('tTitle').value.trim(),date=document.getElementById('tDate').value;if(!title||!date){toast('Укажи название и дату');return}let item={id:taskEdit||Date.now(),title,date,time:document.getElementById('tTime').value,category:document.getElementById('tCategory').value,priority:document.getElementById('tPriority').value,note:document.getElementById('tNote').value.trim(),reminder:document.getElementById('tReminder').checked,done:taskEdit?(tasks.find(x=>x.id===taskEdit)?.done||false):false,created:taskEdit?(tasks.find(x=>x.id===taskEdit)?.created||Date.now()):Date.now()};if(taskEdit){let i=tasks.findIndex(x=>x.id===taskEdit);if(i>=0)tasks[i]=item}else tasks.push(item);persist();closeTaskForm();selectedDay=date;renderAll();toast('Задача сохранена')}
-function editTask(id){let t=tasks.find(x=>x.id===id);if(!t)return;taskEdit=id;document.getElementById('taskFormTitle').textContent='Изменить задачу';document.getElementById('tTitle').value=t.title;document.getElementById('tDate').value=t.date;document.getElementById('tTime').value=t.time||'';document.getElementById('tCategory').value=t.category;document.getElementById('tPriority').value=t.priority;document.getElementById('tNote').value=t.note||'';document.getElementById('tReminder').checked=!!t.reminder;document.getElementById('taskModal').style.display='block'}
-function toggleTask(id){let t=tasks.find(x=>x.id===id);if(t){t.done=!t.done;persist();renderAll()}}
-function deleteTask(id){if(!confirm('Удалить задачу?'))return;tasks=tasks.filter(x=>x.id!==id);persist();renderAll()}
-function taskHtml(t){return `<div class="item ${t.done?'taskdone':t.cancelled?'taskcancelled':''}"><div class="row" style="align-items:flex-start"><input class="check" type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div style="flex:1"><div class="itemtitle">${safe(t.title)}</div><div class="small">${safe(t.date?fmt(t.date):'')} ${t.time?'· '+safe(t.time):''} · ${safe(t.category)} · ${safe(t.priority)}${t.cancelled?' · отменена':''}</div>${t.note?`<div class="small" style="margin-top:5px">${safe(t.note)}</div>`:''}</div></div><div class="btnrow"><button class="btn" onclick="editTask(${t.id})">Изменить</button><button class="btn danger" onclick="deleteTask(${t.id})">Удалить</button></div></div>`}
+function scheduleTaskReminder(item){if(!window.AndroidReminders)return;if(item.reminder&&item.date&&item.time){const epoch=Date.parse(item.date+'T'+item.time+':00');window.AndroidReminders.schedule(String(item.id),item.title,epoch)}else window.AndroidReminders.cancel(String(item.id))}
+function saveTask(){let title=document.getElementById('tTitle').value.trim(),date=document.getElementById('tDate').value;if(!title||!date){toast('Укажи название и дату');return}if(document.getElementById('tReminder').checked&&!document.getElementById('tTime').value){toast('Для напоминания укажи время задачи');return}let item={id:taskEdit||Date.now(),title,date,time:document.getElementById('tTime').value,category:document.getElementById('tCategory').value,priority:document.getElementById('tPriority').value,status:document.getElementById('tStatus').value,note:document.getElementById('tNote').value.trim(),reminder:document.getElementById('tReminder').checked,done:taskEdit?(tasks.find(x=>x.id===taskEdit)?.done||false):false,created:taskEdit?(tasks.find(x=>x.id===taskEdit)?.created||Date.now()):Date.now()};if(taskEdit){let i=tasks.findIndex(x=>x.id===taskEdit);if(i>=0)tasks[i]=item}else tasks.push(item);scheduleTaskReminder(item);persist();closeTaskForm();selectedDay=date;renderAll();toast('Задача сохранена')}
+function editTask(id){let t=tasks.find(x=>x.id===id);if(!t)return;taskEdit=id;document.getElementById('taskFormTitle').textContent='Изменить задачу';document.getElementById('tTitle').value=t.title;document.getElementById('tDate').value=t.date;document.getElementById('tTime').value=t.time||'';document.getElementById('tCategory').value=t.category;document.getElementById('tPriority').value=t.priority;document.getElementById('tStatus').value=t.status||(t.done?'Выполнено':'Запланировано');document.getElementById('tNote').value=t.note||'';document.getElementById('tReminder').checked=!!t.reminder;document.getElementById('taskModal').style.display='block'}
+function toggleTask(id){let t=tasks.find(x=>x.id===id);if(t){t.done=!t.done;t.status=t.done?'Выполнено':'Запланировано';if(t.done&&window.AndroidReminders)window.AndroidReminders.cancel(String(t.id));else scheduleTaskReminder(t);persist();renderAll()}}
+function deleteTask(id){if(!confirm('Удалить задачу?'))return;if(window.AndroidReminders)window.AndroidReminders.cancel(String(id));tasks=tasks.filter(x=>x.id!==id);persist();renderAll()}
+function taskHtml(t){return `<div class="item ${t.done?'taskdone':t.cancelled?'taskcancelled':''}"><div class="row" style="align-items:flex-start"><input class="check" type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div style="flex:1"><div class="itemtitle">${safe(t.title)}</div><div class="small">${safe(t.date?fmt(t.date):'')} ${t.time?'· '+safe(t.time):''} · ${safe(t.category)} · ${safe(t.priority)} · ${safe(t.status||(t.done?'Выполнено':'Запланировано'))}${t.cancelled?' · отменена':''}</div>${t.note?`<div class="small" style="margin-top:5px">${safe(t.note)}</div>`:''}</div></div><div class="btnrow"><button class="btn" onclick="editTask(${t.id})">Изменить</button><button class="btn danger" onclick="deleteTask(${t.id})">Удалить</button></div></div>`}
 let homePlannerDate=iso(new Date());
 function shiftHomeDay(delta){const d=new Date(homePlannerDate+'T12:00:00');d.setDate(d.getDate()+delta);homePlannerDate=iso(d);renderHome();}
 function goHomeToday(){homePlannerDate=iso(new Date());renderHome();}
@@ -220,9 +221,13 @@ function renderHome(){const today=iso(new Date()),dayTasks=tasks.filter(t=>t.dat
 function sortTask(a,b){return a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||'')}
 function setFilter(f,b){taskFilter=f;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('on',x===b));renderTasks()}
 function setCategory(c,b){taskCategory=c;document.querySelectorAll('#categoryFilters .pill').forEach(x=>x.classList.toggle('on',x===b));renderTasks()}
-function renderTasks(){let q=(document.getElementById('taskSearch')?.value||'').toLowerCase();let a=tasks.filter(t=>(taskFilter==='all'||(taskFilter==='active'?!t.done&&!t.cancelled:taskFilter==='done'?t.done:taskFilter==='cancelled'?!!t.cancelled:true))&&(taskCategory==='Все'||t.category===taskCategory)&&(`${t.title} ${t.note||''} ${t.category}`.toLowerCase().includes(q))).sort((a,b)=>sortTask(a,b));document.getElementById('taskList').innerHTML=a.length?a.map(taskHtml).join(''):'<div class="card empty">Задач не найдено.</div>'}
+function renderTasks(){let q=(document.getElementById('taskSearch')?.value||'').toLowerCase();let a=tasks.filter(t=>(taskFilter==='all'||(taskFilter==='active'?!t.done&&!t.cancelled:taskFilter==='progress'?(t.status==='В процессе'&&!t.done&&!t.cancelled):taskFilter==='done'?t.done:taskFilter==='cancelled'?!!t.cancelled:true))&&(taskCategory==='Все'||t.category===taskCategory)&&(`${t.title} ${t.note||''} ${t.category}`.toLowerCase().includes(q))).sort((a,b)=>sortTask(a,b));document.getElementById('taskList').innerHTML=a.length?a.map(taskHtml).join(''):'<div class="card empty">Задач не найдено.</div>'}
 function moveMonth(n){monthCursor.setMonth(monthCursor.getMonth()+n);renderCalendar()}
-function renderCalendar(){let y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,count=new Date(y,m+1,0).getDate();document.getElementById('monthName').textContent=new Date(y,m,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'});let marks=new Set([...tasks.map(t=>t.date),...entries.map(e=>e.date)]);let html='';for(let i=0;i<first;i++)html+='<span></span>';for(let d=1;d<=count;d++){let key=iso(new Date(y,m,d));html+=`<button class="day ${key===selectedDay?'selected':''} ${key===iso(new Date())?'today':''} ${marks.has(key)?'marked':''}" onclick="selectDate('${key}')">${d}</button>`}document.getElementById('calendarGrid').innerHTML=html;document.getElementById('calendarSelectedLabel').textContent=fmt(selectedDay);let ts=tasks.filter(t=>t.date===selectedDay).sort(sortTask),es=entries.filter(e=>e.date===selectedDay);document.getElementById('calendarItems').innerHTML=(ts.length?ts.map(taskHtml).join(''):'')+(es.length?es.map(entryCard).join(''):'')||'<div class="empty">На эту дату пока ничего нет.</div>'}
+function renderCalendar(){let y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,count=new Date(y,m+1,0).getDate();document.getElementById('monthName').textContent=new Date(y,m,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'});let marks=new Set([...tasks.map(t=>t.date),...entries.map(e=>e.date)]);let html='';for(let i=0;i<first;i++)html+='<span></span>';for(let d=1;d<=count;d++){let key=iso(new Date(y,m,d)),symbol='',cycleClass='';const actual=cycles.find(c=>key>=c.start&&key<=c.end);if(actual){symbol='🩸';cycleClass='cycle-actual'}const cycleForecast=forecastCycleDates();const forecast=cycleForecast.periods.includes(key);if(!actual&&forecast){symbol='🩸';cycleClass='cycle-predicted'}if(manualOvulations.some(o=>o.date===key)||cycleForecast.ovulation===key){symbol='🩵';cycleClass='cycle-ovulation'}html+=`<button class="day ${key===selectedDay?'selected':''} ${key===iso(new Date())?'today':''} ${marks.has(key)?'marked':''} ${cycleClass}" onclick="selectDate('${key}')">${d}<small style="display:block;font-size:8px;line-height:8px">${symbol}</small></button>`}document.getElementById('calendarGrid').innerHTML=html;document.getElementById('calendarSelectedLabel').textContent=fmt(selectedDay);let ts=tasks.filter(t=>t.date===selectedDay).sort(sortTask),es=entries.filter(e=>e.date===selectedDay);document.getElementById('calendarItems').innerHTML=(ts.length?ts.map(taskHtml).join(''):'')+(es.length?es.map(entryCard).join(''):'')||'<div class="empty">На эту дату пока ничего нет.</div>';renderCycleInfo()}
+function forecastCycleDates(){const sorted=cycles.slice().sort((a,b)=>a.start.localeCompare(b.start));if(!sorted.length)return{periods:[],ovulation:null,nextStart:null,avg:null};const lengths=[];for(let i=1;i<sorted.length;i++){const days=Math.round((new Date(sorted[i].start+'T12:00:00')-new Date(sorted[i-1].start+'T12:00:00'))/86400000);if(days>=15&&days<=60)lengths.push(days)}const avg=lengths.length?Math.round(lengths.reduce((a,b)=>a+b,0)/lengths.length):28;const last=sorted[sorted.length-1],next=new Date(last.start+'T12:00:00');next.setDate(next.getDate()+avg);const nextStart=iso(next),periods=[];for(let i=0;i<5;i++){const d=new Date(nextStart+'T12:00:00');d.setDate(d.getDate()+i);periods.push(iso(d))}const ov=new Date(nextStart+'T12:00:00');ov.setDate(ov.getDate()-14);const predictedOvulation=iso(ov);const manual=manualOvulations.filter(o=>o.date>=last.start&&o.date<nextStart).slice().sort((a,b)=>b.date.localeCompare(a.date))[0];return{periods,ovulation:manual?.date||predictedOvulation,manualOvulation:!!manual,nextStart,avg}}
+function saveCycle(){const start=document.getElementById('cycleStart').value,end=document.getElementById('cycleEnd').value;if(!start||!end||end<start){toast('Проверь даты начала и окончания месячных');return}const existing=cycles.findIndex(c=>c.start===start);const item={start,end};if(existing>=0)cycles[existing]=item;else cycles.push(item);cycles.sort((a,b)=>a.start.localeCompare(b.start));localStorage.setItem('myspace_cycles',JSON.stringify(cycles));document.getElementById('cycleStart').value='';document.getElementById('cycleEnd').value='';renderCalendar();toast('Даты цикла сохранены')}
+function saveOvulation(){const date=document.getElementById('ovulationDate').value;if(!date)return toast('Выбери дату овуляции');manualOvulations=manualOvulations.filter(o=>o.date!==date);manualOvulations.push({date,manual:true});localStorage.setItem('myspace_ovulations',JSON.stringify(manualOvulations));renderCalendar();toast('Дата овуляции сохранена вручную')}
+function renderCycleInfo(){const f=forecastCycleDates(),manual=manualOvulations.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];const el=document.getElementById('cycleForecast');let phase='';if(cycles.length){const last=cycles.slice().sort((a,b)=>a.start.localeCompare(b.start)).at(-1),todayKey=iso(new Date()),day=Math.floor((new Date(todayKey+'T12:00:00')-new Date(last.start+'T12:00:00'))/86400000)+1,ovDay=Math.max(1,f.avg-14);phase=day<=0?'':day<ovDay?' Текущая фаза ориентировочно фолликулярная.':day<=f.avg?' Текущая фаза ориентировочно лютеиновая.':'';}if(el)el.textContent=f.nextStart?'Ориентировочно следующие месячные: '+fmt(f.nextStart)+'. Средняя длина цикла: '+f.avg+' дней. Овуляция: '+fmt(f.ovulation)+(f.manualOvulation?' (дата внесена вручную).':' (прогноз).')+phase:'Добавь несколько фактических циклов, чтобы появился прогноз.';const h=document.getElementById('cycleHistory');if(h)h.innerHTML=cycles.length?'<b>История циклов:</b> '+cycles.slice().reverse().map(c=>fmt(c.start)+' — '+fmt(c.end)).join(' · '):'Фактические циклы ещё не добавлены.'}
 function selectDate(d){selectedDay=d;renderCalendar()}
 function openDiaryForm(id){diaryEdit=id||null;diaryMood='';diaryPhotos=[];let e=id?entries.find(x=>x.id===id):null;document.getElementById('diaryForm').classList.remove('hidden');document.getElementById('diaryFormTitle').textContent=e?'Изменить запись':'Новая запись';document.getElementById('dDate').value=e?.date||selectedDay||iso(new Date());document.getElementById('dCategory').value=e?.category||'Мои мысли';document.getElementById('dText').value=e?.text||'';diaryMood=e?.mood||'';diaryPhotos=e?(e.photos|| (e.photo?[e.photo]:[])).slice():[];document.querySelectorAll('#moods .pill').forEach(b=>b.classList.toggle('on',b.textContent===diaryMood));renderDiaryPreview();document.getElementById('diaryForm').scrollIntoView({behavior:'smooth'})}
 function closeDiaryForm(){document.getElementById('diaryForm').classList.add('hidden');diaryEdit=null}
@@ -235,13 +240,18 @@ function entryCard(e){let ps=e.photos||(e.photo?[e.photo]:[]);return `<div class
 function renderDiary(){let q=(document.getElementById('diarySearch')?.value||'').toLowerCase();let a=entries.filter(e=>(e.text||'').toLowerCase().includes(q)||(e.category||'').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('diaryList').innerHTML=a.length?a.map(entryCard).join(''):'<div class="card empty">Записей пока нет.</div>'}
 function deleteDiary(id){if(!confirm('Удалить запись?'))return;entries=entries.filter(e=>e.id!==id);localStorage.setItem(KEYS.entries,JSON.stringify(entries));renderAll()}
 function compress(file){return new Promise(resolve=>{let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1400/im.width,1400/im.height,1);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)})}
-async function addBoard(){let f=document.getElementById('bPhoto').files[0],title=document.getElementById('bTitle').value.trim();if(!f&&!title){toast('Добавь текст или фото');return}board.push({id:Date.now(),category:document.getElementById('bCategory').value,title,photo:f?await compress(f):''});localStorage.setItem(KEYS.board,JSON.stringify(board));document.getElementById('bTitle').value='';document.getElementById('bPhoto').value='';document.getElementById('boardForm').classList.add('hidden');renderBoard();toast('Добавлено')}
+function addBoardCategory(){const input=document.getElementById('newBoardCategory'),name=input.value.trim();if(!name)return toast('Введи название категории');if(customBoardCategories.some(x=>x.toLowerCase()===name.toLowerCase()))return toast('Такая категория уже есть');customBoardCategories.push(name);localStorage.setItem('myspace_board_categories',JSON.stringify(customBoardCategories));refreshBoardCategoryOptions();document.getElementById('bCategory').value=name;input.value='';toast('Категория добавлена')}
+function refreshBoardCategoryOptions(){const sel=document.getElementById('bCategory');if(!sel)return;const current=sel.value,base=['Интерьеры','Образы','Съёмки','Макияж','Места','Идеи'];sel.innerHTML=[...base,...customBoardCategories].map(x=>`<option>${safe(x)}</option>`).join('');if([...base,...customBoardCategories].includes(current))sel.value=current;const host=document.getElementById('customCategoryManage');if(host)host.innerHTML=customBoardCategories.map((x,i)=>`<div class=\"row small\" style=\"margin-top:5px\"><span>${safe(x)}</span><span><button class=\"btn\" onclick=\"renameBoardCategory(${i})\">Переименовать</button> <button class=\"btn danger\" onclick=\"deleteBoardCategory(${i})\">Удалить</button></span></div>`).join('')}
+function renameBoardCategory(i){const old=customBoardCategories[i],name=prompt('Новое название категории',old);if(!name||!name.trim())return;const v=name.trim();if(customBoardCategories.some((x,j)=>j!==i&&x.toLowerCase()===v.toLowerCase()))return toast('Такая категория уже есть');customBoardCategories[i]=v;board.forEach(x=>{if(x.category===old)x.category=v});localStorage.setItem('myspace_board_categories',JSON.stringify(customBoardCategories));localStorage.setItem(KEYS.board,JSON.stringify(board));refreshBoardCategoryOptions();renderBoard()}
+function deleteBoardCategory(i){const name=customBoardCategories[i];if(!confirm('Удалить категорию «'+name+'»? Идеи останутся, но перейдут в категорию «Идеи».'))return;customBoardCategories.splice(i,1);board.forEach(x=>{if(x.category===name)x.category='Идеи'});localStorage.setItem('myspace_board_categories',JSON.stringify(customBoardCategories));localStorage.setItem(KEYS.board,JSON.stringify(board));refreshBoardCategoryOptions();renderBoard()}
+async function addBoard(){let f=document.getElementById('bPhoto').files[0],title=document.getElementById('bTitle').value.trim(),url=document.getElementById('bUrl').value.trim();if(url&&!/^https?:\/\//i.test(url)){toast('Ссылка должна начинаться с https:// или http://');return}if(!f&&!title&&!url){toast('Добавь текст, фото или ссылку');return}const item={id:boardEdit||Date.now(),category:document.getElementById('bCategory').value,title,photo:f?await compress(f):(board.find(x=>x.id===boardEdit)?.photo||''),url,status:document.getElementById('bStatus').value,favorite:document.getElementById('bFavorite').checked};if(boardEdit){const i=board.findIndex(x=>x.id===boardEdit);if(i>=0)board[i]=item}else board.push(item);boardEdit=null;localStorage.setItem(KEYS.board,JSON.stringify(board));document.getElementById('bTitle').value='';document.getElementById('bUrl').value='';document.getElementById('bFavorite').checked=false;document.getElementById('bPhoto').value='';document.getElementById('boardForm').classList.add('hidden');renderBoard();toast('Добавлено')}
 function filterBoard(c,b){boardCategory=c;document.querySelectorAll('#boardFilters .pill').forEach(x=>x.classList.toggle('on',x===b));renderBoard()}
-function renderBoard(){let a=board.filter(x=>boardCategory==='Все'||x.category===boardCategory).slice().reverse();document.getElementById('boardList').innerHTML=a.length?a.map(x=>`<div class="card">${x.photo?`<img class="photo" src="${x.photo}">`:''}<div class="entrycat">${safe(x.category)}</div><p>${safe(x.title||'')}</p><button class="btn danger" onclick="deleteBoard(${x.id})">Удалить</button></div>`).join(''):'<div class="card empty">Здесь будут твои идеи и вдохновение.</div>'}
+function renderBoard(){refreshBoardCategoryOptions();let a=board.filter(x=>boardCategory==='Все'||x.category===boardCategory).slice().reverse();document.getElementById('boardList').innerHTML=a.length?a.map(x=>`<div class="card">${x.photo?`<img class="photo" src="${x.photo}">`:''}<div class="entrycat">${safe(x.category)}</div><p>${safe(x.title||'')}${x.favorite?' ★':''}</p><div class="small">${safe(x.status||'Просто идея')}</div>${x.url?`<div class="btnrow"><a class="btn" href="${safe(x.url)}" target="_blank" rel="noopener noreferrer">Открыть источник вдохновения ↗</a></div>`:''}<div class="btnrow"><button class="btn" onclick="editBoard(${x.id})">Изменить</button><button class="btn" onclick="toggleBoardFavorite(${x.id})">${x.favorite?'Убрать из избранного':'В избранное'}</button><button class="btn danger" onclick="deleteBoard(${x.id})">Удалить</button></div></div>`).join(''):'<div class="card empty">Здесь будут твои идеи и вдохновение.</div>'}
+function editBoard(id){const x=board.find(v=>v.id===id);if(!x)return;boardEdit=id;document.getElementById('bCategory').value=x.category;document.getElementById('bTitle').value=x.title||'';document.getElementById('bUrl').value=x.url||'';document.getElementById('bStatus').value=x.status||'Просто идея';document.getElementById('bFavorite').checked=!!x.favorite;document.getElementById('boardForm').classList.remove('hidden');document.getElementById('boardForm').scrollIntoView({behavior:'smooth'});}
+function toggleBoardFavorite(id){const x=board.find(v=>v.id===id);if(!x)return;x.favorite=!x.favorite;localStorage.setItem(KEYS.board,JSON.stringify(board));renderBoard()}
 function deleteBoard(id){if(!confirm('Удалить карточку?'))return;board=board.filter(x=>x.id!==id);localStorage.setItem(KEYS.board,JSON.stringify(board));renderBoard()}
-function renderAnalytics(){let visibleTasks=tasks.filter(t=>!t.cancelled),done=visibleTasks.filter(t=>t.done).length,active=visibleTasks.filter(t=>!t.done).length,rate=visibleTasks.length?Math.round(done/visibleTasks.length*100):0;document.getElementById('analyticsStats').innerHTML=`<div class="stat"><strong>${visibleTasks.length}</strong><span class="small">всего задач</span></div><div class="stat"><strong>${done}</strong><span class="small">выполнено</span></div><div class="stat"><strong>${active}</strong><span class="small">в процессе</span></div><div class="stat"><strong>${rate}%</strong><span class="small">выполнение</span></div>`;let now=new Date(),days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(now.getDate()-i);let k=iso(d),a=tasks.filter(t=>t.date===k),dn=a.filter(t=>t.done).length;days.push(`<div class="item"><div class="row"><span>${d.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric'})}</span><span class="small">${dn}/${a.length} выполнено</span></div><div style="height:6px;background:var(--blue2);border-radius:8px;margin-top:7px;overflow:hidden"><div style="height:100%;width:${a.length?dn/a.length*100:0}%;background:#89ced3"></div></div></div>`)}document.getElementById('weekStats').innerHTML=days.join('');let cats=['Работа','Спорт','Личное','Отдых','Здоровье','Другое'];document.getElementById('categoryStats').innerHTML=cats.map(c=>{let n=tasks.filter(t=>!t.cancelled&&t.category===c).length;return `<div class="item row"><span>${c}</span><strong>${n}</strong></div>`}).join('')}
-function backup(){let data={app:'MY SPACE',version:1,exportedAt:new Date().toISOString(),entries,board,tasks};let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-space-backup-'+iso(new Date())+'.json';a.click();URL.revokeObjectURL(url);toast('Резервная копия подготовлена')}
-document.getElementById('restoreFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!confirm('Импортировать данные? Текущие записи будут объединены с копией.'))return;entries=[...entries,...(d.entries||[])];board=[...board,...(d.board||[])];tasks=[...tasks,...(d.tasks||[])];persist();localStorage.setItem(KEYS.entries,JSON.stringify(entries));toast('Данные восстановлены');renderAll()}catch(err){toast('Не удалось прочитать файл копии')}};r.readAsText(f);e.target.value=''});
+function backup(){let data={app:'OLI SPACE',version:1,exportedAt:new Date().toISOString(),entries,board,tasks};let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='oli-space-backup-'+iso(new Date())+'.json';a.click();URL.revokeObjectURL(url);toast('Резервная копия подготовлена')}
+document.getElementById('restoreFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!confirm('Импортировать данные? Текущие записи будут объединены с копией.'))return;entries=[...entries,...(d.entries||[])];board=[...board,...(d.board||[])];tasks=[...tasks,...(d.tasks||[])];if(Array.isArray(d.cycles)){cycles=[...cycles,...d.cycles.filter(x=>!cycles.some(y=>y.start===x.start))];localStorage.setItem('myspace_cycles',JSON.stringify(cycles));}if(Array.isArray(d.ovulations)){manualOvulations=[...manualOvulations,...d.ovulations.filter(x=>!manualOvulations.some(y=>y.date===x.date))];localStorage.setItem('myspace_ovulations',JSON.stringify(manualOvulations));}if(Array.isArray(d.boardCategories)){customBoardCategories=[...new Set([...customBoardCategories,...d.boardCategories])];localStorage.setItem('myspace_board_categories',JSON.stringify(customBoardCategories));}persist();localStorage.setItem(KEYS.entries,JSON.stringify(entries));toast('Данные восстановлены');renderAll()}catch(err){toast('Не удалось прочитать файл копии')}};r.readAsText(f);e.target.value=''});
 async function enableNotifications(){if(!('Notification'in window)){document.getElementById('notifyStatus').textContent='Этот браузер не поддерживает уведомления.';return}let p=await Notification.requestPermission();document.getElementById('notifyStatus').textContent=p==='granted'?'Разрешение получено. Уведомления зависят от работы браузера.':'Разрешение не предоставлено.'}
 function init(){let today=iso(new Date());selectedDay=today;monthCursor=new Date();document.getElementById('dDate').value=today;renderAll();if('Notification'in window)document.getElementById('notifyStatus').textContent=Notification.permission==='granted'?'Уведомления разрешены.':'Уведомления не включены.'}
 init();
@@ -262,7 +272,7 @@ body.dark {
   --blue:#89ced3;
   --blue2:#29494b;
   --line:#39414b;
-  --gold:#b69a62;
+  --gold:#b69a62;--olive:#6f7d35;
 }
 body.dark nav,
 body.dark .btn,
@@ -276,7 +286,7 @@ body.dark .pill {
 }
 body.dark nav {background:#20252c}
 body.dark .btn.primary,
-body.dark .pill.on {background:#89ced3}
+body.dark .pill.on {background:#8b9851}
 body.dark .modalbox {background:#222831}
 .theme-row {
   display:flex;
@@ -349,7 +359,7 @@ if (document.readyState === 'loading') {
 })();
 </script>
  <style>
-/* MY SPACE 2.0 */
+/* OLI SPACE 2.0 */
 .ms-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .ms-tools input,.ms-tools select{flex:1;min-width:130px}
 .ms-lightbox{position:fixed;inset:0;background:#111e;z-index:1000;
@@ -360,7 +370,7 @@ display:none;align-items:center;justify-content:center;padding:15px}
 .ms-badge{display:inline-block;padding:4px 8px;border-radius:12px;
 background:var(--blue2);font-size:10px;margin:3px}
 .ms-progress{height:7px;background:var(--blue2);border-radius:8px;overflow:hidden}
-.ms-progress div{height:100%;background:#89ced3}
+.ms-progress div{height:100%;background:#8b9851}
 </style>
 
 <script>
@@ -397,7 +407,7 @@ renderTasks=function(){
   const mode=$('taskSort')?.value||'date';
 
   let a=tasks.filter(t=>
-    (taskFilter==='all'||(taskFilter==='active'?!t.done&&!t.cancelled:taskFilter==='done'?t.done:taskFilter==='cancelled'?!!t.cancelled:true)) &&
+    (taskFilter==='all'||(taskFilter==='active'?!t.done&&!t.cancelled:taskFilter==='progress'?(t.status==='В процессе'&&!t.done&&!t.cancelled):taskFilter==='done'?t.done:taskFilter==='cancelled'?!!t.cancelled:true)) &&
     (taskCategory==='Все'||t.category===taskCategory) &&
     (`${t.title} ${t.note||''} ${t.category}`.toLowerCase().includes(q))
   );
@@ -523,40 +533,7 @@ entryCard=function(e){
   return temp.innerHTML;
 };
 
-/* 4. РАСШИРЕННАЯ СТАТИСТИКА */
-
-const originalAnalytics=renderAnalytics;
-
-renderAnalytics=function(){
-  originalAnalytics();
-
-  const month=today().slice(0,7);
-  const monthTasks=tasks.filter(t=>t.date?.startsWith(month));
-  const monthDone=monthTasks.filter(t=>t.done).length;
-  const monthEntries=entries.filter(e=>e.date?.startsWith(month)).length;
-  const photoCount=entries.reduce((n,e)=>
-    n+(e.photos?.length||(e.photo?1:0)),0
-  );
-
-  const extra=document.getElementById('msExtraStats');
-
-  if(extra)extra.remove();
-
-  const box=document.createElement('div');
-  box.id='msExtraStats';
-  box.className='card';
-  box.innerHTML=`
-    <h3>Этот месяц</h3>
-    <div class="grid2">
-      <div class="stat"><strong>${monthTasks.length}</strong><span class="small">задач</span></div>
-      <div class="stat"><strong>${monthDone}</strong><span class="small">выполнено</span></div>
-      <div class="stat"><strong>${monthEntries}</strong><span class="small">записей</span></div>
-      <div class="stat"><strong>${photoCount}</strong><span class="small">фотографий</span></div>
-    </div>
-  `;
-
-  $('analyticsStats').after(box);
-};
+/* Статистика убрана из навигации по решению пользователя. */
 
 /* 5. НАПОМИНАНИЯ */
 
@@ -583,7 +560,7 @@ function checkReminders(){
     if(notified[key])return;
 
     try{
-      new Notification('MY SPACE',{
+      new Notification('OLI SPACE',{
         body:'Напоминание: '+t.title
       });
 
@@ -655,7 +632,7 @@ renderAll();
 
 })();
 </script>
- <!-- MY SPACE FINANCE MODULE -->
+ <!-- OLI SPACE FINANCE MODULE -->
 <style>
 .finance-month{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
 .finance-month button{border:1px solid var(--line);background:var(--blue2);border-radius:12px;padding:9px 14px}
@@ -666,7 +643,7 @@ renderAll();
 .finance-home-bottom{margin-top:18px}.finance-payment{padding:13px 0;border-bottom:1px solid var(--line)}.finance-payment:last-child{border-bottom:0}
 .finance-payment .amount{font-size:17px;font-weight:600;white-space:nowrap}
 .finance-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.finance-actions button{font-size:11px}
-.finance-check{width:19px;height:19px;accent-color:#89ced3}.finance-widget{border-left:3px solid var(--blue);padding-left:12px}
+.finance-check{width:19px;height:19px;accent-color:#a7b36a}.finance-widget{border-left:3px solid var(--blue);padding-left:12px}
 #financeForm input,#financeForm select,#financeForm textarea{margin-bottom:4px}
 @media(min-width:600px){.finance-summary{grid-template-columns:repeat(4,1fr)}}
 </style>
@@ -679,7 +656,7 @@ const byId=id=>document.getElementById(id);
 const STORAGE_KEY='myspace_payments';
 let payments=[];
 try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');payments=Array.isArray(saved)?saved:[]}catch(e){payments=[]}
-let viewedMonth=new Date();let editingId=null;
+let viewedMonth=new Date();let editingId=null;let transactions=[];try{const tx=JSON.parse(localStorage.getItem('myspace_transactions')||'[]');transactions=Array.isArray(tx)?tx:[]}catch(e){transactions=[]}let editingTransaction=null;
 const isoDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const monthId=d=>isoDate(d).slice(0,7);
 const monthLabel=d=>d.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
@@ -697,6 +674,8 @@ function build(){
  <h2>Финансы</h2>
  <div class="finance-month"><button type="button" id="finPrev">‹</button><strong id="finMonthTitle"></strong><button type="button" id="finNext">‹</button></div>
  <div class="finance-summary" id="finSummary"></div>
+ <div class="card"><h3>Доходы и расходы за месяц</h3><div class="finance-summary" id="flowSummary"></div><button class="btn primary" id="flowAdd">＋ Записать доход или расход</button><div id="flowList"></div></div>
+ <div class="form hidden" id="flowForm"><h3>Новая операция</h3><label>Тип</label><select id="flowType"><option value="income">Доход</option><option value="expense">Расход</option></select><label>Сумма (BYN)</label><input id="flowAmount" type="number" min="0.01" step="0.01"><label>Дата</label><input id="flowDate" type="date"><label>Категория / описание</label><input id="flowCategory" placeholder="Например, работа или продукты"><div class="btnrow"><button class="btn primary" id="flowSave">Сохранить</button><button class="btn" id="flowCancel">Отмена</button></div></div>
  <div class="card"><div class="row"><h3>Обязательные платежи</h3><button class="btn primary" id="finAdd">＋ Добавить</button></div><div id="finList"></div></div>
  <div class="card"><h3>История и повторение</h3><p class="small">Скопируй платежи прошлого месяца. Отметки об оплате при копировании сбрасываются.</p><button class="btn" id="finCopy">Скопировать прошлый месяц</button></div>
  <div class="form hidden" id="financeForm"><h3 id="finFormTitle">Новый платёж</h3>
@@ -710,9 +689,15 @@ function build(){
  if(!byId('financeHome')){const card=document.createElement('div');card.className='card finance-home-bottom';card.id='financeHome';card.innerHTML='<div class="row"><h3>Обязательные платежи</h3><button class="btn" id="finHomeOpen">Открыть</button></div><div id="finHomeContent" class="finance-widget"></div>';const home=byId('home');home.appendChild(card);byId('finHomeOpen').onclick=showFinance;}
  byId('finPrev').onclick=()=>{viewedMonth=new Date(viewedMonth.getFullYear(),viewedMonth.getMonth()-1,1);draw();};
  byId('finNext').onclick=()=>{viewedMonth=new Date(viewedMonth.getFullYear(),viewedMonth.getMonth()+1,1);draw();};
- byId('finAdd').onclick=()=>openForm();byId('finSave').onclick=saveForm;byId('finCancel').onclick=closeForm;byId('finCopy').onclick=copyPrevious;
+ byId('finAdd').onclick=()=>openForm();byId('finSave').onclick=saveForm;byId('finCancel').onclick=closeForm;byId('finCopy').onclick=copyPrevious;byId('flowAdd').onclick=()=>openTransactionForm();byId('flowSave').onclick=saveTransaction;byId('flowCancel').onclick=()=>byId('flowForm').classList.add('hidden');
  draw();
 }
+function persistTransactions(){localStorage.setItem('myspace_transactions',JSON.stringify(transactions));}
+function openTransactionForm(tx){editingTransaction=tx?.id||null;byId('flowType').value=tx?.type||'income';byId('flowAmount').value=tx?.amount??'';byId('flowDate').value=tx?.date||isoDate(viewedMonth);byId('flowCategory').value=tx?.category||'';byId('flowForm').classList.remove('hidden');}
+function saveTransaction(){const type=byId('flowType').value,amount=Number(byId('flowAmount').value),date=byId('flowDate').value,category=byId('flowCategory').value.trim()||'Без категории';if(!date||!Number.isFinite(amount)||amount<=0){tell('Укажи корректную сумму и дату.');return}const item={id:editingTransaction||('tx_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),type,amount:Math.round(amount*100)/100,date,category,created:Date.now()};if(editingTransaction){const i=transactions.findIndex(x=>x.id===editingTransaction);if(i>=0)transactions[i]=item}else transactions.push(item);editingTransaction=null;persistTransactions();byId('flowForm').classList.add('hidden');draw();tell(type==='income'?'Доход записан.':'Расход записан.');}
+function deleteTransaction(id){if(!confirm('Удалить финансовую операцию?'))return;transactions=transactions.filter(x=>x.id!==id);persistTransactions();draw()}
+function monthTransactions(d){return transactions.filter(x=>x.date&&x.date.slice(0,7)===monthId(d))}
+function renderTransactions(){const list=monthTransactions(viewedMonth),inc=list.filter(x=>x.type==='income').reduce((a,x)=>a+Number(x.amount||0),0),exp=list.filter(x=>x.type==='expense').reduce((a,x)=>a+Number(x.amount||0),0);byId('flowSummary').innerHTML=`<div class="stat"><strong>${money(inc)}</strong><span class="small">Заработано</span></div><div class="stat"><strong>${money(exp)}</strong><span class="small">Потрачено</span></div><div class="stat"><strong>${money(inc-exp)}</strong><span class="small">Разница</span></div>`;byId('flowList').innerHTML=list.length?list.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="finance-payment"><div class="row"><div><strong>${x.type==='income'?'Доход':'Расход'} · ${escapeHtml(x.category)}</strong><div class="small">${escapeHtml(x.date)}</div></div><strong>${x.type==='income'?'+':'−'}${money(x.amount)}</strong></div><div class="finance-actions"><button class="btn" onclick="window.mySpaceEditTransaction('${x.id}')">Изменить</button><button class="btn danger" onclick="window.mySpaceDeleteTransaction('${x.id}')">Удалить</button></div></div>`).join(''):'<div class="empty">Доходов и расходов за этот месяц пока нет.</div>'}
 function openForm(id){editingId=id||null;const p=payments.find(x=>x.id===id);byId('finFormTitle').textContent=p?'Изменить платёж':'Новый платёж';byId('finName').value=p?.name||'';byId('finAmount').value=p?.amount??'';byId('finDate').value=p?.date||isoDate(viewedMonth);byId('finCategory').value=p?.category||'Жильё';byId('finNote').value=p?.note||'';byId('financeForm').classList.remove('hidden');byId('financeForm').scrollIntoView({behavior:'smooth',block:'start'});}
 function closeForm(){byId('financeForm').classList.add('hidden');editingId=null;}
 function saveForm(){const name=byId('finName').value.trim(),amount=Number(byId('finAmount').value),date=byId('finDate').value;if(!name||!date||!Number.isFinite(amount)||amount<=0){tell('Проверь название, сумму и дату платежа.');return;}const old=payments.find(x=>x.id===editingId);const item={id:editingId||('pay_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)),name,amount:Math.round(amount*100)/100,date,category:byId('finCategory').value,note:byId('finNote').value.trim(),paid:old?!!old.paid:false,created:old?.created||Date.now()};if(old){const i=payments.findIndex(x=>x.id===editingId);payments[i]=item;}else payments.push(item);viewedMonth=new Date(date+'T12:00:00');persistPayments();closeForm();draw();tell('Платёж сохранён.');}
@@ -721,27 +706,27 @@ function edit(id){openForm(id);}
 function remove(id){if(!confirm('Удалить этот платёж?'))return;payments=payments.filter(p=>p.id!==id);persistPayments();draw();}
 function draw(){const list=forMonth(viewedMonth).slice().sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name));const t=totals(list);byId('finMonthTitle').textContent=monthLabel(viewedMonth);byId('finSummary').innerHTML=`<div class="stat"><strong>${money(t.all)}</strong><span class="small">Всего</span></div><div class="stat"><strong>${money(t.paid)}</strong><span class="small">Оплачено</span></div><div class="stat"><strong>${money(t.all-t.paid)}</strong><span class="small">Осталось</span></div><div class="stat"><strong>${money(t.late)}</strong><span class="small">Просрочено</span></div>`;
  byId('finList').innerHTML=list.length?list.map(p=>{const s=paymentStatus(p);return `<div class="finance-payment"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><strong>${escapeHtml(p.name)}</strong><div class="small">${escapeHtml(p.date)} · ${escapeHtml(p.category||'Другое')}</div>${p.note?`<div class="small">${escapeHtml(p.note)}</div>`:''}<span class="finance-status ${s.cls}">${s.text}</span></div><div class="amount">${money(p.amount)}</div></div><div class="finance-actions"><label style="display:flex;align-items:center;gap:6px;margin:0"><input class="finance-check" type="checkbox" ${p.paid?'checked':''} onchange="window.mySpaceFinancePaid('${p.id}')"><span class="small">Оплачено</span></label><button class="btn" onclick="window.mySpaceFinanceEdit('${p.id}')">Изменить</button><button class="btn danger" onclick="window.mySpaceFinanceDelete('${p.id}')">Удалить</button></div></div>`;}).join(''):'<div class="empty">В этом месяце платежей пока нет.</div>';
- renderHome();}
+ renderTransactions();renderHome();}
 function renderHome(){const list=forMonth(new Date()),t=totals(list),next=list.filter(p=>!p.paid&&p.date>=isoDate(new Date())).sort((a,b)=>a.date.localeCompare(b.date))[0];const target=byId('finHomeContent');if(!target)return;target.innerHTML=`<div class="finance-summary"><div><strong>${money(t.all)}</strong><div class="small">Всего</div></div><div><strong>${money(t.paid)}</strong><div class="small">Оплачено</div></div><div><strong>${money(t.all-t.paid)}</strong><div class="small">Осталось</div></div></div><div class="small">${next?'Ближайший платёж: '+escapeHtml(next.name)+' ‹ '+money(next.amount)+' · '+escapeHtml(next.date):'Нет предстоящих платежей'}</div>`;}
 function copyPrevious(){const prev=new Date(viewedMonth.getFullYear(),viewedMonth.getMonth()-1,1),source=forMonth(prev);if(!source.length){tell('В прошлом месяце нет платежей для копирования.');return;}const targetMonth=monthId(viewedMonth),existing=new Set(forMonth(viewedMonth).map(p=>p.name.toLowerCase()+'_'+p.date.slice(8)));const fresh=source.filter(p=>{const day=Math.min(Number(p.date.slice(8)),new Date(viewedMonth.getFullYear(),viewedMonth.getMonth()+1,0).getDate());return !existing.has(p.name.toLowerCase()+'_'+String(day).padStart(2,'0'));});if(!fresh.length){tell('Такие платежи уже есть в выбранном месяце.');return;}if(!confirm('Скопировать '+fresh.length+' платеж(ей) в '+monthLabel(viewedMonth)+'?'))return;fresh.forEach(p=>{const day=Math.min(Number(p.date.slice(8)),new Date(viewedMonth.getFullYear(),viewedMonth.getMonth()+1,0).getDate());payments.push({...p,id:'pay_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),date:targetMonth+'-'+String(day).padStart(2,'0'),paid:false,created:Date.now()});});persistPayments();draw();tell('Платежи скопированы.');}
-window.mySpaceFinancePaid=togglePaid;window.mySpaceFinanceEdit=edit;window.mySpaceFinanceDelete=remove;window.mySpaceFinanceWipe=function(){payments=[];persistPayments();draw();};
-window.mySpaceApplyPayments=function(value){payments=Array.isArray(value)?value:[];draw();};
+window.mySpaceEditTransaction=id=>openTransactionForm(transactions.find(x=>x.id===id));window.mySpaceDeleteTransaction=deleteTransaction;window.mySpaceFinancePaid=togglePaid;window.mySpaceFinanceEdit=edit;window.mySpaceFinanceDelete=remove;window.mySpaceFinanceWipe=function(){payments=[];persistPayments();draw();};
+window.mySpaceApplyPayments=function(value){payments=Array.isArray(value)?value:[];draw();};window.mySpaceApplyTransactions=function(value){transactions=Array.isArray(value)?value:[];draw();};window.mySpaceAddTransaction=function(type,amount,date,category){const tx={id:'tx_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),type,amount:Number(amount),date,category:category||'Без категории',created:Date.now()};transactions.push(tx);persistTransactions();draw();return tx;};
 // Include payments in the existing JSON backup without changing other app data.
 const previousBackup=window.backup;
-window.backup=function(){const data={app:'MY SPACE',version:3,exportedAt:new Date().toISOString(),entries:typeof entries!=='undefined'?entries:[],board:typeof board!=='undefined'?board:[],tasks:typeof tasks!=='undefined'?tasks:[],payments};const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-space-backup-'+isoDate(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);tell('Резервная копия подготовлена.');};
+window.backup=function(){const data={app:'OLI SPACE',version:3,exportedAt:new Date().toISOString(),entries:typeof entries!=='undefined'?entries:[],board:typeof board!=='undefined'?board:[],tasks:typeof tasks!=='undefined'?tasks:[],payments,transactions,cycles,ovulations:manualOvulations,boardCategories:customBoardCategories};const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='oli-space-backup-'+isoDate(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);tell('Резервная копия подготовлена.');};
 // Preserve existing restore behaviour and additionally restore payment records.
-const restoreInput=byId('restoreFile');if(restoreInput){restoreInput.addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(Array.isArray(data.payments)){const wipedAt=Number(localStorage.getItem('myspace_finance_wiped_at')||0);if(wipedAt&&(!data.exportedAt||new Date(data.exportedAt).getTime()<=wipedAt)){tell('Эта резервная копия создана до уничтожения финансовых данных и не может быть восстановлена через приложение.');return;}if(!confirm('Добавить платежи из резервной копии?'))return;const known=new Set(payments.map(p=>String(p.id)));data.payments.forEach(p=>{if(p&&p.id!==undefined&&!known.has(String(p.id)))payments.push(p);});persistPayments();draw();tell('Платежи восстановлены.');}}catch(err){} };reader.readAsText(file);});}
+const restoreInput=byId('restoreFile');if(restoreInput){restoreInput.addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(Array.isArray(data.transactions)){const knownTx=new Set(transactions.map(x=>String(x.id)));data.transactions.forEach(x=>{if(x&&x.id!==undefined&&!knownTx.has(String(x.id)))transactions.push(x)});persistTransactions();draw();tell('Финансовые операции восстановлены.');}if(Array.isArray(data.payments)){const wipedAt=Number(localStorage.getItem('myspace_finance_wiped_at')||0);if(wipedAt&&(!data.exportedAt||new Date(data.exportedAt).getTime()<=wipedAt)){tell('Эта резервная копия создана до уничтожения финансовых данных и не может быть восстановлена через приложение.');return;}if(!confirm('Добавить платежи из резервной копии?'))return;const known=new Set(payments.map(p=>String(p.id)));data.payments.forEach(p=>{if(p&&p.id!==undefined&&!known.has(String(p.id)))payments.push(p);});persistPayments();draw();tell('Платежи восстановлены.');}}catch(err){} };reader.readAsText(file);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
 })();
 </script>
-<!-- END MY SPACE FINANCE MODULE -->
+<!-- END OLI SPACE FINANCE MODULE -->
 
 
 <!-- ARIS ASSISTANT: LOCAL COMMANDS -->
 <style>
-#arisLauncher{position:fixed;right:16px;bottom:88px;z-index:40;border:1px solid #111;background:#111;color:#89ced3;border-radius:28px;padding:12px 17px;box-shadow:0 5px 20px #17202a24;font-weight:600;display:flex;align-items:center;gap:8px}#arisLauncher .aris-launcher-mark{width:25px;height:25px;display:block;flex:none}#arisLauncher .aris-launcher-label{font-size:15px;line-height:1}
+#arisLauncher{position:fixed;right:16px;bottom:88px;z-index:40;border:1px solid #111;background:#111;color:#a7b36a;border-radius:28px;padding:12px 17px;box-shadow:0 5px 20px #17202a24;font-weight:600;display:flex;align-items:center;gap:8px}#arisLauncher .aris-launcher-mark{width:25px;height:25px;display:block;flex:none}#arisLauncher .aris-launcher-label{font-size:15px;line-height:1}
 #arisPanel{display:none;position:fixed;z-index:50;right:12px;bottom:145px;width:min(390px,calc(100vw - 24px));height:min(570px,calc(100dvh - 175px));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #0003;overflow:hidden;flex-direction:column;color:var(--text)}
-#arisPanel.open{display:flex}.aris-head{padding:14px 16px;background:var(--blue2);display:flex;justify-content:space-between;align-items:center}.aris-head strong{font-size:15px}.aris-head button{border:0;background:transparent;font-size:20px}.aris-log{padding:12px;overflow:auto;flex:1}.aris-msg{max-width:88%;padding:10px 12px;border-radius:14px;margin:7px 0;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.aris-msg.bot{background:var(--blue2);margin-right:auto}.aris-msg.user{background:var(--blue);margin-left:auto}.aris-controls{padding:10px;border-top:1px solid var(--line);display:flex;gap:7px;align-items:center}.aris-controls input{min-width:0;flex:1;padding:11px}.aris-controls button{border:1px solid var(--line);background:var(--blue2);border-radius:12px;padding:10px 12px}.aris-hint{display:none!important}
+#arisPanel.open{display:flex}.aris-head{padding:14px 16px;background:var(--blue2);display:flex;justify-content:space-between;align-items:center}.aris-head strong{font-size:15px}.aris-head button{border:0;background:transparent;font-size:20px}.aris-log{padding:12px;overflow:auto;flex:1}.aris-msg{max-width:88%;padding:10px 12px;border-radius:14px;margin:7px 0;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.aris-msg.bot{background:var(--blue2);margin-right:auto}.aris-msg.user{background:var(--blue);margin-left:auto}.aris-controls{padding:10px;border-top:1px solid var(--line);display:flex;gap:7px;align-items:center}.aris-controls input{min-width:0;flex:1;padding:11px}.aris-controls button{border:1px solid var(--line);background:var(--blue2);border-radius:12px;padding:10px 12px}.aris-hint{display:block;padding:0 12px 8px;color:var(--muted);font-size:11px;min-height:18px}.aris-controls button.listening{background:#dfe8c4;border-color:var(--olive);box-shadow:0 0 0 3px #6f7d3522}
 body.dark #arisLauncher{color:#f2f5f7}body.dark .aris-controls button{color:var(--text)}
 </style>
 <button id="arisLauncher" type="button" aria-label="Открыть Ариса">
@@ -755,7 +740,7 @@ body.dark #arisLauncher{color:#f2f5f7}body.dark .aris-controls button{color:var(
  <span class="aris-launcher-label">Арис</span>
 </button>
 <div id="arisPanel" role="dialog" aria-label="Помощник Арис">
- <div class="aris-head"><div><strong>АРИС</strong><div class="small">Помощник MY SPACE</div></div><button id="arisClose" type="button" aria-label="Закрыть">×</button></div>
+ <div class="aris-head"><div><strong>АРИС</strong><div class="small">Помощник OLI SPACE</div></div><button id="arisClose" type="button" aria-label="Закрыть">×</button></div>
  <div id="arisLog" class="aris-log"></div>
  <div class="aris-controls"><input id="arisInput" type="text" placeholder="Напиши команду…" autocomplete="off"><button id="arisMic" type="button" title="Голосовой ввод">🎙</button><button id="arisSend" type="button">➤</button></div>
  <div class="aris-hint" id="arisHint" aria-live="polite"></div>
@@ -774,12 +759,12 @@ function dateKey(offset=0){const d=new Date();d.setDate(d.getDate()+offset);retu
 function dateLabel(key){return new Date(key+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}
 function overdueSummary(){const today=dateKey();const list=data().tasks.filter(t=>t.date&&t.date<today&&!t.done&&!t.cancelled).sort((a,b)=>sortTaskForAris(a,b));if(!list.length)return 'Просроченных задач нет. Всё актуально.';return 'Просроченные задачи ('+list.length+'):\n'+list.map((t,i)=>(i+1)+'. '+dateLabel(t.date)+' — '+t.title+(t.time?' в '+t.time:'')+(t.category?' · '+t.category:'')).join('\n')+'\n\nМогу перенести конкретную задачу на новую дату или отметить её выполненной.'}
 function open(){log.replaceChildren();input.value='';hint.textContent='';panel.classList.add('open');input.focus()}$('arisLauncher').addEventListener('click',open);$('arisClose').addEventListener('click',()=>panel.classList.remove('open'));
-function data(){let read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};return {tasks:read('myspace_tasks'),entries:read('myspace_entries'),board:read('myspace_board'),payments:read('myspace_payments')}}
+function data(){let read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};return {tasks:read('myspace_tasks'),entries:read('myspace_entries'),board:read('myspace_board'),payments:read('myspace_payments'),transactions:read('myspace_transactions'),cycles:read('myspace_cycles'),ovulations:read('myspace_ovulations')}}
 function refresh(){if(typeof renderAll==='function')renderAll();if(typeof window.mySpaceFinanceRefresh==='function')window.mySpaceFinanceRefresh()}
 function saveTasks(a){localStorage.setItem('myspace_tasks',JSON.stringify(a));tasks=a;refresh()}
 function rememberTask(t){lastTaskContext={id:t.id,title:t.title,date:t.date,time:t.time||''};try{localStorage.setItem(CTX_KEY,JSON.stringify(lastTaskContext))}catch(e){}}
 function timeConflict(date,time,excludeId=null){if(!date||!time)return null;return data().tasks.find(t=>t.id!==excludeId&&t.date===date&&String(t.time||'')===time&&!t.cancelled&&!t.done)||null}
-function updateTask(t,changes){Object.assign(t,changes);rememberTask(t);saveTasks(data().tasks.map(x=>x.id===t.id?t:x));return t}
+function updateTask(t,changes){Object.assign(t,changes);if(t.done)t.status='Выполнено';if(window.AndroidReminders){if(t.done||t.cancelled)window.AndroidReminders.cancel(String(t.id));else if(t.reminder&&t.time)window.AndroidReminders.schedule(String(t.id),t.title,Date.parse(t.date+'T'+t.time+':00'));}rememberTask(t);saveTasks(data().tasks.map(x=>x.id===t.id?t:x));return t}
 function relativeTime(base,minutes){if(!base)return '';const [h,m]=base.split(':').map(Number);let n=h*60+m+minutes;n=(n+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function shiftDate(base,offset){const d=new Date(base+'T12:00:00');d.setDate(d.getDate()+offset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const MONTHS={'января':0,'февраля':1,'марта':2,'апреля':3,'мая':4,'июня':5,'июля':6,'августа':7,'сентября':8,'октября':9,'ноября':10,'декабря':11};
@@ -791,7 +776,7 @@ function taskDetails(t){return 'Нашёл задачу «'+t.title+'» — '+da
 function sortTaskForAris(a,b){return (a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||'')}
 function taskChoices(a){return a.map((t,i)=>(i+1)+'. '+t.title+' — '+dateLabel(t.date)+(t.time?' в '+t.time:'')+(t.done?' · выполнена':t.cancelled?' · отменена':'')).join('\n')}
 function resolveTarget(target,allowContext=false){const date=extractDate(target),time=extractTime(target);let q=cleanTarget(target);if(allowContext&&(!q||/^(её|ее|её же|ее же|последнюю|последняя|эту|эту задачу|задачу)$/i.test(q))&&lastTaskContext?.id)return data().tasks.filter(t=>t.id===lastTaskContext.id);if(!q&&!date&&!time)return [];return findTasks(q,date,time)}
-function addTask(title,date,time='',opts={}){const d=data(),item={id:Date.now()+Math.floor(Math.random()*1000),title,date,time,category:opts.category||'Личное',priority:opts.priority||'Обычный',note:opts.note||'',reminder:!!opts.reminder,done:false,cancelled:false,created:Date.now(),...(opts.repeatGroup?{repeatGroup:opts.repeatGroup,repeatRule:opts.repeatRule}: {})};d.tasks.push(item);saveTasks(d.tasks);rememberTask(item);return item}
+function addTask(title,date,time='',opts={}){const d=data(),item={id:Date.now()+Math.floor(Math.random()*1000),title,date,time,category:opts.category||'Личное',priority:opts.priority||'Обычный',note:opts.note||'',reminder:!!opts.reminder,done:false,status:'Запланировано',cancelled:false,created:Date.now(),...(opts.repeatGroup?{repeatGroup:opts.repeatGroup,repeatRule:opts.repeatRule}: {})};d.tasks.push(item);saveTasks(d.tasks);rememberTask(item);if(item.reminder&&item.time&&window.AndroidReminders)window.AndroidReminders.schedule(String(item.id),item.title,Date.parse(item.date+'T'+item.time+':00'));return item}
 function addIdea(title){const d=data();d.board.push({id:Date.now(),category:'Идеи',title,photo:''});localStorage.setItem('myspace_board',JSON.stringify(d.board));board=d.board;refresh()}
 function addDiary(body){const d=data();d.entries.push({id:Date.now(),date:dateKey(),category:'Мои мысли',mood:'',text:body,photos:[]});localStorage.setItem('myspace_entries',JSON.stringify(d.entries));entries=d.entries;refresh()}
 function goTo(id){if(typeof go==='function')go(id);else if(id==='finance'&&typeof showFinance==='function')showFinance()}
@@ -799,7 +784,7 @@ function plans(offset){const key=dateKey(offset),list=data().tasks.filter(t=>t.d
 function week(){const d=data(),out=[];for(let i=0;i<7;i++){const k=dateKey(i),a=d.tasks.filter(t=>t.date===k&&!t.cancelled);if(a.length)out.push(dateLabel(k)+': '+a.length+' задач ('+a.filter(t=>t.done).length+' выполнено)');}return out.length?'Ближайшие 7 дней:\n'+out.join('\n'):'На ближайшие 7 дней задач пока нет.'}
 function taskStats(){const a=data().tasks.filter(t=>!t.cancelled),done=a.filter(t=>t.done).length;return 'Задачи: всего '+a.length+'. Выполнено '+done+'. Активных '+(a.length-done)+'.'+(a.length?' Доля выполнения — '+Math.round(done/a.length*100)+'%.':'')}
 function diarySearch(q){const a=data().entries.filter(e=>(e.text||'').toLowerCase().includes(q)||(e.category||'').toLowerCase().includes(q)).slice(-5).reverse();return a.length?'Нашёл в дневнике:\n'+a.map(e=>dateLabel(e.date)+' — '+(e.text||'[запись с фото]').slice(0,180)).join('\n\n'):'В дневнике не нашла совпадений.'}
-function financeSummary(){const d=data(),a=d.payments,month=dateKey().slice(0,7),m=a.filter(p=>(p.date||'').startsWith(month)),sum=x=>x.reduce((s,p)=>s+(Number(p.amount)||0),0),paid=m.filter(p=>p.paid),late=m.filter(p=>!p.paid&&p.date<dateKey());return 'Обязательные платежи за текущий месяц:\nВсего: '+sum(m).toFixed(2)+' Br\nОплачено: '+sum(paid).toFixed(2)+' Br\nОсталось: '+sum(m.filter(p=>!p.paid)).toFixed(2)+' Br\nПросрочено: '+late.length+' платеж(ей).'}
+function financeSummary(){const d=data(),a=d.payments,month=dateKey().slice(0,7),m=a.filter(p=>(p.date||'').startsWith(month)),tx=d.transactions.filter(x=>(x.date||'').startsWith(month)),sum=x=>x.reduce((s,p)=>s+(Number(p.amount)||0),0),paid=m.filter(p=>p.paid),late=m.filter(p=>!p.paid&&p.date<dateKey()),income=sum(tx.filter(x=>x.type==='income')),expense=sum(tx.filter(x=>x.type==='expense'));return 'Финансы за текущий месяц:\nЗаработано: '+income.toFixed(2)+' BYN\nПотрачено: '+expense.toFixed(2)+' BYN\nРазница: '+(income-expense).toFixed(2)+' BYN\nОбязательные платежи: '+sum(m).toFixed(2)+' Br, оплачено '+sum(paid).toFixed(2)+' Br, осталось '+sum(m.filter(p=>!p.paid)).toFixed(2)+' Br.'}
 function askForOne(a,verb){if(a.length>1){say('Нашёл несколько задач. Уточни, какую именно '+verb+':\n'+taskChoices(a.slice(0,10)));return true}return false}
 function parseCategory(s){const x=s.toLowerCase();if(/работ|клиент|рабоч/.test(x))return 'Работа';if(/спорт|бег|пробеж|трениров|зал/.test(x))return 'Спорт';if(/отдых|прогул/.test(x))return 'Отдых';if(/здоров|врач|медицин/.test(x))return 'Здоровье';if(/личн/.test(x))return 'Личное';if(/друг/.test(x))return 'Другое';return null}
 function recurrenceDates(start,rule,days){const out=[];const base=new Date(start+'T12:00:00');const weekdayMap={'воскресень':0,'понедельник':1,'вторник':2,'сред':3,'четверг':4,'пятниц':5,'суббот':6};let selected=Object.keys(weekdayMap).filter(k=>rule.includes(k)).map(k=>weekdayMap[k]);for(let i=0;i<days;i++){const d=new Date(base);d.setDate(base.getDate()+i);const dow=d.getDay();let yes=rule.includes('каждый день')||rule.includes('ежеднев')||rule.includes('каждое утро')||(rule.includes('каждую неделю')||rule.includes('еженедел')?dow===base.getDay():false);if(selected.length)yes=selected.includes(dow);if(yes)out.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}return out}
@@ -833,7 +818,7 @@ function process(raw){const text=String(raw||'').trim();if(!text)return;add(text
  if((m=low.match(/^(?:переименуй|измени\s+название(?:\s+задачи)?|назови)\s+(.+?)\s+(?:на|в)\s+(.+)$/i))){const a=resolveTarget(m[1]);if(a.length!==1){say(a.length?'Уточни, какую задачу переименовать.':'Не нашёл такую задачу.');return}const t=a[0];t.title=m[2].trim();rememberTask(t);saveTasks(data().tasks.map(x=>x.id===t.id?t:x));say('Переименовал задачу в «'+t.title+'».');return}
  if((m=low.match(/^(?:измени\s+)?(?:категорию|сферу)\s+(?:задачи\s*)?(.+?)\s+(?:на|в)\s+(работа|спорт|личное|отдых|здоровье|другое)$/i))){const a=resolveTarget(m[1]);if(a.length!==1){say(a.length?'Уточни задачу.':'Не нашёл такую задачу.');return}a[0].category=m[2][0].toUpperCase()+m[2].slice(1);rememberTask(a[0]);saveTasks(data().tasks);say('Изменил категорию на «'+a[0].category+'».');return}
  if((m=low.match(/^(?:сделай|поставь)\s+(?:задачу\s*)?(.+?)\s+(?:срочной|срочную задачей|важной|обычной|приоритет\s+(?:срочный|важный|обычный))$/i))){const a=resolveTarget(m[1]);if(a.length!==1){say(a.length?'Уточни задачу.':'Не нашёл такую задачу.');return}a[0].priority=/срочн/.test(low)?'Срочный':/важн/.test(low)?'Важный':'Обычный';rememberTask(a[0]);saveTasks(data().tasks);say('Приоритет задачи изменён: '+a[0].priority+'.');return}
- if((m=low.match(/^(?:включи|поставь|добавь)\s+напоминание\s+(?:для\s+)?(.+)$/i))||(m=low.match(/^напоминай\s+(?:мне\s+)?(?:о\s+)?(.+)$/i))){const a=resolveTarget(m[1]);if(a.length!==1){say(a.length?'Уточни, для какой задачи включить напоминание.':'Не нашёл такую задачу.');return}a[0].reminder=true;rememberTask(a[0]);saveTasks(data().tasks);say('Включил напоминание для «'+a[0].title+'». Уведомления сработают, если MY SPACE открыт и браузер разрешает уведомления.');return}
+ if((m=low.match(/^(?:включи|поставь|добавь)\s+напоминание\s+(?:для\s+)?(.+)$/i))||(m=low.match(/^напоминай\s+(?:мне\s+)?(?:о\s+)?(.+)$/i))){const a=resolveTarget(m[1]);if(a.length!==1){say(a.length?'Уточни, для какой задачи включить напоминание.':'Не нашёл такую задачу.');return}a[0].reminder=true;rememberTask(a[0]);saveTasks(data().tasks);say('Включил напоминание для «'+a[0].title+'». На Android оно сработает и при закрытом приложении, если уведомления разрешены.');return}
  if((m=low.match(/^(?:выключи|убери)\s+напоминание\s+(?:для\s+)?(.+)$/i))){const a=resolveTarget(m[1]);if(a.length!==1){say(a.length?'Уточни задачу.':'Не нашёл такую задачу.');return}a[0].reminder=false;rememberTask(a[0]);saveTasks(data().tasks);say('Отключил напоминание.');return}
  // Reschedule: date and/or time. Supports «перенеси её на пятницу», «измени время растяжки на 19:00».
  if((m=low.match(/^(?:перенеси|перенести|передвинь|сдвинь|поменяй|измени\s+дату|измени\s+время|поставь\s+на)\s*(?:задачу\s*)?(.+?)\s+(?:на|в|к)\s+(.+)$/i))){let target=m[1].trim(),dest=m[2].trim(),a=resolveTarget(target,true);if(a.length!==1){say(a.length?'Нашёл несколько задач. Уточни, какую перенести:\n'+taskChoices(a.slice(0,10)):'Не нашёл задачу для переноса. Уточни её название.');return}const t=a[0],newDate=extractDate(dest),newTime=extractTime(dest);if(newDate)t.date=newDate;if(newTime)t.time=newTime;if(!newDate&&!newTime){say('Не распознал новую дату или время. Например: «Перенеси растяжку на 12 декабря в 19:00».');return}rememberTask(t);saveTasks(data().tasks);say('Перенёс «'+t.title+'» на '+dateLabel(t.date)+(t.time?' в '+t.time:'')+'.');return}
@@ -846,21 +831,24 @@ function process(raw){const text=String(raw||'').trim();if(!text)return;add(text
  if(/планы?.*(завтра)|что.*завтра/.test(low)){say(plans(1));return}if(/планы?.*(сегодня)|что.*сегодня/.test(low)){say(plans(0));return}if(/недел|ближайшие семь/.test(low)&&/план|задач|дел/.test(low)){say(week());return}if(/сколько.*задач|статистик.*задач|как.*с задачами|выполнени.*задач/.test(low)){say(taskStats());return}
  if(/покажи.*задач|список.*задач|мои дела/.test(low)){const a=data().tasks.filter(t=>!t.done&&!t.cancelled).sort((x,y)=>x.date.localeCompare(y.date)).slice(0,12);say(a.length?'Ближайшие активные задачи:\n'+a.map((t,i)=>(i+1)+'. '+dateLabel(t.date)+' — '+t.title+(t.time?' в '+t.time:'')).join('\n'):'Активных задач нет.');goTo('tasks');return}
  if((m=text.match(/(?:найди|поищи|что я писала|что записано).*дневник.*(?:про|о|об)?\s*(.+)$/i))||(m=text.match(/^дневник\s+поиск\s*[:—-]?\s*(.+)$/i))){say(diarySearch(m[1].trim().toLowerCase()));goTo('diary');return}
+ if(/сколько.*(?:заработ|получ)|(?:доход|расход|потрат).*месяц/i.test(low)){const month=dateKey().slice(0,7),tx=data().transactions.filter(x=>(x.date||'').startsWith(month)),inc=tx.filter(x=>x.type==='income').reduce((a,x)=>a+Number(x.amount||0),0),exp=tx.filter(x=>x.type==='expense').reduce((a,x)=>a+Number(x.amount||0),0);say('За текущий месяц: заработано '+inc.toFixed(2)+' BYN, потрачено '+exp.toFixed(2)+' BYN. Разница: '+(inc-exp).toFixed(2)+' BYN.');goTo('finance');return}
+ if(/(?:заработал|заработала|получил|получила|доход|потратил|потратила|расход)/i.test(low)){const amountMatch=low.match(/(\d+(?:[,.]\d{1,2})?)\s*(?:руб(?:лей|ля)?|byn|бел(?:орусских)?\s*руб(?:лей|ля)?|br)?/i);if(!amountMatch){say('Не расслышал сумму. Повтори, например: «Арис, я заработала 100 рублей».');return}const amount=Number(amountMatch[1].replace(',','.'));const type=/(потратил|потратила|расход)/i.test(low)?'expense':'income';const date=extractDate(low)||dateKey();let category=low.replace(amountMatch[0],' ').replace(/арис|я|сегодня|вчера|завтра|заработал[а]?|получил[а]?|потратил[а]?|доход|расход|запиши|записать|добавь|внеси|руб(?:лей|ля)?|бел(?:орусских)?|byn|br/gi,' ').replace(/[,:.!?]/g,' ').replace(/\s+/g,' ').replace(/^(?:на|за|по)\s+/i,'').trim();category=category|| (type==='income'?'Доход':'Расход');if(typeof window.mySpaceAddTransaction==='function'){window.mySpaceAddTransaction(type,amount,date,category);say((type==='income'?'Записал доход ':'Записал расход ')+amount+' BYN · '+category+' · '+dateLabel(date)+'.');goTo('finance');return}}
  if(/финанс|платеж|платёж|сколько.*оплат/.test(low)){say(financeSummary());if(typeof showFinance==='function')showFinance();return}
+ if((m=low.match(/^(?:появилась\s+идея\s*[:—-]?|идея\s*[:—-])\s*(.+)$/i))){const title=m[1].trim();if(!title){say('Расскажи, какую идею сохранить.');return}addIdea(title);say('Сохранил идею: «'+title+'».');goTo('inspiration');return}
  if(/идеи|вдохновен/.test(low)){const a=data().board.slice(-8).reverse();say(a.length?'Последние идеи:\n'+a.map((x,i)=>(i+1)+'. '+(x.title||'Идея')).join('\n'):'В разделе вдохновения пока пусто.');goTo('inspiration');return}
  if(/дневник|запис/.test(low)){const a=data().entries.slice(-5).reverse();say(a.length?'Последние записи дневника:\n'+a.map(e=>dateLabel(e.date)+' — '+(e.text||'[запись с фото]').slice(0,150)).join('\n\n'):'Дневник пока пуст.');goTo('diary');return}
- if(/трениров|пробеж|бег/.test(low)){const a=data().tasks.filter(t=>(t.category||'').toLowerCase()==='спорт'&&!t.cancelled).sort((x,y)=>y.date.localeCompare(x.date)).slice(0,8);say(a.length?'В MY SPACE есть такие спортивные задачи:\n'+a.map(t=>dateLabel(t.date)+' — '+t.title+(t.done?' ✓':'')).join('\n'):'Пока не вижу тренировок. Huawei Health ещё не подключён, поэтому данные часов сюда не поступают.');return}
+ if(/трениров|пробеж|бег/.test(low)){const a=data().tasks.filter(t=>(t.category||'').toLowerCase()==='спорт'&&!t.cancelled).sort((x,y)=>y.date.localeCompare(x.date)).slice(0,8);say(a.length?'В OLI SPACE есть такие спортивные задачи:\n'+a.map(t=>dateLabel(t.date)+' — '+t.title+(t.done?' ✓':'')).join('\n'):'Пока не вижу тренировок. Huawei Health ещё не подключён, поэтому данные часов сюда не поступают.');return}
  if(/помощ|что ты умеешь|команд/.test(low)){say('Я могу управлять задачами обычными фразами: создавать разовые и повторяющиеся, находить конкретные задачи, удалять и отменять, переносить по датам и времени, менять название, категорию и приоритет, включать напоминания, отмечать выполненными и возвращать в активные. Понимаю короткие продолжения вроде «перенеси её на пятницу» и «на час позже», помню последнюю обсуждавшуюся задачу и проверяю совпадения по времени. Также могу показывать планы, находить просроченные задачи и статистику, сохранять идеи и записи дневника, искать записи и показывать платежи.');return}
  say('Я не понял команду. Могу создавать и редактировать задачи, переносить их, удалять, отменять, отмечать выполненными, настраивать категории, приоритеты, напоминания и повторения. Скажи действие обычными словами — например: «Перенеси растяжку на пятницу в 19:00».')}
 function send(){process(input.value)}$('arisSend').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('arisMic').disabled=true;hint.textContent='Голосовой ввод не поддерживается этим браузером. Можно общаться текстом.'}else{$('arisMic').addEventListener('click',()=>{try{const rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=1;hint.textContent='Слушаю…';rec.onresult=e=>{input.value=e.results[0][0].transcript;process(input.value);hint.textContent='Готово.'};rec.onerror=e=>{hint.textContent=e.error==='not-allowed'?'Разреши доступ к микрофону в настройках браузера.':(e.error==='network'?'Браузер не смог подключиться к сервису распознавания речи. Используй микрофон клавиатуры для диктовки в поле ввода.':'Распознавание речи недоступно в этом браузере. Используй микрофон клавиатуры для диктовки в поле ввода.')};rec.onend=()=>{if(hint.textContent==='Слушаю…')hint.textContent='Голосовой ввод завершён.'};rec.start()}catch(e){hint.textContent='Не удалось запустить микрофон.'}})}
+window.onNativeSpeechState=function(t){hint.textContent=t;$('arisMic').classList.add('listening')};window.onNativeSpeechPartial=function(t){hint.textContent='Распознано: '+t};window.onNativeSpeechResult=function(t){input.value=t;hint.textContent='Речь распознана';process(t);$('arisMic').classList.remove('listening')};window.onNativeSpeechError=function(t){hint.textContent=t;$('arisMic').classList.remove('listening')};const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(window.AndroidSpeech&&typeof window.AndroidSpeech.startListening==='function'){$('arisMic').addEventListener('click',()=>{hint.textContent='Подключаю микрофон…';window.AndroidSpeech.startListening()})}else if(!SR){$('arisMic').disabled=true;hint.textContent='Голосовой ввод не поддерживается этим браузером. Можно общаться текстом.'}else{$('arisMic').addEventListener('click',()=>{try{const rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=1;hint.textContent='Слушаю…';rec.onresult=e=>{input.value=e.results[0][0].transcript;process(input.value);hint.textContent='Готово.'};rec.onerror=e=>{hint.textContent=e.error==='not-allowed'?'Разреши доступ к микрофону в настройках браузера.':(e.error==='network'?'Браузер не смог подключиться к сервису распознавания речи. Используй микрофон клавиатуры для диктовки в поле ввода.':'Распознавание речи недоступно в этом браузере. Используй микрофон клавиатуры для диктовки в поле ввода.')};rec.onend=()=>{if(hint.textContent==='Слушаю…')hint.textContent='Голосовой ввод завершён.'};rec.start()}catch(e){hint.textContent='Не удалось запустить микрофон.'}})}
 
 })();
 </script>
 <!-- END ARIS ASSISTANT -->
 
 
-<!-- MY SPACE CLOUD AUTH + REALTIME SYNC -->
+<!-- OLI SPACE CLOUD AUTH + REALTIME SYNC -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 #msCloudGate{position:fixed;inset:0;z-index:999999;background:rgba(247,246,242,.98);display:flex;align-items:center;justify-content:center;padding:22px;font-family:inherit;color:#111}
@@ -875,7 +863,7 @@ body.dark #msCloudGate{background:rgba(20,20,20,.98);color:#fff}body.dark #msClo
 </style>
 <div id="msCloudGate" aria-modal="true" role="dialog">
  <div class="ms-auth-card">
-  <h2>MY SPACE</h2>
+  <h2>OLI SPACE</h2>
   <p>Войди в своё пространство. Данные будут храниться в личном облаке и синхронизироваться между устройствами.</p>
   <label for="msCloudEmail">Электронная почта</label><input id="msCloudEmail" type="email" autocomplete="username" placeholder="name@example.com">
   <label for="msCloudPassword">Пароль</label><input id="msCloudPassword" type="password" autocomplete="current-password" placeholder="Не менее 8 символов">
@@ -898,10 +886,12 @@ body.dark #msCloudGate{background:rgba(20,20,20,.98);color:#fff}body.dark #msClo
  const isAppKey=k=>typeof k==='string'&&k.startsWith('myspace_');
  function collect(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(isAppKey(k)){try{data[k]=JSON.parse(localStorage.getItem(k))}catch(e){data[k]=localStorage.getItem(k)}}}return data;}
  function setStatus(t){badge.textContent=t;badge.style.display='block';}
+ async function pollCloud(){if(!ready||!userId||timer)return;try{const {data:row,error}=await client.from(TABLE).select('data').eq('user_id',userId).maybeSingle();if(error)throw error;if(row?.data&&typeof row.data==='object'){const sig=JSON.stringify(row.data);if(sig!==lastPayload){applyData(row.data);lastPayload=JSON.stringify(collect());setStatus('Обновлено с другого устройства');}}}catch(e){setStatus('Нет связи с облаком. Повторяем подключение…');}}
  function snapshotString(d){return JSON.stringify(d,Object.keys(d||{}).sort());}
  function schedule(){if(!ready||applyingRemote)return;clearTimeout(timer);setStatus('Синхронизация…');timer=setTimeout(saveCloud,650);}
- async function saveCloud(){if(!ready||!userId)return;const data=collect(),sig=JSON.stringify(data);if(sig===lastPayload){setStatus('Синхронизировано');return;}const {error}=await client.from(TABLE).upsert({user_id:userId,data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){setStatus('⚠ Нет синхронизации');console.error('MY SPACE cloud save:',error);return;}lastPayload=sig;setStatus('Синхронизировано');}
+ async function saveCloud(){timer=null;if(!ready||!userId)return;const data=collect(),sig=JSON.stringify(data);if(sig===lastPayload){setStatus('Синхронизировано');return;}const {error}=await client.from(TABLE).upsert({user_id:userId,data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){setStatus('⚠ Нет синхронизации');console.error('OLI SPACE cloud save:',error);return;}lastPayload=sig;setStatus('Синхронизировано');}
  function applyData(data){applyingRemote=true;try{
+  if(window.AndroidReminders)window.AndroidReminders.cancelAll();
   const keep=new Set(Object.keys(data||{}));
   for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(isAppKey(k)&&!keep.has(k))nativeRemove.call(localStorage,k);}
   for(const [k,v] of Object.entries(data||{})){if(isAppKey(k))nativeSet.call(localStorage,k,typeof v==='string'?v:JSON.stringify(v));}
@@ -909,17 +899,21 @@ body.dark #msCloudGate{background:rgba(20,20,20,.98);color:#fff}body.dark #msClo
   if(typeof board!=='undefined')board=read('myspace_board',[]);
   if(typeof tasks!=='undefined')tasks=read('myspace_tasks',[]);
   if(typeof window.mySpaceApplyPayments==='function')window.mySpaceApplyPayments(read('myspace_payments',[]));
-  if(typeof renderAll==='function')renderAll();
+  if(typeof window.mySpaceApplyTransactions==='function')window.mySpaceApplyTransactions(read('myspace_transactions',[]));
+  if(typeof window.mySpaceApplyExtendedData==='function')window.mySpaceApplyExtendedData();
+  else if(typeof renderAll==='function')renderAll();
+  if(window.mySpaceSyncNativeReminders)window.mySpaceSyncNativeReminders();
   if(typeof applyTheme==='function')applyTheme(localStorage.getItem('myspace_theme')||'light');
  }finally{applyingRemote=false;}}
  async function startSession(session){if(ready&&userId===session.user.id)return;if(startingUser===session.user.id)return;startingUser=session.user.id;userId=session.user.id;msg.textContent='Загружаю твои данные…';const {data:row,error}=await client.from(TABLE).select('data').eq('user_id',userId).maybeSingle();if(error){msg.textContent='Не удалось загрузить данные: '+error.message;startingUser=null;return;}
   if(row&&row.data&&typeof row.data==='object'){applyData(row.data);lastPayload=JSON.stringify(collect());}
-  else{const initial=collect();const {error:insertError}=await client.from(TABLE).upsert({user_id:userId,data:initial,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(insertError){msg.textContent='Не удалось создать облачную запись: '+insertError.message;startingUser=null;return;}lastPayload=JSON.stringify(initial);}
-  ready=true;startingUser=null;gate.style.display='none';setStatus('Синхронизировано');
+  else{applyData({});const initial={};const {error:insertError}=await client.from(TABLE).upsert({user_id:userId,data:initial,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(insertError){msg.textContent='Не удалось создать облачную запись: '+insertError.message;startingUser=null;return;}lastPayload=JSON.stringify(initial);}
+  ready=true;startingUser=null;gate.style.display='none';setStatus('Синхронизировано');if(window.mySpaceSyncNativeReminders)window.mySpaceSyncNativeReminders();
   if(channel)await client.removeChannel(channel);
-  channel=client.channel('myspace-live-'+userId).on('postgres_changes',{event:'UPDATE',schema:'public',table:TABLE,filter:'user_id=eq.'+userId},payload=>{const incoming=payload.new?.data;if(!incoming||typeof incoming!=='object')return;const sig=JSON.stringify(incoming);if(sig===lastPayload)return;applyData(incoming);lastPayload=JSON.stringify(collect());setStatus('Обновлено с другого устройства');}).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setStatus('⚠ Обновления временно недоступны');});
+  if(!window.__oliSpacePoller)window.__oliSpacePoller=setInterval(pollCloud,20000);
+  channel=client.channel('myspace-live-'+userId).on('postgres_changes',{event:'UPDATE',schema:'public',table:TABLE,filter:'user_id=eq.'+userId},payload=>{const incoming=payload.new?.data;if(!incoming||typeof incoming!=='object')return;const sig=JSON.stringify(incoming);if(sig===lastPayload)return;applyData(incoming);lastPayload=JSON.stringify(collect());setStatus('Обновлено с другого устройства');}).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setStatus('Realtime временно недоступен. Проверяем облако автоматически…');});
  }
- function showGate(text){ready=false;gate.style.display='flex';msg.textContent=text||'Войди или создай аккаунт MY SPACE.';}
+ function showGate(text){ready=false;gate.style.display='flex';msg.textContent=text||'Войди или создай аккаунт OLI SPACE.';}
  async function auth(action){if(!client){msg.textContent='Не удалось загрузить модуль облака. Обнови страницу.';return;}const e=email.value.trim(),p=password.value;if(!e||!p){msg.textContent='Введи электронную почту и пароль.';return;}if(p.length<8){msg.textContent='Пароль должен содержать не менее 8 символов.';return;}loginBtn.disabled=signupBtn.disabled=true;msg.textContent=action==='signup'?'Создаю аккаунт…':'Выполняю вход…';try{let result=action==='signup'?await client.auth.signUp({email:e,password:p}):await client.auth.signInWithPassword({email:e,password:p});if(result.error)throw result.error;if(action==='signup'&&!result.data.session){msg.textContent='Аккаунт создан. Проверь почту и подтверди адрес, затем войди.';return;}if(result.data.session)await startSession(result.data.session);else msg.textContent='Аккаунт создан. Теперь войди.';}catch(err){msg.textContent=err.message||'Ошибка авторизации.';}finally{loginBtn.disabled=signupBtn.disabled=false;}}
  loginBtn.addEventListener('click',()=>auth('login'));signupBtn.addEventListener('click',()=>auth('signup'));
  password.addEventListener('keydown',e=>{if(e.key==='Enter')auth('login')});
@@ -930,10 +924,16 @@ body.dark #msCloudGate{background:rgba(20,20,20,.98);color:#fff}body.dark #msClo
  window.addEventListener('storage',e=>{if(e.storageArea===localStorage&&isAppKey(e.key)&&ready){setTimeout(()=>{if(!applyingRemote)saveCloud()},100)}});
  if(!window.supabase?.createClient){showGate('Не удалось загрузить Supabase. Проверь интернет и обнови страницу.');loginBtn.disabled=signupBtn.disabled=true;return;}
  client=window.supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){userId=null;ready=false;showGate('Ты вышла из MY SPACE. Для продолжения войди снова.');}else if(session&&!ready){setTimeout(()=>startSession(session),0);}});
- client.auth.getSession().then(({data,error})=>{if(error){showGate('Ошибка проверки входа: '+error.message);return;}if(data.session)startSession(data.session);else showGate('Войди или создай личный аккаунт MY SPACE.');});
+ window.oliSpaceSignOut=async()=>{if(!confirm('Выйти из аккаунта OLI SPACE?'))return;await client.auth.signOut()};
+ window.oliSpaceDeleteAccount=async()=>{if(!confirm('Удалить аккаунт и все данные OLI SPACE без возможности восстановления? Сначала скачай резервную копию, если она нужна.'))return;try{const {error}=await client.functions.invoke('delete-account',{method:'POST'});if(error)throw error;await client.auth.signOut();alert('Аккаунт и связанные данные удалены.');}catch(e){alert('Не удалось удалить аккаунт: '+(e.message||'ошибка сервера')+'. Проверь, что функция delete-account развёрнута в Supabase.')}};
+ client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){userId=null;ready=false;showGate('Ты вышла из OLI SPACE. Для продолжения войди снова.');}else if(session&&!ready){setTimeout(()=>startSession(session),0);}});
+ client.auth.getSession().then(({data,error})=>{if(error){showGate('Ошибка проверки входа: '+error.message);return;}if(data.session)startSession(data.session);else showGate('Войди или создай личный аккаунт OLI SPACE.');});
 })();
 </script>
-<!-- END MY SPACE CLOUD AUTH + REALTIME SYNC -->
+<!-- END OLI SPACE CLOUD AUTH + REALTIME SYNC -->
 
+
+<script>
+(()=>{const toggle=document.getElementById('biometricLockToggle'),status=document.getElementById('biometricLockStatus');if(!toggle||!status)return;if(!window.AndroidSecurity){toggle.disabled=true;status.textContent='Биометрическая блокировка доступна в Android-приложении OLI SPACE.';return;}toggle.checked=window.AndroidSecurity.isBiometricLockEnabled();toggle.addEventListener('change',()=>{const ok=window.AndroidSecurity.setBiometricLock(toggle.checked);if(!ok){toggle.checked=false;status.textContent='На устройстве не настроена поддерживаемая биометрия или блокировка экрана.';return;}status.textContent=toggle.checked?'При следующем открытии OLI SPACE запросит системную биометрию или PIN-код устройства.':'Блокировка при открытии отключена.';});})();
+</script>
 </body></html>
