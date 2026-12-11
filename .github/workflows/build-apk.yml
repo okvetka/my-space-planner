@@ -10,33 +10,56 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Prepare APK signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -e
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "ОШИБКА: Не задан ANDROID_KEYSTORE_BASE64"
+            exit 1
+          fi
+          KEYSTORE_FILE="$RUNNER_TEMP/oli-space-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
+          echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
+
       - name: Extract Android project
         run: unzip -o OLI_SPACE_ANDROID_PROJECT_READY.zip
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
+
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses >/dev/null
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Build OLI SPACE debug APK
+
+      - name: Build OLI SPACE APK
         working-directory: MY_SPACE_Android_Project
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: gradle --no-daemon clean assembleDebug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: OLI-SPACE-APK-v1.4
-          path: MY_SPACE_Android_Project/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 30
+          name: OLI-SPACE-APK-v1.5
+          path: MY_SPACE_Android_Project/app/build
