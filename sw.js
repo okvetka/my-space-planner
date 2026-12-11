@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-space-shell-v13';
+const CACHE_NAME = 'my-space-shell-v14';
 const APP_SHELL = [
   './',
   './index.html',
