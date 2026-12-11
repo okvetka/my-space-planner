@@ -1,10 +1,10 @@
-name: Build and Deploy OLI SPACE 1.5.4
+name: Build and Deploy OLI SPACE 1.5.5
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'OLI_SPACE_1_5_4_GITHUB_UPLOAD.zip'
+      - 'OLI_SPACE_1_5_5_GITHUB_UPLOAD.zip'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
       - name: Extract release package
         run: |
           mkdir -p package
-          unzip -o OLI_SPACE_1_5_4_GITHUB_UPLOAD.zip -d package
+          unzip -o OLI_SPACE_1_5_5_GITHUB_UPLOAD.zip -d package
 
       - name: Publish web app files
         run: |
@@ -33,7 +33,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html manifest.json sw.js version.json icon-180.png icon-192.png icon-512.png icon-512-maskable.png
-          git diff --cached --quiet || git commit -m "Deploy OLI SPACE 1.5.4 web app"
+          git diff --cached --quiet || git commit -m "Deploy OLI SPACE 1.5.5 web app"
           git push
 
       - name: Set up Java
@@ -79,7 +79,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: OLI-SPACE-APK-v1.5.4
+          name: OLI-SPACE-APK-v1.5.5
           path: MY_SPACE_Android_Project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
