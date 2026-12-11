@@ -865,6 +865,19 @@ renderAll();
 @media(min-width:600px){.finance-summary{grid-template-columns:repeat(4,1fr)}}
 
 .finance-list-collapse{border-top:1px solid var(--line);padding:10px 0}.finance-list-collapse>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:600}.finance-list-collapse>summary::-webkit-details-marker{display:none}.finance-list-collapse>summary:after{content:'⌄';margin-left:10px;color:var(--olive)}.finance-list-collapse[open]>summary:after{content:'⌃'}.finance-payment-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0 0 33px;align-items:center}.finance-payment-actions .finance-status,.finance-payment-actions .btn{height:30px;min-width:0;margin:0;padding:5px 4px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;font-size:10px;line-height:1.1;border-radius:12px}.finance-payment-actions .btn{width:100%;font-size:10px}.finance-payment-actions .finance-status{border-radius:12px}.finance-payment-list{padding-top:5px}
+/* Finance payment controls: stronger paid green, black Edit, red Delete. */
+.finance-payment-actions .finance-status.paid{
+  background:#9fca83!important;
+  color:#11150f!important;
+  border:1px solid #8dbb70!important;
+  font-weight:600!important;
+}
+.finance-payment-actions .btn:not(.danger){
+  color:#111!important;
+}
+.finance-payment-actions .btn.danger{
+  color:#c62828!important;
+}
 </style>
 <script>
 (function(){
