@@ -147,9 +147,153 @@ nav button.active{background:linear-gradient(145deg,#f0f2e4,#e5eacf);border-radi
 @media(max-width:390px){#boardList{gap:7px}#boardList>.card{padding:9px}#boardList>.card .btn{font-size:9px;padding:6px 5px}}
 
 </style>
+\n<style id="oli-space-1-5-6-refinements">
+/* 1.5.6 visual refinements: pale olive canvas, milk surfaces, olive actions */
+:root{
+  --bg:#f0f1e7;
+  --card:#fffefa;
+  --text:#292c24;
+  --muted:#777d70;
+  --line:#e6e8dc;
+  --blue:#78864a;
+  --blue2:#eef0e5;
+  --olive:#748244;
+  --shadow:0 6px 20px rgba(67,76,43,.055);
+}
+body:not(.dark):not(.has-custom-bg){background:#f0f1e7!important;background-image:none!important;color:#292c24}
+body:not(.dark) .card,
+body:not(.dark) .box,
+body:not(.dark) .form,
+body:not(.dark) .calendar,
+body:not(.dark) .modalbox,
+body:not(.dark) .preferences-screen>.preference-card,
+body:not(.dark) #boardList>.idea-card,
+body:not(.dark) #diaryList .card,
+body:not(.dark) #settings>.card,
+body:not(.dark) #settings>.card>.card,
+body:not(.dark) .cycle-info-tile{
+  background:#fffefa!important;
+  border-color:#e6e8dc!important;
+  color:#292c24;
+  box-shadow:0 6px 20px rgba(67,76,43,.055);
+}
+body:not(.dark) .btn,
+body:not(.dark) input,
+body:not(.dark) textarea,
+body:not(.dark) select,
+body:not(.dark) .pill{background:#fffefa;color:#292c24;border-color:#e2e5d8}
+body:not(.dark) .btn.primary,
+body:not(.dark) .pill.on,
+body:not(.dark) .theme-switch{background:#78864a!important;border-color:#78864a!important;color:#fff!important}
+body:not(.dark) nav{background:rgba(255,254,250,.96);border-top-color:#e4e6da}
+body:not(.dark) nav button.active{background:#eef0e5;color:#68783b}
+body:not(.dark) .header-settings{background:#78864a;color:#fff;border-color:#78864a}
+body:not(.dark) .finance-payment{background:transparent;color:#292c24}
+body:not(.dark) .finance-status{color:#596044}
+body:not(.dark) .finance-status.paid{background:#e5eee2;color:#426047}
+body:not(.dark) .finance-status.late{background:#f5e5e1;color:#984747}
+body:not(.dark) .finance-status.soon{background:#f4eedc;color:#80672e}
+/* Payment actions: all three controls occupy one row and have identical height. */
+.finance-payment .finance-payment-actions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:stretch;
+  gap:6px;
+  margin:9px 0 0 33px;
+  width:calc(100% - 33px);
+}
+.finance-payment-actions .finance-status,
+.finance-payment-actions .btn{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:32px!important;
+  min-height:32px;
+  max-height:32px;
+  margin:0!important;
+  padding:0 3px!important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:clip;
+  font-size:9px!important;
+  line-height:1;
+  border-radius:10px;
+}
+.finance-payment-actions .btn{font-weight:500}
+/* Ideas in list mode: one compact preview line, never the full note. */
+#boardList.list-view>.idea-card{padding:9px 12px;min-height:0}
+#boardList.list-view>.idea-card p{
+  display:block!important;
+  max-width:100%;
+  margin:5px 0;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis;
+  line-height:1.35;
+  font-size:13px;
+}
+#boardList.list-view>.idea-card .btnrow{margin-top:5px}
+/* Dark theme: the canvas itself must be graphite too; all text stays readable. */
+body.dark{
+  --bg:#1d211a;
+  --card:#292e24;
+  --text:#eef0e8;
+  --muted:#b2b8a7;
+  --line:#444b3c;
+  --blue:#849451;
+  --blue2:#353d2c;
+  --olive:#b6c58a;
+  --shadow:0 7px 22px rgba(0,0,0,.24);
+  background:#1d211a!important;
+  color:#eef0e8!important;
+}
+body.dark:not(.has-custom-bg){background-image:none!important}
+body.dark.has-custom-bg{background-color:#1d211a!important}
+body.dark main,body.dark header,body.dark .tab,body.dark .tab *{color:inherit}
+body.dark .card,body.dark .box,body.dark .form,body.dark .calendar,
+body.dark .modalbox,body.dark .preferences-screen>.preference-card,
+body.dark #boardList>.idea-card,body.dark #diaryList .card,
+body.dark #settings>.card,body.dark #settings>.card>.card,
+body.dark .cycle-info-tile{
+  background:#292e24!important;
+  border-color:#444b3c!important;
+  color:#eef0e8!important;
+}
+body.dark .btn,body.dark input,body.dark textarea,body.dark select,body.dark .pill{
+  background:#303629!important;color:#eef0e8!important;border-color:#4a523f!important;
+}
+body.dark .btn.primary,body.dark .pill.on,body.dark .theme-switch,
+body.dark .header-settings{background:#849451!important;border-color:#849451!important;color:#fff!important}
+body.dark nav{background:rgba(35,40,30,.97)!important;border-top-color:#444b3c!important}
+body.dark nav button{color:#b2b8a7}
+body.dark nav button.active{background:#353d2c!important;color:#d4dfb1!important}
+body.dark .small,body.dark .muted,body.dark label,body.dark .finance-payment-meta{color:#b2b8a7!important}
+body.dark .finance-payment{background:transparent;color:#eef0e8}
+body.dark .finance-status{background:#353d2c!important;color:#e5ebd7!important}
+body.dark .finance-status.paid{background:#314536!important;color:#c5e0c8!important}
+body.dark .finance-status.late{background:#4b302d!important;color:#f0c4bd!important}
+body.dark .finance-status.soon{background:#4b412b!important;color:#f0dfb2!important}
+body.dark .stat,body.dark .planner-toggle,body.dark .planner-task,
+body.dark .calhead button,body.dark .close{background:#353d2c!important;color:#eef0e8!important}
+body.dark .day{color:#e4e9dc!important}
+body.dark .day.selected{background:#849451!important;color:#fff!important}
+body.dark .day.marked:after{background:#b6c58a}
+body.dark .aris-about-card{background:#292e24!important;border-color:#444b3c!important;color:#eef0e8!important}
+body.dark .aris-about-card .eyebrow,body.dark .aris-about-card .aris-letters b{color:#c4d39a!important}
+body.dark .aris-about-card .aris-about-title span,body.dark .aris-about-card .aris-translation,
+body.dark .aris-about-card .aris-letters span,body.dark .aris-about-card .aris-about-note{color:#c5cbbb!important}
+body.dark .aris-about-divider{background:#444b3c!important}
+body.dark .toast{background:#e9eddf!important;color:#252a20!important}
+@media(max-width:360px){.finance-payment .finance-payment-actions{gap:4px;margin-left:28px;width:calc(100% - 28px)}.finance-payment-actions .finance-status,.finance-payment-actions .btn{font-size:8px!important}}
+</style>
+
 </head>
 <body>
-<header class="app-header"><div class="app-brand"><div id="msCloudBadge" aria-live="polite">Синхронизировано</div><h1>OLI SPACE</h1><div class="subtitle">All your life. One space.<br>Всё твоё. В одном пространстве.</div></div><button class="header-settings" type="button" onclick="go('preferences')" aria-label="Открыть настройки" title="Настройки">⚙</button></header>
+<header class="app-header"><div class="app-brand"><div id="msCloudBadge" aria-live="polite" data-state="info">Вход в облако не выполнен</div><h1>OLI SPACE</h1><div class="subtitle">All your life. One space.<br>Всё твоё. В одном пространстве.</div></div><button class="header-settings" type="button" onclick="go('preferences')" aria-label="Открыть настройки" title="Настройки">⚙</button></header>
 <main id="main">
 <section id="home" class="tab active">
  <div class="home-top row"><div><div class="eyebrow">МОЙ ДЕНЬ</div><h2 id="homeDate">Сегодня</h2></div><div class="home-date-actions"><button class="btn" onclick="shiftHomeDay(-1)" aria-label="Предыдущий день">‹</button><button class="btn" onclick="goHomeToday()">Сегодня</button><button class="btn" onclick="shiftHomeDay(1)" aria-label="Следующий день">›</button></div></div>
@@ -202,7 +346,7 @@ nav button.active{background:linear-gradient(145deg,#f0f2e4,#e5eacf);border-radi
  <div class="card preference-card" id="themeCard"><h3>Внешний вид</h3><div class="theme-row"><span class="small">Тема приложения</span><button class="theme-switch" id="themeButton" type="button">Включить тёмную тему</button></div><p class="small" style="margin:10px 0 0">Тёмная тема использует графитовый фон и оливковые акценты.</p></div>
  <div class="card preference-card" id="customBgCard"><h3>Фон приложения</h3><p class="small">Выбери фото из галереи или верни стандартный фон.</p><input type="file" id="customBgFile" accept="image/*"><div class="btnrow"><button class="btn" type="button" id="clearCustomBg">Вернуть стандартный фон</button></div></div>
  <div class="card preference-card"><h3>Синхронизация</h3><p class="small" id="preferencesSync">Статус синхронизации отображается здесь.</p></div>
- <div class="card preference-card"><h3>О приложении</h3><p class="small">OLI SPACE · версия <strong id="preferencesVersion">1.5.5</strong></p><p class="small">All your life. One space.</p></div>
+ <div class="card preference-card"><h3>О приложении</h3><p class="small">OLI SPACE · версия <strong id="preferencesVersion">1.5.8</strong></p><p class="small">All your life. One space.</p></div>
  <div class="card preference-card"><h3>Помощь</h3><p class="small">Резервная копия, восстановление и справочная информация находятся в разделе «Ещё».</p><button class="btn" type="button" onclick="go('settings')">Открыть раздел «Ещё»</button></div>
 </section>
 
@@ -325,7 +469,7 @@ function backup(){let data={app:'OLI SPACE',version:1,exportedAt:new Date().toIS
 document.getElementById('restoreFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!confirm('Импортировать данные? Текущие записи будут объединены с копией.'))return;entries=[...entries,...(d.entries||[])];board=[...board,...(d.board||[])];tasks=[...tasks,...(d.tasks||[])];if(Array.isArray(d.cycles)){cycles=[...cycles,...d.cycles.filter(x=>!cycles.some(y=>y.start===x.start))];localStorage.setItem('myspace_cycles',JSON.stringify(cycles));}if(Array.isArray(d.ovulations)){manualOvulations=[...manualOvulations,...d.ovulations.filter(x=>!manualOvulations.some(y=>y.date===x.date))];localStorage.setItem('myspace_ovulations',JSON.stringify(manualOvulations));}if(Array.isArray(d.boardCategories)){customBoardCategories=[...new Set([...customBoardCategories,...d.boardCategories])];localStorage.setItem('myspace_board_categories',JSON.stringify(customBoardCategories));}persist();localStorage.setItem(KEYS.entries,JSON.stringify(entries));toast('Данные восстановлены');renderAll()}catch(err){toast('Не удалось прочитать файл копии')}};r.readAsText(f);e.target.value=''});
 async function enableNotifications(){const status=document.getElementById('notifyStatus');if(window.AndroidReminders&&typeof window.AndroidReminders.requestPermission==='function'){status.textContent='Запрашиваю системное разрешение Android…';window.AndroidReminders.requestPermission();return;}if(!('Notification'in window)){status.textContent='Системные уведомления доступны в установленном Android-приложении.';return;}const p=await Notification.requestPermission();status.textContent=p==='granted'?'Разрешение получено.':'Разрешение не предоставлено.'}
 window.onNativeNotificationPermission=function(granted){const status=document.getElementById('notifyStatus');if(!status)return;status.textContent=granted==='true'?'Системные уведомления OLI SPACE разрешены.':'Уведомления не разрешены. Проверь системные настройки приложения.';};
-function refreshPreferences(){const badge=document.getElementById('msCloudBadge'),sync=document.getElementById('preferencesSync');if(badge&&sync)sync.textContent='Текущий статус: '+badge.textContent;const profile=document.getElementById('preferencesProfile');if(profile){const auth=document.getElementById('msCloudGate');profile.textContent=auth&&!auth.classList.contains('hidden')?'Вход в аккаунт не выполнен.':'Аккаунт OLI SPACE';}const v=document.getElementById('appVersion')?.textContent||'1.5.5';const pv=document.getElementById('preferencesVersion');if(pv)pv.textContent=v;}
+function refreshPreferences(){const badge=document.getElementById('msCloudBadge'),sync=document.getElementById('preferencesSync');if(badge&&sync)sync.textContent='Текущий статус: '+badge.textContent;const profile=document.getElementById('preferencesProfile');if(profile){const auth=document.getElementById('msCloudGate');profile.textContent=auth&&!auth.classList.contains('hidden')?'Вход в аккаунт не выполнен.':'Аккаунт OLI SPACE';}const v=document.getElementById('appVersion')?.textContent||'1.5.8';const pv=document.getElementById('preferencesVersion');if(pv)pv.textContent=v;}
 function applyPreferencesBackground(data){document.body.classList.toggle('has-custom-bg',!!data);if(data){const overlay=document.body.classList.contains('dark')?'linear-gradient(#10130ed9,#10130ed9),':'linear-gradient(#f7f6f2d9,#f7f6f2d9),';document.body.style.backgroundImage=overlay+`url("${data}")`;document.body.style.backgroundSize='cover';document.body.style.backgroundPosition='center';document.body.style.backgroundAttachment='fixed';}else{document.body.style.backgroundImage='';document.body.style.backgroundSize='';document.body.style.backgroundPosition='';document.body.style.backgroundAttachment='';}}
 function bindPreferences(){const file=document.getElementById('customBgFile');if(file)file.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1600/im.width,1600/im.height,1);c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.78);localStorage.setItem('myspace_background',JSON.stringify(data));applyPreferencesBackground(data);toast('Фон обновлён');};im.onerror=()=>toast('Не удалось открыть изображение');im.src=reader.result;};reader.onerror=()=>toast('Не удалось прочитать файл');reader.readAsDataURL(f);});const clear=document.getElementById('clearCustomBg');if(clear)clear.addEventListener('click',()=>{localStorage.removeItem('myspace_background');applyPreferencesBackground('');toast('Стандартный фон восстановлен')});let raw=localStorage.getItem('myspace_background');if(raw){try{applyPreferencesBackground(JSON.parse(raw))}catch(e){applyPreferencesBackground(raw)}}refreshPreferences();}
 function init(){let today=iso(new Date());selectedDay=today;monthCursor=new Date();document.getElementById('dDate').value=today;renderAll();bindPreferences();if(window.AndroidReminders){document.getElementById('notifyStatus').textContent=window.AndroidReminders.areNotificationsEnabled()?'Системные уведомления разрешены.':'Системные уведомления не включены.'}else if('Notification'in window){document.getElementById('notifyStatus').textContent=Notification.permission==='granted'?'Уведомления разрешены.':'Уведомления не включены.'}}
@@ -385,6 +529,8 @@ const savedTheme = localStorage.getItem('myspace_theme') || 'light';
 
 function applyTheme(theme) {
   document.body.classList.toggle('dark', theme === 'dark');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#1d211a' : '#f0f1e7');
   localStorage.setItem('myspace_theme', theme);
 
   const button = document.getElementById('themeButton');
@@ -949,7 +1095,7 @@ window.onNativeSpeechState=function(t){hint.textContent=t;$('arisMic').classList
 #msCloudGate button{width:100%;padding:13px;border:0;border-radius:12px;margin-top:12px;font:inherit;font-weight:600;cursor:pointer;background:#c9e2f1;color:#111}
 #msCloudGate button.secondary{background:#f1f0ec}#msCloudGate button:disabled{opacity:.5}
 #msCloudMsg{font-size:13px;min-height:20px;margin-top:12px;color:#555;white-space:pre-wrap}
-#msCloudBadge{display:none;margin:0 auto 7px;width:max-content;max-width:100%;padding:2px 7px;background:transparent;color:#9a9b98;border:0;border-radius:10px;box-shadow:none;font:10px Arial,sans-serif;letter-spacing:.15px;line-height:1.3;text-align:center}body.dark #msCloudBadge{color:#92969b}
+#msCloudBadge{display:inline-flex;align-items:center;gap:5px;margin:0 auto 7px;width:max-content;max-width:100%;padding:2px 7px;background:transparent;color:#9a9b98;border:0;border-radius:10px;box-shadow:none;font:10px Arial,sans-serif;letter-spacing:.15px;line-height:1.3;text-align:center}body.dark #msCloudBadge{color:#92969b}
 body.dark #msCloudGate{background:rgba(20,20,20,.98);color:#fff}body.dark #msCloudGate .ms-auth-card{background:#292929;border-color:#444}body.dark #msCloudGate input{background:#1d1d1d;color:#fff;border-color:#555}body.dark #msCloudGate button.secondary{background:#444;color:#fff}
 </style>
 <div id="msCloudGate" aria-modal="true" role="dialog">
@@ -976,11 +1122,11 @@ body.dark #msCloudGate{background:rgba(20,20,20,.98);color:#fff}body.dark #msClo
  let client=null,userId=null,ready=false,applyingRemote=false,timer=null,channel=null,lastPayload='',startingUser=null;
  const isAppKey=k=>typeof k==='string'&&k.startsWith('myspace_');
  function collect(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(isAppKey(k)){try{data[k]=JSON.parse(localStorage.getItem(k))}catch(e){data[k]=localStorage.getItem(k)}}}return data;}
- function setStatus(t){badge.textContent=t;badge.style.display='block';}
+ function setStatus(t){badge.textContent=t;badge.style.display='inline-flex';badge.dataset.state=/синхронизировано/i.test(t)?'ok':/синхронизац|обновлено|подключ/i.test(t)?'busy':/нет связи|ошиб|не удалось|ожид/i.test(t)?'error':'info';const pref=document.getElementById('preferencesSync');if(pref)pref.textContent='Текущий статус: '+t;}
  async function pollCloud(){if(!ready||!userId||timer)return;try{const {data:row,error}=await client.from(TABLE).select('data').eq('user_id',userId).maybeSingle();if(error)throw error;if(row?.data&&typeof row.data==='object'){const sig=JSON.stringify(row.data);if(sig!==lastPayload){applyData(row.data);lastPayload=JSON.stringify(collect());setStatus('Обновлено с другого устройства');}}}catch(e){setStatus('Нет связи с облаком. Повторяем подключение…');}}
  function snapshotString(d){return JSON.stringify(d,Object.keys(d||{}).sort());}
- function schedule(){if(!ready||applyingRemote)return;clearTimeout(timer);setStatus('Синхронизация…');timer=setTimeout(saveCloud,650);}
- async function saveCloud(){timer=null;if(!ready||!userId)return;const data=collect(),sig=JSON.stringify(data);if(sig===lastPayload){setStatus('Синхронизировано');return;}const {error}=await client.from(TABLE).upsert({user_id:userId,data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){setStatus('⚠ Нет синхронизации');console.error('OLI SPACE cloud save:',error);return;}lastPayload=sig;setStatus('Синхронизировано');}
+ function schedule(){if(!ready||applyingRemote)return;clearTimeout(timer);if(!navigator.onLine){setStatus('Ожидание подключения к интернету');return;}setStatus('Синхронизация…');timer=setTimeout(saveCloud,650);}
+ async function saveCloud(){timer=null;if(!ready||!userId)return;if(!navigator.onLine){setStatus('Ожидание подключения к интернету');return;}const data=collect(),sig=JSON.stringify(data);if(sig===lastPayload){setStatus('Синхронизировано');return;}const {error}=await client.from(TABLE).upsert({user_id:userId,data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){setStatus('⚠ Нет синхронизации');console.error('OLI SPACE cloud save:',error);return;}lastPayload=sig;setStatus('Синхронизировано');}
  function applyData(data){applyingRemote=true;try{
   if(window.AndroidReminders)window.AndroidReminders.cancelAll();
   const keep=new Set(Object.keys(data||{}));
@@ -1004,7 +1150,9 @@ body.dark #msCloudGate{background:rgba(20,20,20,.98);color:#fff}body.dark #msClo
   if(!window.__oliSpacePoller)window.__oliSpacePoller=setInterval(pollCloud,20000);
   channel=client.channel('myspace-live-'+userId).on('postgres_changes',{event:'UPDATE',schema:'public',table:TABLE,filter:'user_id=eq.'+userId},payload=>{const incoming=payload.new?.data;if(!incoming||typeof incoming!=='object')return;const sig=JSON.stringify(incoming);if(sig===lastPayload)return;applyData(incoming);lastPayload=JSON.stringify(collect());setStatus('Обновлено с другого устройства');}).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setStatus('Realtime временно недоступен. Проверяем облако автоматически…');});
  }
- function showGate(text){ready=false;gate.style.display='flex';msg.textContent=text||'Войди или создай аккаунт OLI SPACE.';}
+ window.addEventListener('offline',()=>{if(ready)setStatus('Нет подключения. Изменения ожидают синхронизации');});
+ window.addEventListener('online',()=>{if(ready){setStatus('Подключение восстановлено. Синхронизация…');schedule();pollCloud();}});
+ function showGate(text){ready=false;gate.style.display='flex';msg.textContent=text||'Войди или создай аккаунт OLI SPACE.';setStatus('Вход в облако не выполнен');}
  function withTimeout(promise,ms,label){let timerId;return Promise.race([promise,new Promise((_,reject)=>{timerId=setTimeout(()=>reject(new Error(label||'Истекло время ожидания ответа облака. Проверь интернет и повтори вход.')),ms)})]).finally(()=>clearTimeout(timerId));}
  async function auth(action){if(!client){msg.textContent='Не удалось загрузить модуль облака. Обнови страницу.';return;}const e=email.value.trim(),p=password.value;if(!e||!p){msg.textContent='Введи электронную почту и пароль.';return;}if(p.length<8){msg.textContent='Пароль должен содержать не менее 8 символов.';return;}loginBtn.disabled=signupBtn.disabled=true;msg.textContent=action==='signup'?'Создаю аккаунт…':'Выполняю вход…';try{const result=await withTimeout(action==='signup'?client.auth.signUp({email:e,password:p}):client.auth.signInWithPassword({email:e,password:p}),18000,'Сервер авторизации не ответил за 18 секунд. Проверь соединение и повтори вход.');if(result.error)throw result.error;if(action==='signup'&&!result.data.session){msg.textContent='Аккаунт создан. Проверь почту и подтверди адрес, затем войди.';return;}if(result.data.session){msg.textContent='Вход выполнен. Загружаю данные…';await withTimeout(startSession(result.data.session),22000,'Вход выполнен, но облачные данные не загрузились за 22 секунды. Повтори попытку позже.');}else msg.textContent='Аккаунт создан. Теперь войди.';}catch(err){msg.textContent=err.message||'Ошибка авторизации.';}finally{loginBtn.disabled=signupBtn.disabled=false;}}
  window.oliSpaceStorageUpload=async(file,ownerId,kind='attachment')=>{if(!client||!userId||!ready)throw new Error('Сначала войди в аккаунт OLI SPACE.');const safeName=String(file.name||'file').replace(/[^a-zA-Z0-9._-]/g,'_');const path=userId+'/'+String(ownerId)+'/'+kind+'_'+Date.now()+'_'+safeName;const {data,error}=await client.storage.from('oli-space-attachments').upload(path,file,{upsert:false,contentType:(file.type||'application/octet-stream').split(';')[0]});if(error)throw error;return data.path;};
@@ -1053,7 +1201,7 @@ window.onNativeSecurityStatus=function(message){const status=document.getElement
  function compressImage(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onerror=reject;r.onload=()=>{const im=new Image();im.onerror=reject;im.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1600/im.width,1600/im.height,1);c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)})}
  function applyBg(data){document.body.classList.toggle('has-custom-bg',!!data);const overlay=document.body.classList.contains('dark')?'linear-gradient(#10130ed9,#10130ed9),':'linear-gradient(#f7f6f2d9,#f7f6f2d9),';document.body.style.backgroundImage=data?overlay+`url("${data}")`:'';document.body.style.backgroundSize=data?'cover':'';document.body.style.backgroundPosition=data?'center':'';document.body.style.backgroundAttachment=data?'fixed':'';}
  function drawAnalytics(){const el=$('analyticsContent');if(!el)return;const now=new Date(),key=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'),tx=read('myspace_transactions'),month=tx.filter(x=>x.monthAllocations?Object.prototype.hasOwnProperty.call(x.monthAllocations,key):(x.startDate||x.date||'').slice(0,7)===key),inc=month.filter(x=>x.type==='income').reduce((a,x)=>a+Number((x.monthAllocations?.[key] ?? x.amount ?? 0)),0),exp=month.filter(x=>x.type==='expense').reduce((a,x)=>a+Number((x.monthAllocations?.[key] ?? x.amount ?? 0)),0),tasks=read('myspace_tasks'),active=tasks.filter(x=>!x.done&&!x.cancelled).length,done=tasks.filter(x=>x.done).length;el.innerHTML=`<p><b>${now.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}</b></p><p>Доходы: ${inc.toFixed(2)} BYN · Расходы: ${exp.toFixed(2)} BYN · Баланс: ${(inc-exp).toFixed(2)} BYN</p><p>Задач выполнено: ${done} · Активных: ${active} · Записей дневника: ${read('myspace_entries').length} · Идей: ${read('myspace_board').length}</p>`;}
- function addVersion(){fetch('./version.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(v=>{if($('appVersion'))$('appVersion').textContent=v.version}).catch(()=>{if($('appVersion'))$('appVersion').textContent='1.5'});}
+ function addVersion(){fetch('./version.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(v=>{if($('appVersion'))$('appVersion').textContent=v.version}).catch(()=>{if($('appVersion'))$('appVersion').textContent='1.5.8'});}
 
  const pendingAudio={diary:[],idea:[]},pendingPhotos={diary:[],idea:[]};let recorder=null,recordStream=null,recordKind=null,recordChunks=[];
  function addMediaControls(){
@@ -1130,3 +1278,19 @@ body.dark .tab .card:nth-child(even),body.dark .tab .box:nth-child(even),body.da
 body.dark .ms-progress div{background:#aab77b}
 </style>
 </body></html>
+
+<style id="oli-design-system-157">
+:root{--oli-radius:16px;--oli-gap:10px;--oli-card:#fffefa;--oli-border:#e6e8dc;--oli-accent:#78864a;--oli-text:#292c24;--oli-muted:#74796a}
+.card,.box,.form,.calendar,.modalbox,.preference-card,.cycle-info-tile{border-radius:var(--oli-radius)}
+.btn,button.pill,.theme-switch{min-height:34px;border-radius:11px;font:inherit}
+.card,.box,.form,.calendar,.modalbox{box-shadow:0 5px 18px rgba(67,76,43,.045)}
+.empty{padding:18px 14px;text-align:center;color:var(--oli-muted);font-size:13px;line-height:1.45;background:var(--oli-card);border:1px dashed var(--oli-border);box-shadow:none}
+#msCloudBadge{font-size:10px;padding:4px 9px;border-radius:999px;background:#eeefe6;color:#687346;border:1px solid #e0e4d4}
+#msCloudBadge[data-state="busy"]{background:#f2eedf;color:#80672e;border-color:#e8dfc2}
+#msCloudBadge[data-state="error"]{background:#f5e8e4;color:#944f45;border-color:#ead1ca}
+body.dark{--oli-card:#292e24;--oli-border:#444b3c;--oli-text:#eef0e8;--oli-muted:#b2b8a7}
+body.dark .empty{background:#292e24;color:#b2b8a7;border-color:#444b3c}
+body.dark #msCloudBadge{background:#353d2c;color:#d4dfb1;border-color:#4b573c}
+body.dark #msCloudBadge[data-state="busy"]{background:#4b412b;color:#f0dfb2;border-color:#655633}
+body.dark #msCloudBadge[data-state="error"]{background:#4b302d;color:#f0c4bd;border-color:#68413c}
+</style>
