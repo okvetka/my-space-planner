@@ -291,6 +291,11 @@ body.dark .toast{background:#e9eddf!important;color:#252a20!important}
 @media(max-width:360px){.finance-payment .finance-payment-actions{gap:4px;margin-left:28px;width:calc(100% - 28px)}.finance-payment-actions .finance-status,.finance-payment-actions .btn{font-size:8px!important}}
 </style>
 
+
+/* Global red treatment for every visible delete action across OLI SPACE. */
+.oli-delete-action{color:#c62828!important}
+body.dark .oli-delete-action{color:#ff7373!important}
+
 </head>
 <body>
 <header class="app-header"><div class="app-brand"><div id="msCloudBadge" aria-live="polite" data-state="info">Вход в облако не выполнен</div><h1>OLI SPACE</h1><div class="subtitle">All your life. One space.<br>Всё твоё. В одном пространстве.</div></div><button class="header-settings" type="button" onclick="go('preferences')" aria-label="Открыть настройки" title="Настройки">⚙</button></header>
@@ -1290,6 +1295,21 @@ body:not(.dark) .tab .card:nth-child(even),body:not(.dark) .tab .box:nth-child(e
 body.dark .tab .card:nth-child(even),body.dark .tab .box:nth-child(even),body.dark .tab .form:nth-child(even),body.dark .tab .calendar:nth-child(even){background:#2b3024}
 body.dark .ms-progress div{background:#aab77b}
 </style>
+
+<script>
+/* Keep delete labels red in every section, including dynamically rendered controls. */
+(()=>{
+ const markDeleteActions=()=>{
+  document.querySelectorAll('button,a,[role="button"]').forEach(el=>{
+   const label=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
+   if(/^удалить(?:\b|\s)/i.test(label)) el.classList.add('oli-delete-action');
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',markDeleteActions,{once:true});else markDeleteActions();
+ new MutationObserver(markDeleteActions).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+
 </body></html>
 
 <style id="oli-design-system-157">
