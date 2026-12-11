@@ -23,7 +23,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/oli-update"
           unzip -o OLI_SPACE_UPDATE.zip -d "$RUNNER_TEMP/oli-update"
           # Copy archive contents into repository root, preserving folders.
-          rsync -a --exclude='OLI_SPACE_UPDATE.zip' "$RUNNER_TEMP/oli-update/" ./
+          rsync -a --exclude='OLI_SPACE_UPDATE.zip' --exclude='.github/workflows/' "$RUNNER_TEMP/oli-update/" ./
       - name: Commit extracted site files
         run: |
           git config user.name "github-actions[bot]"
