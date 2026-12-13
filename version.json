@@ -1,6 +1,7 @@
 {
   "app": "OLI SPACE",
-  "version": "1.5.13",
+  "version": "1.5.14",
   "versionCode": 17,
-  "releaseDate": "2026-12-11"
+  "releaseDate": "2026-12-11",
+  "build": "2026-12-13"
 }
