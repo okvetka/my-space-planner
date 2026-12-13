@@ -4,8 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'MY_SPACE_Android_Project/**'
-      - 'WEB_ROOT/**'
+      - 'OLI_SPACE_ANDROID_PROJECT_READY.zip'
       - '.github/workflows/build-apk.yml'
 
 jobs:
@@ -14,24 +13,36 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      - name: Extract Android project archive
+        run: |
+          test -f OLI_SPACE_ANDROID_PROJECT_READY.zip
+          unzip -o OLI_SPACE_ANDROID_PROJECT_READY.zip -d .
+          test -f MY_SPACE_Android_Project/gradlew || test -f MY_SPACE_Android_Project/build.gradle.kts
+
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
+
       - name: Install Android platform and build tools
         run: |
           yes | sdkmanager --licenses >/dev/null
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
       - name: Build OLI SPACE debug APK
         working-directory: MY_SPACE_Android_Project
         run: gradle --no-daemon clean assembleDebug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
