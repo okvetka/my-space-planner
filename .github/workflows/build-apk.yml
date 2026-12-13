@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'OLI_SPACE_ANDROID_PROJECT_READY.zip'
+      - 'MY_SPACE_Android_Project/**'
       - '.github/workflows/build-apk.yml'
 
 jobs:
@@ -16,9 +17,10 @@ jobs:
 
       - name: Extract Android project archive
         run: |
-          test -f OLI_SPACE_ANDROID_PROJECT_READY.zip
-          unzip -o OLI_SPACE_ANDROID_PROJECT_READY.zip -d .
-          test -f MY_SPACE_Android_Project/gradlew || test -f MY_SPACE_Android_Project/build.gradle.kts
+          if [ -f OLI_SPACE_ANDROID_PROJECT_READY.zip ]; then
+            unzip -o OLI_SPACE_ANDROID_PROJECT_READY.zip -d .
+          fi
+          test -f MY_SPACE_Android_Project/app/build.gradle.kts
 
       - name: Set up Java
         uses: actions/setup-java@v5
@@ -39,8 +41,24 @@ jobs:
           yes | sdkmanager --licenses >/dev/null
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Build OLI SPACE debug APK
+      - name: Restore Android signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "ANDROID_KEYSTORE_BASE64 secret is missing" >&2
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/oli-space-signing.jks"
+          test -s "$RUNNER_TEMP/oli-space-signing.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/oli-space-signing.jks" >> "$GITHUB_ENV"
+
+      - name: Build signed OLI SPACE APK
         working-directory: MY_SPACE_Android_Project
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: gradle --no-daemon clean assembleDebug
 
       - name: Upload APK
