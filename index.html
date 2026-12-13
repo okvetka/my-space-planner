@@ -1501,6 +1501,75 @@ body.dark #ideaCommentCanvas{background:#fffefa}
  fit();if(window.ResizeObserver){new ResizeObserver(()=>{if(!drawing)fit()}).observe(canvas)}window.addEventListener('resize',()=>{if(!drawing)fit()});
 })();
 </script>
+
+<style id="oli-space-1-5-20-compact-layouts">
+/* Compact diary entries: date and title hierarchy, thumbnail on the right. */
+#diaryList>.card{position:relative;min-height:0;padding:10px 12px;margin:0 0 8px;display:flow-root}
+#diaryList>.card>img.photo{float:right;width:68px;height:68px;object-fit:cover;border-radius:10px;margin:0 0 7px 10px}
+#diaryList>.card>.small:first-of-type{font-weight:750;font-size:13px;line-height:1.35;margin:0 0 4px}
+#diaryList>.card>.entrycat{font-weight:700;font-size:13px;margin:2px 0 4px}
+#diaryList>.card>p{font-size:13px;line-height:1.4;margin:3px 0 7px;overflow-wrap:anywhere}
+#diaryList>.card>.btnrow{clear:both;display:flex;gap:6px;margin-top:7px}
+#diaryList>.card>.btnrow .btn{min-height:30px;padding:5px 10px;font-size:10px}
+/* Grid ideas stay tiled, but are compact like list cards and retain attachment previews. */
+#boardList:not(.list-view){grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:start}
+#boardList:not(.list-view)>.idea-card{min-height:0;height:auto;padding:8px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+#boardList:not(.list-view)>.idea-card>.photo,
+#boardList:not(.list-view)>.idea-card>.idea-comment-drawing{width:54px;height:54px;object-fit:cover;float:right;align-self:flex-end;margin:0 0 4px 6px;border-radius:8px}
+#boardList:not(.list-view)>.idea-card .idea-title{font-size:12px;line-height:1.3;margin:2px 0;font-weight:750;overflow-wrap:anywhere}
+#boardList:not(.list-view)>.idea-card .idea-list-preview{font-size:11px;line-height:1.3;max-height:2.6em;overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere}
+#boardList:not(.list-view)>.idea-card .idea-comment{font-size:10px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;margin:2px 0}
+#boardList:not(.list-view)>.idea-card .idea-link-row{margin:2px 0}
+#boardList:not(.list-view)>.idea-card .idea-link-row .btn{display:block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;min-height:26px;padding:4px 6px}
+#boardList>.idea-card>.btnrow:last-child{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;flex-wrap:nowrap!important;margin-top:6px}
+#boardList>.idea-card>.btnrow:last-child .btn{width:100%;min-width:0;height:29px;min-height:29px;padding:3px 2px;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center}
+#boardList.list-view>.idea-card>.btnrow:last-child{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:360px){#boardList:not(.list-view){gap:5px}#boardList:not(.list-view)>.idea-card{padding:7px}#boardList>.idea-card>.btnrow:last-child .btn{font-size:8px}}
+/* Task filters and task action buttons use a smaller, consistent footprint. */
+#tasks>.pills{gap:5px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:2px 0 5px;scrollbar-width:thin}
+#tasks>.pills .pill{flex:0 0 auto;min-height:29px;padding:5px 9px;font-size:10px;white-space:nowrap}
+#taskList>.item{padding:9px 10px;margin:0 0 7px}
+#taskList>.item>.btnrow{display:flex;flex-wrap:nowrap;gap:5px;margin-top:6px}
+#taskList>.item>.btnrow .btn{flex:1;min-width:0;min-height:29px;padding:4px 6px;font-size:10px}
+</style>
+<script id="oli-space-1-5-20-calendar-days-off">
+(function(){
+ 'use strict';
+ const KEY='oli_calendar_days_off_v1';
+ const readDays=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(_){return[]}};
+ const saveDays=a=>localStorage.setItem(KEY,JSON.stringify([...new Set(a)].sort()));
+ const pad=n=>String(n).padStart(2,'0');
+ const localToday=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+ function addButton(){
+  const label=document.getElementById('calendarSelectedLabel');
+  if(!label||document.getElementById('toggleDayOff'))return;
+  const b=document.createElement('button');b.type='button';b.id='toggleDayOff';b.className='btn';b.style.cssText='margin-left:auto;min-height:30px;padding:5px 9px;font-size:10px';
+  label.parentElement.appendChild(b);
+  b.onclick=()=>{const d=(typeof selectedDay!=='undefined'&&selectedDay)||localToday();let a=readDays();if(a.includes(d))a=a.filter(x=>x!==d);else a.push(d);saveDays(a);updateButton();if(typeof window.renderCalendar==='function')window.renderCalendar();else document.dispatchEvent(new Event('oli-days-off-changed'));};
+  updateButton();
+ }
+ function updateButton(){const b=document.getElementById('toggleDayOff');if(!b)return;const d=(typeof selectedDay!=='undefined'&&selectedDay)||localToday();b.textContent=readDays().includes(d)?'Убрать выходной':'＋ Выходной';b.setAttribute('aria-pressed',String(readDays().includes(d)));}
+ function decorate(){
+  const grid=document.getElementById('calendarGrid');if(!grid)return;
+  const days=new Set(readDays());
+  grid.querySelectorAll('.day').forEach(el=>{const n=parseInt(el.textContent,10);if(!n)return;const month=document.getElementById('monthName')?.textContent||'';const m=month.match(/([а-яё]+)\s+(\d{4})/i);if(!m)return;const names=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];const mi=names.indexOf(m[1].toLowerCase());if(mi<0)return;const key=m[2]+'-'+pad(mi+1)+'-'+pad(n);el.classList.toggle('day-off',days.has(key));if(days.has(key))el.setAttribute('aria-label',(el.getAttribute('aria-label')||('День '+n))+', выходной');});
+  updateButton();
+ }
+ function moveUpcoming(){const upcoming=document.querySelector('#home #upcoming')?.closest('.card');const inbox=document.getElementById('inboxCard');if(upcoming&&inbox&&upcoming.previousElementSibling!==inbox)inbox.after(upcoming);}
+ function init(){addButton();decorate();moveUpcoming();}
+ const observer=new MutationObserver(()=>{addButton();decorate();moveUpcoming()});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{init();observer.observe(document.body,{childList:true,subtree:true})},{once:true});else{init();observer.observe(document.body,{childList:true,subtree:true})}
+ document.addEventListener('click',e=>{if(e.target.closest('#calendarGrid .day'))setTimeout(updateButton,0)});
+ window.oliCalendarDaysOff={get:readDays,toggle:function(date){let a=readDays();a=a.includes(date)?a.filter(x=>x!==date):[...a,date];saveDays(a);decorate();}};
+})();
+</script>
+<style id="oli-space-1-5-20-days-off-style">
+.day.day-off{outline:1.5px solid #929b70!important;outline-offset:-3px;border-radius:50%;background:transparent!important}
+body.dark .day.day-off{outline-color:#aab77b!important}
+#toggleDayOff[aria-pressed="true"]{background:#e8ecd9;border-color:#929b70;color:#53612f}
+body.dark #toggleDayOff[aria-pressed="true"]{background:#353d2c;color:#d4dfb1;border-color:#aab77b}
+</style>
+
 </body></html>
 
 <style id="oli-design-system-157">
